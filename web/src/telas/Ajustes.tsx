@@ -79,7 +79,7 @@ export default function Ajustes() {
 
 const PASSO: Record<Rede, string> = {
   shorts: 'Precisa de GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET no Vercel. Até o Google aprovar o app, os vídeos sobem como privados.',
-  reels: 'Precisa de INSTAGRAM_APP_ID e INSTAGRAM_APP_SECRET no Vercel. A conta do Instagram tem que ser profissional.',
+  reels: 'Precisa de META_APP_ID, META_APP_SECRET e META_CONFIG_ID no Vercel (login unificado). A conta do Instagram tem que ser profissional.',
   tiktok: 'Precisa de TIKTOK_CLIENT_KEY e TIKTOK_CLIENT_SECRET no Vercel. Até o TikTok aprovar o app, os posts ficam só para você.',
 }
 

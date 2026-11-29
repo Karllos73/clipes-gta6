@@ -8,6 +8,7 @@ export type Tokens = {
   expira?: number // ms
   usuario?: string // id na rede (Instagram user id / TikTok open_id)
   nome?: string
+  host?: string // API usada (Instagram: graph.instagram.com ou graph.facebook.com)
 }
 
 const caminho = (r: Rede) => `segredos/${r}.json`
