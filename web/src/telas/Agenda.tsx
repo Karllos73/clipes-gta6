@@ -3,8 +3,9 @@ import type { Post, Rede } from '../../shared/tipos'
 import { useEstado } from '../estado'
 import { SeloRede, Topo, mil } from '../componentes/comum'
 import { diaLocal, FUSO, hora, REDES } from '../rotulos'
+import { postarAgora } from '../api'
 
-const ESTADO_COR = { agendado: 's-ciano', postado: 's-verde', falhou: 's-vermelho', manual: 's-amarelo' } as const
+const ESTADO_COR = { agendado: 's-ciano', postando: 's-roxo', postado: 's-verde', falhou: 's-vermelho', manual: 's-amarelo' } as const
 
 // Segunda-feira da semana (no fuso de Fortaleza), deslocada por `semanas`.
 function diasDaSemana(semanas: number): Date[] {
@@ -73,7 +74,11 @@ export default function Agenda() {
         {(Object.keys(REDES) as Rede[]).map((r) => (
           <section key={r} className="cartao">
             <SeloRede rede={r} />
-            <div className="mt sutil">Postagem manual por enquanto: o post fica "manual" com a legenda pronta pra copiar. A postagem automática entra na etapa 4.</div>
+            <div className="mt sutil">
+              {estado.contas?.[r]
+                ? `Conta conectada${estado.contas[r]?.nome ? ` (${estado.contas[r]?.nome})` : ''}: posta sozinho no horário.`
+                : 'Sem conta conectada: o post fica "manual" com a legenda pronta. Conecte em Ajustes.'}
+            </div>
           </section>
         ))}
       </div>
@@ -82,23 +87,57 @@ export default function Agenda() {
 }
 
 function DetalhePost({ p, fechar }: { p: Post; fechar: () => void }) {
-  const { acao, ocupado } = useEstado()
+  const { estado, acao, ocupado, recarregar } = useEstado()
   const [views, setViews] = useState(p.views ? String(p.views) : '')
   const [copiado, setCopiado] = useState(false)
+  const [quando, setQuando] = useState(() => {
+    const d = new Date(new Date(p.quando).getTime() - 3 * 3600_000)
+    return d.toISOString().slice(0, 16)
+  })
+  const [enviando, setEnviando] = useState(false)
+  const [msg, setMsg] = useState('')
+  const conectada = !!estado.contas?.[p.rede]
+  async function postar() {
+    setEnviando(true)
+    setMsg('')
+    try {
+      await postarAgora(p.id)
+      setMsg('Enviado.')
+    } catch (e) {
+      setMsg(e instanceof Error ? e.message : String(e))
+    } finally {
+      setEnviando(false)
+      recarregar()
+    }
+  }
   return (
     <section className="cartao mt" aria-label={`Post do clipe ${p.n}`}>
       <div className="linha entre">
-        <h2>#{p.n} no {REDES[p.rede].nome}</h2>
+        <h2>#{p.n} no {REDES[p.rede].nome} <span className={'selo ' + ESTADO_COR[p.estado]}>{p.estado}</span></h2>
         <button className="btn peq" onClick={fechar}>Fechar</button>
       </div>
+      {p.erro && <div className="alerta">⚠ {p.erro}</div>}
+      {p.aviso && <div className="alerta">ℹ {p.aviso}</div>}
+      {p.link && <div className="mt"><a href={p.link} target="_blank" rel="noreferrer">Abrir o post ↗</a></div>}
       <pre className="campo" style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{p.legenda}</pre>
       <div className="linha mt">
         <button className="btn" onClick={() => navigator.clipboard?.writeText(p.legenda).then(() => setCopiado(true))}>{copiado ? 'Copiado ✓' : 'Copiar legenda'}</button>
+        {conectada && p.estado !== 'postado' && (
+          <button className="btn ok" disabled={enviando || p.estado === 'postando'} onClick={postar}>{enviando ? 'Postando…' : 'Postar agora'}</button>
+        )}
         <input className="campo" type="number" min={0} placeholder="Views" value={views} onChange={(e) => setViews(e.target.value)} style={{ width: 110 }} aria-label="Views" />
-        <button className="btn ok" disabled={ocupado} onClick={() => acao({ tipo: 'post.estado', id: p.id, estado: 'postado', views: views ? Number(views) : undefined })}>Marcar postado</button>
+        <button className="btn" disabled={ocupado} onClick={() => acao({ tipo: 'post.estado', id: p.id, estado: 'postado', views: views ? Number(views) : undefined })}>Marcar postado</button>
         <button className="btn" disabled={ocupado} onClick={() => acao({ tipo: 'post.estado', id: p.id, estado: 'falhou' })}>Falhou</button>
         <button className="btn perigo" disabled={ocupado} onClick={async () => { if (await acao({ tipo: 'post.remover', id: p.id })) fechar() }}>Remover</button>
       </div>
+      {p.estado !== 'postado' && (
+        <div className="linha mt">
+          <label className="mini" htmlFor={'q' + p.id}>Novo horário (Fortaleza)</label>
+          <input id={'q' + p.id} className="campo" type="datetime-local" value={quando} onChange={(e) => setQuando(e.target.value)} />
+          <button className="btn" disabled={ocupado || !quando} onClick={() => acao({ tipo: 'post.reagendar', id: p.id, quando: new Date(quando + ':00-03:00').toISOString() })}>Reagendar</button>
+        </div>
+      )}
+      {msg && <div className="mini mt">{msg}</div>}
     </section>
   )
 }

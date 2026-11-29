@@ -47,7 +47,7 @@ export type ItemFila = {
   atualizadoEm: string
 }
 
-export type EstadoPost = 'agendado' | 'postado' | 'falhou' | 'manual'
+export type EstadoPost = 'agendado' | 'postando' | 'postado' | 'falhou' | 'manual'
 
 export type Post = {
   id: string
@@ -58,6 +58,9 @@ export type Post = {
   estado: EstadoPost
   views?: number
   erro?: string
+  aviso?: string
+  link?: string
+  tentouEm?: string
 }
 
 export type Tendencia = {
@@ -88,6 +91,7 @@ export type Estado = {
   alertas: string[]
   pc: { ultimoContato?: string }
   busca?: { ultima: string; encontrados: number; erro?: string }
+  contas?: Partial<Record<Rede, { nome?: string; conectadoEm: string }>>
   atualizadoEm: string
 }
 
@@ -101,6 +105,7 @@ export type Acao =
   | { tipo: 'revisao.aprovar'; n: number; legenda: string; redes: Rede[]; quando: string }
   | { tipo: 'revisao.refazer'; n: number; nota: string }
   | { tipo: 'post.estado'; id: string; estado: EstadoPost; views?: number }
+  | { tipo: 'post.reagendar'; id: string; quando: string }
   | { tipo: 'post.remover'; id: string }
   | { tipo: 'numeracao'; proximoClipe: number; proximoCompilado: number }
   | { tipo: 'streamer.salvar'; streamer: Streamer }

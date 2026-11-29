@@ -1,0 +1,16 @@
+name: Publicar posts agendados
+
+# A cada 10 minutos pede ao painel para publicar o que já passou da hora.
+# Funciona com o PC desligado. (O GitHub pode atrasar alguns minutos.)
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  disparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Chamar o painel
+        run: curl -fsS --max-time 320 https://analogvice-painel.vercel.app/api/publicar
