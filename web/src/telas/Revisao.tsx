@@ -1,6 +1,8 @@
 import { useState } from 'react'
-import { ESTILOS, FILA } from '../dados'
-import { Topo } from '../componentes/comum'
+import type { ItemFila, Rede } from '../../shared/tipos'
+import { useEstado } from '../estado'
+import { Topo, Vazio } from '../componentes/comum'
+import { diaLocal, ESTILOS, REDES } from '../rotulos'
 
 const CHECKLIST = [
   'Crédito do streamer aparece (texto pequeno)',
@@ -13,70 +15,120 @@ const CHECKLIST = [
 ]
 
 export default function Revisao() {
-  const fila = FILA.filter((f) => f.etapa === 'em revisão')
-  const [sel, setSel] = useState(fila[0]?.n)
-  const [feitos, setFeitos] = useState<Record<number, 'aprovado' | 'refazer'>>({})
-  const [checks, setChecks] = useState<boolean[]>(CHECKLIST.map(() => false))
-  const clipe = fila.find((f) => f.n === sel)
+  const { estado } = useEstado()
+  const fila = estado.fila.filter((f) => f.etapa === 'em revisão')
+  const [sel, setSel] = useState<number | undefined>(undefined)
+  const clipe = fila.find((f) => f.n === sel) ?? fila[0]
 
-  if (!clipe) return <Topo titulo="Revisão" sub="Nada esperando revisão agora." />
-
-  const [l1, l2] = clipe.gancho.split('|').map((s) => s.trim())
+  if (!clipe) {
+    return (
+      <>
+        <Topo titulo="Revisão" />
+        <div className="cartao"><Vazio>Nada esperando revisão agora. Quando o PC terminar de renderizar, o clipe aparece aqui.</Vazio></div>
+      </>
+    )
+  }
 
   return (
     <>
-      <Topo titulo="Revisão" sub="Assista, confira o checklist e aprove. Aprovado vai direto para a agenda." />
+      <Topo titulo="Revisão" sub="Assista, confira o checklist e aprove. Aprovado vai para a agenda." />
       <div className="grade g-rev">
         <aside className="lista-sel">
           {fila.map((f) => (
-            <button key={f.n} className={'item-sel' + (f.n === sel ? ' ativo' : '')} onClick={() => { setSel(f.n); setChecks(CHECKLIST.map(() => false)) }}>
+            <button key={f.n} className={'item-sel' + (f.n === clipe.n ? ' ativo' : '')} onClick={() => setSel(f.n)}>
               <span className="miniatura" />
               <span>
-                <b>#{f.n}</b> {feitos[f.n] && <span className={'selo ' + (feitos[f.n] === 'aprovado' ? 's-verde' : 's-amarelo')}>{feitos[f.n]}</span>}
-                <div className="mini">{f.streamer} · {f.duracao}s</div>
+                <b>#{f.n}</b>
+                <div className="mini">{f.streamer} · {f.duracao ?? '?'}s</div>
               </span>
             </button>
           ))}
         </aside>
+        <Detalhe key={clipe.n} clipe={clipe} />
+      </div>
+    </>
+  )
+}
 
-        <div>
+function Detalhe({ clipe }: { clipe: ItemFila }) {
+  const { acao, ocupado } = useEstado()
+  const [checks, setChecks] = useState<boolean[]>(CHECKLIST.map(() => false))
+  const loginStreamer = clipe.streamer.toLowerCase().replace(/\s+/g, '')
+  const [legenda, setLegenda] = useState(
+    clipe.legenda ?? `${clipe.gancho.replace(' | ', ' ').toLowerCase()} 😭 Créditos: ${clipe.streamer} (twitch.tv/${loginStreamer}) #gta6 #${loginStreamer} #gtavi #fyp`,
+  )
+  const [nota, setNota] = useState('')
+  const [redes, setRedes] = useState<Rede[]>(['tiktok', 'shorts', 'reels'])
+  const amanha = new Date(Date.now() + 86400_000)
+  const [dia, setDia] = useState(diaLocal(amanha))
+  const [horaPost, setHoraPost] = useState('12:00')
+  const [l1, l2] = clipe.gancho.split('|').map((s) => s.trim())
+  const tudo = checks.every(Boolean)
+
+  return (
+    <>
+      <div>
+        {clipe.arquivo && /^https:/.test(clipe.arquivo) ? (
+          <video className="previa" src={clipe.arquivo} controls playsInline />
+        ) : (
           <div className="previa" aria-label="Prévia do clipe">
             <div className="gancho">{clipe.gancho.replace(' | ', ' ')}</div>
             <div className="cam"><div className="rosto" /></div>
             <div className="leg">{l1} {l2 && <em>{l2}</em>}</div>
             <div className="jogo" />
-            <div className="play"><i /></div>
-            <div className="credito">twitch.tv/{clipe.streamer.toLowerCase()}</div>
+            <div className="credito">twitch.tv/{loginStreamer}</div>
           </div>
-          <div className="linha mt" style={{ justifyContent: 'center' }}>
-            <span className="selo s-roxo">{ESTILOS[clipe.estilo]}</span>
-            <span className="mini">{clipe.duracao}s · 1080x1920</span>
-          </div>
+        )}
+        <div className="linha mt" style={{ justifyContent: 'center' }}>
+          <span className="selo s-roxo">{ESTILOS[clipe.estilo]}</span>
+          <span className="mini">{clipe.duracao ?? '?'}s</span>
         </div>
+        {clipe.arquivo && !/^https:/.test(clipe.arquivo) && <div className="mini mt" style={{ textAlign: 'center' }}>Arquivo no PC: {clipe.arquivo}</div>}
+      </div>
 
-        <div className="pilha">
-          <section className="cartao">
-            <h2>Checklist</h2>
-            {CHECKLIST.map((c, i) => (
-              <label className="chk" key={c}>
-                <input type="checkbox" checked={checks[i]} onChange={(e) => setChecks((cs) => cs.map((v, j) => (j === i ? e.target.checked : v)))} />
-                {c}
+      <div className="pilha">
+        <section className="cartao">
+          <h2>Checklist</h2>
+          {CHECKLIST.map((c, i) => (
+            <label className="chk" key={c}>
+              <input type="checkbox" checked={checks[i]} onChange={(e) => setChecks((cs) => cs.map((v, j) => (j === i ? e.target.checked : v)))} />
+              {c}
+            </label>
+          ))}
+        </section>
+        <section className="cartao">
+          <h2>Post</h2>
+          <label className="mini" htmlFor="leg">Legenda (vale para as redes marcadas)</label>
+          <textarea id="leg" className="campo" value={legenda} onChange={(e) => setLegenda(e.target.value)} />
+          <div className="linha mt">
+            {(Object.keys(REDES) as Rede[]).map((r) => (
+              <label key={r} className="chk">
+                <input type="checkbox" checked={redes.includes(r)} onChange={(e) => setRedes((rs) => (e.target.checked ? [...rs, r] : rs.filter((x) => x !== r)))} />
+                {REDES[r].nome}
               </label>
             ))}
-          </section>
-          <section className="cartao">
-            <h2>Texto do post</h2>
-            <label className="mini" htmlFor="leg">Legenda (vale para as 3 redes)</label>
-            <textarea id="leg" className="campo" defaultValue={`${clipe.gancho.replace(' | ', ' ').toLowerCase()} 😭 Créditos: ${clipe.streamer} (twitch.tv/${clipe.streamer.toLowerCase()}) #gta6 #${clipe.streamer.toLowerCase()} #gtavi #fyp`} />
-            <label className="mini" htmlFor="nota" style={{ display: 'block', marginTop: 10 }}>Nota para refazer (opcional)</label>
-            <textarea id="nota" className="campo" placeholder="Ex.: zoom no rosto entrou tarde, trocar a música" />
-            <div className="linha mt">
-              <button className="btn ok" disabled={!checks.every(Boolean)} onClick={() => setFeitos((f) => ({ ...f, [clipe.n]: 'aprovado' }))}>✓ Aprovar e agendar</button>
-              <button className="btn perigo" onClick={() => setFeitos((f) => ({ ...f, [clipe.n]: 'refazer' }))}>↺ Refazer</button>
-            </div>
-            {!checks.every(Boolean) && <div className="mini mt">Marque o checklist inteiro para aprovar.</div>}
-          </section>
-        </div>
+          </div>
+          <div className="linha mt">
+            <label className="mini" htmlFor="dia">Postar em</label>
+            <input id="dia" className="campo" type="date" value={dia} onChange={(e) => setDia(e.target.value)} />
+            <input className="campo" type="time" value={horaPost} onChange={(e) => setHoraPost(e.target.value)} aria-label="Hora" />
+            <span className="mini">(as redes saem com 30 min de intervalo)</span>
+          </div>
+          <div className="linha mt">
+            <button
+              className="btn ok"
+              disabled={!tudo || !redes.length || ocupado}
+              onClick={() => acao({ tipo: 'revisao.aprovar', n: clipe.n, legenda, redes, quando: new Date(`${dia}T${horaPost}:00-03:00`).toISOString() })}
+            >
+              ✓ Aprovar e agendar
+            </button>
+          </div>
+          {!tudo && <div className="mini mt">Marque o checklist inteiro para aprovar.</div>}
+
+          <label className="mini" htmlFor="nota" style={{ display: 'block', marginTop: 16 }}>Pedir para refazer</label>
+          <textarea id="nota" className="campo" placeholder="Ex.: zoom no rosto entrou tarde, trocar a música" value={nota} onChange={(e) => setNota(e.target.value)} />
+          <button className="btn perigo mt" disabled={ocupado || !nota.trim()} onClick={() => acao({ tipo: 'revisao.refazer', n: clipe.n, nota })}>↺ Refazer</button>
+        </section>
       </div>
     </>
   )

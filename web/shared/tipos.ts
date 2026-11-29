@@ -1,0 +1,106 @@
+// Tipos compartilhados entre o site (src/) e a API (api/).
+
+export type Rede = 'tiktok' | 'shorts' | 'reels'
+export type Estilo = 'split' | 'neon' | 'story' | 'goofy' | 'drop'
+export type Categoria = 'humor' | 'ação' | 'missão' | 'easter egg' | 'curiosidade'
+
+export type Streamer = {
+  login: string
+  nome: string
+  plataforma: 'twitch' | 'kick' | 'youtube'
+  prioridade: 'alta' | 'média' | 'baixa'
+  cam: string
+}
+
+export type EstadoFonte = 'novo' | 'na fila do PC' | 'baixado' | 'descartado'
+
+export type Fonte = {
+  id: string
+  streamer: string
+  titulo: string
+  origem: 'twitch' | 'drive' | 'kick' | 'youtube'
+  url: string
+  duracao?: number // segundos
+  resolucao?: number // altura em px; vazio = ainda não conferido
+  criadoEm: string // ISO
+  views?: number
+  categoria?: Categoria
+  alertas: string[]
+  estado: EstadoFonte
+}
+
+export type Etapa = 'baixando' | 'baixado' | 'transcrevendo' | 'renderizando' | 'em revisão' | 'aprovado'
+
+export type ItemFila = {
+  n: number
+  fonteId?: string
+  streamer: string
+  gancho: string
+  estilo: Estilo
+  duracao?: number
+  etapa: Etapa
+  progresso: number
+  legenda?: string
+  nota?: string // pedido de ajuste da revisão
+  arquivo?: string // caminho do vídeo pronto (no PC ou na nuvem)
+  atualizadoEm: string
+}
+
+export type EstadoPost = 'agendado' | 'postado' | 'falhou' | 'manual'
+
+export type Post = {
+  id: string
+  n: number
+  rede: Rede
+  quando: string // ISO, horário local de Fortaleza convertido
+  legenda: string
+  estado: EstadoPost
+  views?: number
+  erro?: string
+}
+
+export type Tendencia = {
+  titulo: string
+  fonte: string
+  url?: string
+  calor: 1 | 2 | 3
+  gancho: string
+  alerta?: string
+}
+
+export type Estrategia = {
+  conta: string
+  rede: Rede
+  oQueFaz: string
+  resultado: string
+}
+
+export type Estado = {
+  versao: 1
+  numeracao: { proximoClipe: number; proximoCompilado: number }
+  streamers: Streamer[]
+  fontes: Fonte[]
+  fila: ItemFila[]
+  posts: Post[]
+  tendencias: { data: string; itens: Tendencia[] }
+  estrategias: Estrategia[]
+  alertas: string[]
+  pc: { ultimoContato?: string }
+  atualizadoEm: string
+}
+
+// Ações que o site manda para a API. Toda mudança passa por aqui.
+export type Acao =
+  | { tipo: 'fonte.adicionar'; url: string; streamer?: string; titulo?: string }
+  | { tipo: 'fonte.estado'; id: string; estado: EstadoFonte }
+  | { tipo: 'fila.criar'; fonteId: string; estilo: Estilo; gancho: string }
+  | { tipo: 'fila.atualizar'; n: number; campos: Partial<Pick<ItemFila, 'estilo' | 'gancho' | 'etapa' | 'progresso' | 'duracao' | 'arquivo'>> }
+  | { tipo: 'fila.remover'; n: number }
+  | { tipo: 'revisao.aprovar'; n: number; legenda: string; redes: Rede[]; quando: string }
+  | { tipo: 'revisao.refazer'; n: number; nota: string }
+  | { tipo: 'post.estado'; id: string; estado: EstadoPost; views?: number }
+  | { tipo: 'post.remover'; id: string }
+  | { tipo: 'numeracao'; proximoClipe: number; proximoCompilado: number }
+  | { tipo: 'streamer.salvar'; streamer: Streamer }
+  | { tipo: 'streamer.remover'; login: string }
+  | { tipo: 'alerta.remover'; texto: string }

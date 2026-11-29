@@ -167,3 +167,10 @@ tr.apagado td { opacity: 0.45; }
   .g4, .g2, .g-rev { grid-template-columns: minmax(0, 1fr); }
   .g-rev > :last-child { grid-column: auto; }
 }
+
+/* Login, carregando e erros */
+.centro { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.login { width: min(360px, 100%); display: flex; flex-direction: column; gap: 10px; }
+.login .marca { padding: 0 0 8px; }
+.aviso-erro { position: fixed; z-index: 10; left: 50%; bottom: 20px; transform: translateX(-50%); width: min(560px, calc(100% - 32px)); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 10px; background: #3a1420; border: 1px solid var(--vermelho); box-shadow: var(--sombra); }
+.vazio { padding: 28px 12px; text-align: center; color: var(--texto-3); }
