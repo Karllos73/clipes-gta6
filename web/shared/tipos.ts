@@ -44,6 +44,7 @@ export type ItemFila = {
   legenda?: string
   nota?: string // pedido de ajuste da revisão
   arquivo?: string // caminho do vídeo pronto (no PC ou na nuvem)
+  externo?: string // nome do arquivo quando veio pronto da pasta "prontos" do PC
   atualizadoEm: string
 }
 

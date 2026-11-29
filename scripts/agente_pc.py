@@ -11,6 +11,11 @@ Configuração: arquivo agente.json ao lado deste script (fora do git):
   {"site": "https://analogvice-painel.vercel.app", "pc_token": "..."}
   opcionais: "pasta", "python_midia" (venv com faster-whisper/opencv), "python_ytdlp"
 
+Vídeos editados fora do site: todo clipe-<n>.mp4 novo que aparecer em "prontos" (e que não foi o
+próprio agente que renderizou) sobe sozinho para a aba Revisão, com a legenda do legendas-lote*.md.
+Por padrão só entram vídeos criados depois que o agente foi ligado pela primeira vez; para puxar
+os mais antigos, ponha "importar_desde": "2026-11-29" no agente.json.
+
 Pedido de "Refazer" na revisão: edite site/<n>/spec.json e salve; o agente renderiza de novo
 quando o spec ficar mais novo que o vídeo pronto.
 """
@@ -234,7 +239,10 @@ def renderizar(spec_path):
 
 
 def subir(n, arquivo):
-    alvo = api("POST", "/api/pc", {"tipo": "upload", "n": n})
+    return subir_para(api("POST", "/api/pc", {"tipo": "upload", "n": n}), arquivo)
+
+
+def subir_para(alvo, arquivo):
     dados = open(arquivo, "rb").read()
     # mesmo jeito do SDK da Vercel: a loja vem dentro do token de delegação da URL
     import base64, urllib.parse
@@ -297,6 +305,86 @@ def tratar(item, streamers):
         erro(n, str(e))
 
 
+# ---------- 4. vídeos editados fora do site (pasta "prontos") ----------
+
+REGISTRO = os.path.join(AQUI, "importados.json")
+NOME_PRONTO = re.compile(r"^clipe-(\d+)(-[\w-]+)?\.mp4$", re.I)
+LINHA_LEGENDA = re.compile(r"^\*\*(\d+)\*\*\s*\((\w+)[^)]*\)\s*[—–-]\s*(.+)$")
+tamanhos = {}  # arquivo -> tamanho na última olhada (só sobe quando parar de crescer)
+
+
+def ler_registro():
+    try:
+        return json.load(open(REGISTRO, encoding="utf8"))
+    except (FileNotFoundError, ValueError):
+        desde = cfg.get("importar_desde")
+        inicio = time.mktime(time.strptime(desde, "%Y-%m-%d")) if desde else time.time()
+        reg = {"desde": inicio, "feitos": {}}
+        salvar_registro(reg)
+        return reg
+
+
+def salvar_registro(reg):
+    json.dump(reg, open(REGISTRO, "w", encoding="utf8"), ensure_ascii=False, indent=1)
+
+
+def legendas_prontos():
+    """n -> (estilo, legenda) lidos dos legendas*.md da pasta prontos."""
+    achou = {}
+    try:
+        nomes = sorted(f for f in os.listdir(PRONTOS) if f.lower().startswith("legendas") and f.endswith(".md"))
+    except FileNotFoundError:
+        return achou
+    for nome in nomes:
+        for linha in open(os.path.join(PRONTOS, nome), encoding="utf8", errors="ignore"):
+            m = LINHA_LEGENDA.match(linha.strip())
+            if m:
+                achou[int(m.group(1))] = (m.group(2).lower(), m.group(3).strip())
+    return achou
+
+
+def vigiar_prontos():
+    reg = ler_registro()
+    try:
+        nomes = os.listdir(PRONTOS)
+    except FileNotFoundError:
+        return
+    legendas = None
+    for nome in sorted(nomes):
+        m = NOME_PRONTO.match(nome)
+        if not m or nome in reg["feitos"]:
+            continue
+        num = int(m.group(1))
+        caminho = os.path.join(PRONTOS, nome)
+        st = os.stat(caminho)
+        if st.st_mtime < reg["desde"] or os.path.isdir(os.path.join(PASTA, str(num))):
+            continue  # antigo, ou renderizado pelo próprio agente
+        if tamanhos.get(nome) != st.st_size or time.time() - st.st_mtime < 30:
+            tamanhos[nome] = st.st_size  # ainda sendo gravado
+            continue
+        if legendas is None:
+            legendas = legendas_prontos()
+        estilo, legenda = legendas.get(num, (None, None))
+        if not legenda and time.time() - st.st_mtime < 15 * 60:
+            continue  # espera um pouco a legenda aparecer no legendas-lote*.md
+        try:
+            streamer = None
+            if legenda:
+                c = re.search(r"Créditos:\s*([^(#]+)", legenda)
+                streamer = c.group(1).strip() if c else None
+            alvo = api("POST", "/api/pc", {"tipo": "reservar", "n": num})
+            n = alvo["n"]
+            log(f"{nome}: subindo para a Revisão como #{n}")
+            subir_para(alvo, caminho)
+            api("POST", "/api/pc", {"tipo": "importar", "n": n, "arquivo": nome, "legenda": legenda, "streamer": streamer,
+                                    "estilo": estilo, "duracao": round(sonda(caminho)[2])})
+            reg["feitos"][nome] = {"n": n, "em": time.strftime("%Y-%m-%d %H:%M")}
+            salvar_registro(reg)
+            log(f"{nome}: pronto na Revisão (#{n})")
+        except Exception as e:
+            log(f"{nome}: não consegui subir agora ({e}); tento de novo depois")
+
+
 def main():
     log(f"agente ligado em {SITE}. Ctrl+C para parar.")
     os.makedirs(PASTA, exist_ok=True)
@@ -306,6 +394,7 @@ def main():
             r = api("GET", "/api/pc")
             for item in sorted(r["tarefas"], key=lambda x: x["n"]):
                 tratar(item, r["streamers"])
+            vigiar_prontos()
         except Exception as e:
             log("sem contato com o site:", e)
         time.sleep(INTERVALO)

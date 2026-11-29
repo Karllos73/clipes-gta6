@@ -1,4 +1,4 @@
-import type { ItemFila } from '../shared/tipos.js'
+import type { Estilo, ItemFila } from '../shared/tipos.js'
 import { json } from './_lib/auth.js'
 import { mudar } from './_lib/armazem.js'
 import { aplicar, ErroAcao } from './_lib/estado.js'
@@ -17,6 +17,10 @@ type Pedido =
   | { tipo: 'atualizar'; n: number; campos: Partial<Pick<ItemFila, 'etapa' | 'progresso' | 'duracao' | 'arquivo' | 'nota'>> }
   | { tipo: 'erro'; n: number; mensagem: string }
   | { tipo: 'upload'; n: number }
+  | { tipo: 'reservar'; n: number } // n = número no nome do arquivo (0 se não tiver)
+  | { tipo: 'importar'; n: number; arquivo: string; legenda?: string; streamer?: string; estilo?: string; duracao?: number }
+
+const ESTILOS: Estilo[] = ['split', 'neon', 'story', 'goofy', 'drop']
 
 // POST: o PC conta o progresso, um erro, ou pede a URL para subir o vídeo pronto.
 export async function POST(req: Request) {
@@ -24,6 +28,34 @@ export async function POST(req: Request) {
   const p = (await req.json().catch(() => null)) as Pedido | null
   if (!p || typeof p.n !== 'number') return json({ erro: 'Pedido inválido.' }, 400)
   try {
+    // vídeo editado fora do site (pasta "prontos"): reserva um número e devolve onde subir
+    if (p.tipo === 'reservar') {
+      let n = 0
+      await mudar((e) => {
+        const usado = (k: number) => e.fila.some((f) => f.n === k) || e.posts.some((x) => x.n === k)
+        n = p.n > 0 && !usado(p.n) ? p.n : e.numeracao.proximoClipe
+        while (usado(n)) n++
+        return { ...e, numeracao: { ...e.numeracao, proximoClipe: Math.max(e.numeracao.proximoClipe, n + 1) } }
+      })
+      const url = await urlAssinada('put', caminhoVideo(n))
+      if (!url) return json({ erro: 'Blob não configurado.' }, 500)
+      return json({ n, url, pathname: caminhoVideo(n) })
+    }
+    if (p.tipo === 'importar') {
+      const agora = new Date().toISOString()
+      await mudar((e) => {
+        const s = structuredClone(e)
+        if (s.fila.some((f) => f.n === p.n)) return s
+        const legenda = p.legenda?.trim() || undefined
+        const gancho = (legenda?.split(/Créditos:|#/)[0] ?? p.arquivo).replace(/["“”]/g, '').trim().slice(0, 60).toUpperCase() || `CLIPE ${p.n}`
+        s.fila.push({
+          n: p.n, streamer: p.streamer?.trim() || '?', gancho, estilo: ESTILOS.includes(p.estilo as Estilo) ? (p.estilo as Estilo) : 'split',
+          duracao: p.duracao, etapa: 'em revisão', progresso: 100, legenda, arquivo: caminhoVideo(p.n), externo: p.arquivo.slice(0, 120), atualizadoEm: agora,
+        })
+        return s
+      })
+      return json({ ok: true })
+    }
     if (p.tipo === 'upload') {
       const url = await urlAssinada('put', caminhoVideo(p.n))
       if (!url) return json({ erro: 'Blob não configurado.' }, 500)
