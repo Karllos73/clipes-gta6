@@ -1,0 +1,26 @@
+# Clipes GTA VI
+- Sempre responder em português.
+- Nome do canal: AnalogVice (trocado de "Neon Clipes" em 22/11, no banner do YouTube).
+- Objetivo: viralizar e monetizar rápido, sem meta fixa. Plataformas: TikTok, YouTube (Shorts), Instagram.
+- Conteúdo: clipes de outros streamers de GTA VI. Antes preferia campanhas de corte (AsianJeff, KreekCraft, Dylan Page); em 21/11 disse que não precisa se prender a campanhas e quer streamers famosos e engraçados (Speed, Kai Cenat). Evitar early access/pré-lançamento (risco de strike).
+- Estilo testado em 24/11: reciclar Shorts gringos legendados em PT (exemplos: youtube.com/shorts/pArdZQLeZMg, i10ZByigIbM, BMb3Eg67gUA); clipes 59-60 em formato ranking. Em 24/11 à noite pediu para VOLTAR aos cortes de streamers.
+- 24/11 23h35: focar no Cellbit, os clipes dele estão dando bastante views.
+- Quer clipes de mais de 1 min com partes de mais ação (perseguição, tiroteio, fuga).
+- Edição (23/11): webcam do streamer com mais destaque, com zoom in/out quando possível.
+- Edição (24/11): aprovou o estilo dos clipes 64-72; o texto CTA com o tema do vídeo deve aparecer só no começo e depois sumir; legenda posicionada mais acima.
+- Edição (25/11): testou efeitos sonoros de meme no clipe 85 e decidiu sem efeitos. SUBSTITUÍDO em 27/11: agora quer efeitos sonoros e músicas em alta no TikTok, no estilo das referências tiktok.com/@eugianko/video/7710649068686494983 e tiktok.com/@lc_ludolfo/video/7712209463050013972.
+- [[estilo-tiktok-ref]]: estilo meme TikTok (27/11), teste no prontos.
+- Edição (27/11, estilo goofy, clipe 144): gostou do zoom no rosto; NÃO quer tremidas nem pausa/congelamento; legenda grande só com palavras-chave, aparecendo o mínimo possível. Usar esse estilo nos lotes seguintes.
+- Edição (27/11 23h): novas referências de estilo, quer copiar legenda, efeitos sonoros e visuais e DIVERSIFICAR ao máximo entre vídeos: youtube.com/shorts/nrf8gDfCNiY, sQYCrKsXWyM, 4MMrdObsN0s, eSf2aV47cTg, Y_6J8SthWTw.
+- Edição (28/11 20h58): melhorar o rastreamento do rosto do streamer; zooms totais rápidos na cam pra dinamismo; explorar efeitos sonoros goofy; clarões brancos e coloridos; aplicar estratégias publicadas de captação de atenção em Reels.
+- Qualidade (23/11): só usar streamers com VOD em boa qualidade (1080p); 720p não serve.
+- Tempo disponível: ~2h por dia.
+- Download de Twitch/YouTube só funciona no computador do usuário (nuvem bloqueia; liberar domínios pelo app falhou). No PC, YouTube às vezes pede "não sou robô"; cookies do Chrome não funcionam com yt-dlp (criptografia do Chrome novo). Alternativas: cookies do Firefox ou esperar algumas horas.
+- Caminho sem PC que funciona: usuário baixa o clipe no celular, sobe no Google Drive e manda o link (compartilhado "qualquer pessoa com o link"); a thread baixa e edita. Conector do Drive sozinho só baixa até 10 MB.
+- Usuário aceita cenas de missão/história também (clipe-10 aprovado), não só easter eggs. Prefere humor a "detalhes do jogo".
+- 24/11: Instagram marcou "Conteúdo não original" (4 cortes do Cellbit/outro) e restringiu recomendação; monetização pendente por "Presença estabelecida". Precisa de mais transformação (narração/reação própria). ElevenLabs só tem 43 créditos; usuário optou por seguir sem narração por enquanto.
+- [[streamers-br-gta6]]: streamers BR já usados e posição da cam de cada um.
+- 24/11 22h54: Ruann liberou pegar clipes BR "no geral", inclusive de missão. Continuar pulando cutscene pura, final/spoiler e nudez.
+- [[compilado-youtube]]: compilado horizontal de 25/11 e como mandar arquivo grande pro PC.
+- 27/11: thread "Fazer cortes de streamers de GTA 6" bateu limite de anexos após lote 42 (clipes 172-177). Série de clipes continua na thread "Aprender estilo de edição dos Shorts de referência" a partir do 178.
+- 28/11: skill ghost-editor instalada no PC (~/.claude/skills/ghost-editor); feita pra Mac/talking-head.

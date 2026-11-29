@@ -1,0 +1,35 @@
+# Vídeos, áudios e partes de arquivo grande (pesados e com conteúdo de terceiros)
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.m4a
+*.mp3
+*.wav
+*.bin
+*.00x
+parte.*
+pt_*
+# Imagens geradas/baixadas e miniaturas
+*.jpg
+*.png
+# Modelos de IA (whisper) e caches
+modelo/
+modelo-pt/
+modelo-pt-base/
+*.onnx
+.cache/
+# Pastas de trabalho do PC
+fonte*/
+lote*/
+dia*/
+prontos/
+ref-shorts/
+ref-tiktok/
+musicas/
+sfx/
+scripts/*-tmp/
+*.key
+*.log
+*.info.json
+__pycache__/

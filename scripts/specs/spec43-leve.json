@@ -1,0 +1,17 @@
+[
+{"n":178,"style":"split","src":"C:/Users/Pichau/Downloads/clipes-gta6/lote43/cut/331014236.mp4","ss":0,"to":14.1,
+ "name":"alanzoka","login":"alanzoka","cam":[2010,652,518,345],"game":[0,0,1930,1290],
+ "hook":"ELE SÓ QUERIA|ANDAR DE MOTO",
+ "zoom":[[5.3,0.6,1.2,"game"]],
+ "flash":[5.3],
+ "react":{"t":9.4,"fx":0.5},
+ "sfx":[[5.3,"impact-1.wav",-4],[9.45,"vineboom.m4a",-6]]},
+
+{"n":182,"style":"drop","src":"C:/Users/Pichau/Downloads/clipes-gta6/lote43/3499920339.mp4","ss":0,"to":8.5,
+ "name":"alanzoka","login":"alanzoka","cam":[2010,652,518,345],"game":[0,0,1930,1290],
+ "caps":[{"w":[[0.38,"PEGAR"],[0.74,"SEM"],[0.92,"BATER"]],"e":1.35},
+         {"w":[[1.36,"HEIN?"]],"e":2.3,"c":"white"},
+         {"w":[[8.1,"SÓ"],[8.22,"VOU"],[8.32,"BATER"]],"e":8.5,"c":"white"}],
+ "zoom":[[1.45,0.6,1.2,"game"]],
+ "sfx":[[1.45,"impact-2.wav",-5]]}
+]
