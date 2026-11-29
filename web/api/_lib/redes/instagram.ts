@@ -39,7 +39,8 @@ async function trocarUnificado(code: string, redirect: string) {
   else if (dbg.data.expires_at) expira = dbg.data.expires_at * 1000
   const alvos = new Set<string>()
   for (const g of dbg.data.granular_scopes ?? []) if (g.scope.startsWith('instagram_')) g.target_ids?.forEach((t) => alvos.add(t))
-  let ig = [...alvos][0]
+  // ID fixo (Configurações do portfólio > Contas do Instagram), se a Meta não disser qual é
+  let ig = [...alvos][0] || process.env.META_IG_ID || ''
   if (!ig) {
     const pags = await pedirJson<{ data: { instagram_business_account?: { id: string } }[] }>(
       `${GF}/me/accounts?fields=instagram_business_account&access_token=${encodeURIComponent(token)}`,
