@@ -4,6 +4,7 @@ import { useEstado } from '../estado'
 import { SeloRede, Topo, mil } from '../componentes/comum'
 import { diaLocal, FUSO, hora, REDES } from '../rotulos'
 import { postarAgora } from '../api'
+import TiktokPostar from './TiktokPostar'
 
 const ESTADO_COR = { agendado: 's-ciano', postando: 's-roxo', postado: 's-verde', falhou: 's-vermelho', manual: 's-amarelo' } as const
 
@@ -120,10 +121,11 @@ function DetalhePost({ p, fechar }: { p: Post; fechar: () => void }) {
       {p.aviso && <div className="alerta">ℹ {p.aviso}</div>}
       {p.link && <div className="mt"><a href={p.link} target="_blank" rel="noreferrer">Abrir o post ↗</a></div>}
       <pre className="campo" style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{p.legenda}</pre>
+      {p.rede === 'tiktok' && conectada && <TiktokPostar p={p} duracao={estado.fila.find((f) => f.n === p.n)?.duracao} />}
       <div className="linha mt">
         <button className="btn" onClick={() => navigator.clipboard?.writeText(p.legenda).then(() => setCopiado(true))}>{copiado ? 'Copiado ✓' : 'Copiar legenda'}</button>
         {conectada && p.estado !== 'postado' && (
-          <button className="btn ok" disabled={enviando || p.estado === 'postando'} onClick={postar}>{enviando ? 'Postando…' : 'Postar agora'}</button>
+          <button className="btn ok" disabled={enviando || p.estado === 'postando' || (p.rede === 'tiktok' && !p.tiktok?.privacidade)} title={p.rede === 'tiktok' && !p.tiktok?.privacidade ? 'Salve as opções do TikTok primeiro' : undefined} onClick={postar}>{enviando ? 'Postando…' : 'Postar agora'}</button>
         )}
         <input className="campo" type="number" min={0} placeholder="Views" value={views} onChange={(e) => setViews(e.target.value)} style={{ width: 110 }} aria-label="Views" />
         <button className="btn" disabled={ocupado} onClick={() => acao({ tipo: 'post.estado', id: p.id, estado: 'postado', views: views ? Number(views) : undefined })}>Marcar postado</button>

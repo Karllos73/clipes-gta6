@@ -49,6 +49,16 @@ export type ItemFila = {
 
 export type EstadoPost = 'agendado' | 'postando' | 'postado' | 'falhou' | 'manual'
 
+export type Comercial = 'nenhum' | 'propria' | 'parceria'
+
+export type AjustesTiktok = {
+  privacidade: string // um dos privacy_level_options do criador; sem padrão (regra do TikTok)
+  comentarios: boolean
+  dueto: boolean
+  stitch: boolean
+  comercial: Comercial
+}
+
 export type Post = {
   id: string
   n: number
@@ -61,6 +71,7 @@ export type Post = {
   aviso?: string
   link?: string
   tentouEm?: string
+  tiktok?: AjustesTiktok
 }
 
 export type Tendencia = {
@@ -106,6 +117,7 @@ export type Acao =
   | { tipo: 'revisao.refazer'; n: number; nota: string }
   | { tipo: 'post.estado'; id: string; estado: EstadoPost; views?: number }
   | { tipo: 'post.reagendar'; id: string; quando: string }
+  | { tipo: 'post.tiktok'; id: string; tiktok: AjustesTiktok }
   | { tipo: 'post.remover'; id: string }
   | { tipo: 'numeracao'; proximoClipe: number; proximoCompilado: number }
   | { tipo: 'streamer.salvar'; streamer: Streamer }

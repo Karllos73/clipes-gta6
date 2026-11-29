@@ -114,6 +114,7 @@ export function aplicar(e: Estado, a: Acao): Estado {
       a.redes.forEach((rede, k) => {
         const quando = new Date(Date.parse(a.quando) + k * 30 * 60_000).toISOString()
         const p: Post = { id: id(), n: a.n, rede, quando, legenda: a.legenda, estado: s.contas?.[rede] ? 'agendado' : 'manual' }
+        if (rede === 'tiktok' && p.estado === 'agendado') p.aviso = 'Falta escolher a privacidade e as opções do TikTok antes de postar.'
         s.posts.push(p)
       })
       break
@@ -132,6 +133,14 @@ export function aplicar(e: Estado, a: Acao): Estado {
       p.estado = a.estado
       if (a.estado !== 'falhou') p.erro = undefined
       if (a.views !== undefined) p.views = a.views
+      break
+    }
+    case 'post.tiktok': {
+      const p = s.posts.find((x) => x.id === a.id)
+      if (!p || p.rede !== 'tiktok') throw new ErroAcao('Post do TikTok não encontrado.')
+      if (!a.tiktok.privacidade) throw new ErroAcao('Escolha quem pode ver o vídeo.')
+      p.tiktok = { ...a.tiktok }
+      if (p.aviso?.startsWith('Falta escolher')) p.aviso = undefined
       break
     }
     case 'post.reagendar': {
