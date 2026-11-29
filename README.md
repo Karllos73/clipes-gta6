@@ -20,6 +20,7 @@ Comece por **[CONTEXTO.md](CONTEXTO.md)**: tem as regras, o estilo de edição a
 | `tendencias/` | Listas diárias do "Caçador de tendências GTA 6" |
 | `perfil/` | Bio do canal |
 | `memoria/` | Cópia bruta das notas de memória do projeto no Claude (28/11/2026) |
+| `web/` | Esboço do front-end do painel (Vite + React). Veja `web/README.md` |
 
 ## O que NÃO está aqui
 Vídeos (.mp4), partes .bin, músicas, efeitos sonoros, miniaturas e o modelo whisper. São pesados e/ou de terceiros, e ficam só no PC (`Downloads\clipes-gta6`). O `.gitignore` bloqueia esses arquivos.
