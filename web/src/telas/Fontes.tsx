@@ -3,9 +3,12 @@ import type { Estilo, Fonte } from '../../shared/tipos'
 import { useEstado } from '../estado'
 import { Topo, Vazio, mil } from '../componentes/comum'
 import { dataHora, ESTILOS, tempo } from '../rotulos'
+import { buscarAgora } from '../api'
 
 export default function Fontes() {
-  const { estado, acao, ocupado } = useEstado()
+  const { estado, acao, ocupado, recarregar } = useEstado()
+  const [buscando, setBuscando] = useState(false)
+  const [msgBusca, setMsgBusca] = useState<string | null>(null)
   const [streamer, setStreamer] = useState('todos')
   const [mostrarDescartados, setMostrarDescartados] = useState(false)
   const [link, setLink] = useState('')
@@ -28,8 +31,35 @@ export default function Fontes() {
     <>
       <Topo
         titulo="Buscar VODs e clipes"
-        sub="Cole links da Twitch, Kick, YouTube ou do Google Drive. A busca automática por streamer chega na próxima etapa."
+        sub="Clipes de GTA VI dos streamers da Twitch (busca sozinha todo dia às 7h) e links que você cola."
+        acoes={
+          <button
+            className="btn prim"
+            disabled={buscando}
+            onClick={async () => {
+              setBuscando(true)
+              setMsgBusca(null)
+              try {
+                const r = await buscarAgora()
+                setMsgBusca(`${r.encontrados} clipe(s) novo(s).${r.erros.length ? ' Falhou: ' + r.erros.join('; ') : ''}`)
+              } catch (e) {
+                setMsgBusca(e instanceof Error ? e.message : String(e))
+              } finally {
+                setBuscando(false)
+                recarregar()
+              }
+            }}
+          >
+            {buscando ? 'Buscando…' : '⟳ Buscar agora'}
+          </button>
+        }
       />
+      {(msgBusca || estado.busca) && (
+        <div className="mini" style={{ marginBottom: 12 }}>
+          {msgBusca ?? `Última busca: ${dataHora(estado.busca!.ultima)}, ${estado.busca!.encontrados} novo(s).`}
+          {!msgBusca && estado.busca?.erro && <span style={{ color: 'var(--amarelo)' }}> {estado.busca.erro}</span>}
+        </div>
+      )}
 
       <div className="grade g-2-1">
         <section className="cartao">

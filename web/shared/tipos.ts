@@ -34,6 +34,7 @@ export type Etapa = 'baixando' | 'baixado' | 'transcrevendo' | 'renderizando' | 
 export type ItemFila = {
   n: number
   fonteId?: string
+  url?: string // link da fonte, para o PC baixar
   streamer: string
   gancho: string
   estilo: Estilo
@@ -86,6 +87,7 @@ export type Estado = {
   estrategias: Estrategia[]
   alertas: string[]
   pc: { ultimoContato?: string }
+  busca?: { ultima: string; encontrados: number; erro?: string }
   atualizadoEm: string
 }
 

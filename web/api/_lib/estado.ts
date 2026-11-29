@@ -87,7 +87,7 @@ export function aplicar(e: Estado, a: Acao): Estado {
       const n = s.numeracao.proximoClipe
       s.numeracao.proximoClipe = n + 1
       s.fila.push({
-        n, fonteId: f.id, streamer: f.streamer, gancho: a.gancho.trim() || f.titulo.toUpperCase(), estilo: a.estilo,
+        n, fonteId: f.id, url: f.url, streamer: f.streamer, gancho: a.gancho.trim() || f.titulo.toUpperCase(), estilo: a.estilo,
         duracao: f.duracao, etapa: f.estado === 'baixado' ? 'baixado' : 'baixando', progresso: 0, atualizadoEm: agora,
       })
       if (f.estado === 'novo') f.estado = 'na fila do PC'
