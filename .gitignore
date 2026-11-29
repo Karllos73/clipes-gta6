@@ -33,3 +33,4 @@ scripts/*-tmp/
 *.log
 *.info.json
 __pycache__/
+scripts/agente.json
