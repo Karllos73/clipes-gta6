@@ -385,6 +385,23 @@ def vigiar_prontos():
             log(f"{nome}: não consegui subir agora ({e}); tento de novo depois")
 
 
+def mover_rejeitados(nomes):
+    """Clipes rejeitados no site saem da pasta prontos (vão para prontos/rejeitados, dá para recuperar)."""
+    for nome in nomes:
+        if not NOME_PRONTO.match(nome):
+            continue
+        try:
+            origem = os.path.join(PRONTOS, nome)
+            if os.path.exists(origem):
+                destino = os.path.join(PRONTOS, "rejeitados")
+                os.makedirs(destino, exist_ok=True)
+                os.replace(origem, os.path.join(destino, nome))
+                log(f"{nome}: rejeitado no site, movido para prontos/rejeitados")
+            api("POST", "/api/pc", {"tipo": "movido", "n": 0, "arquivo": nome})
+        except Exception as e:
+            log(f"{nome}: não consegui mover ({e})")
+
+
 def main():
     log(f"agente ligado em {SITE}. Ctrl+C para parar.")
     os.makedirs(PASTA, exist_ok=True)
@@ -394,6 +411,7 @@ def main():
             r = api("GET", "/api/pc")
             for item in sorted(r["tarefas"], key=lambda x: x["n"]):
                 tratar(item, r["streamers"])
+            mover_rejeitados(r.get("rejeitados", []))
             vigiar_prontos()
         except Exception as e:
             log("sem contato com o site:", e)

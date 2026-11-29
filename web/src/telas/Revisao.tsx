@@ -135,7 +135,19 @@ function Detalhe({ clipe }: { clipe: ItemFila }) {
 
           <label className="mini" htmlFor="nota" style={{ display: 'block', marginTop: 16 }}>Pedir para refazer</label>
           <textarea id="nota" className="campo" placeholder="Ex.: zoom no rosto entrou tarde, trocar a música" value={nota} onChange={(e) => setNota(e.target.value)} />
-          <button className="btn perigo mt" disabled={ocupado || !nota.trim()} onClick={() => acao({ tipo: 'revisao.refazer', n: clipe.n, nota })}>↺ Refazer</button>
+          <div className="linha mt">
+            <button className="btn perigo" disabled={ocupado || !nota.trim()} onClick={() => acao({ tipo: 'revisao.refazer', n: clipe.n, nota })}>↺ Refazer</button>
+            <button
+              className="btn perigo"
+              disabled={ocupado}
+              onClick={() => {
+                if (window.confirm(`Rejeitar e excluir o clipe #${clipe.n}? O vídeo sai do site e, no PC, vai para a pasta prontos/rejeitados.`))
+                  acao({ tipo: 'revisao.rejeitar', n: clipe.n })
+              }}
+            >
+              🗑 Rejeitar e excluir
+            </button>
+          </div>
         </section>
       </div>
     </>
