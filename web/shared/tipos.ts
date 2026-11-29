@@ -104,6 +104,7 @@ export type Estado = {
   pc: { ultimoContato?: string }
   busca?: { ultima: string; encontrados: number; erro?: string }
   contas?: Partial<Record<Rede, { nome?: string; conectadoEm: string }>>
+  rejeitados?: string[] // arquivos da pasta "prontos" que o PC deve mover para prontos/rejeitados
   atualizadoEm: string
 }
 
@@ -116,6 +117,7 @@ export type Acao =
   | { tipo: 'fila.remover'; n: number }
   | { tipo: 'revisao.aprovar'; n: number; legenda: string; redes: Rede[]; quando: string }
   | { tipo: 'revisao.refazer'; n: number; nota: string }
+  | { tipo: 'revisao.rejeitar'; n: number }
   | { tipo: 'post.estado'; id: string; estado: EstadoPost; views?: number }
   | { tipo: 'post.reagendar'; id: string; quando: string }
   | { tipo: 'post.tiktok'; id: string; tiktok: AjustesTiktok }

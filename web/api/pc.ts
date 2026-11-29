@@ -10,13 +10,14 @@ export async function GET(req: Request) {
   const agora = new Date().toISOString()
   const estado = await mudar((e) => ({ ...e, pc: { ...e.pc, ultimoContato: agora } }))
   const tarefas = estado.fila.filter((f) => f.etapa === 'baixando' || f.etapa === 'baixado' || f.etapa === 'renderizando' || f.etapa === 'transcrevendo')
-  return json({ tarefas, streamers: estado.streamers })
+  return json({ tarefas, streamers: estado.streamers, rejeitados: estado.rejeitados ?? [] })
 }
 
 type Pedido =
   | { tipo: 'atualizar'; n: number; campos: Partial<Pick<ItemFila, 'etapa' | 'progresso' | 'duracao' | 'arquivo' | 'nota'>> }
   | { tipo: 'erro'; n: number; mensagem: string }
   | { tipo: 'upload'; n: number }
+  | { tipo: 'movido'; n: number; arquivo: string } // o PC já tirou o arquivo rejeitado da pasta prontos
   | { tipo: 'reservar'; n: number } // n = número no nome do arquivo (0 se não tiver)
   | { tipo: 'importar'; n: number; arquivo: string; legenda?: string; streamer?: string; estilo?: string; duracao?: number }
 
@@ -29,6 +30,10 @@ export async function POST(req: Request) {
   if (!p || typeof p.n !== 'number') return json({ erro: 'Pedido inválido.' }, 400)
   try {
     // vídeo editado fora do site (pasta "prontos"): reserva um número e devolve onde subir
+    if (p.tipo === 'movido') {
+      await mudar((e) => ({ ...e, rejeitados: (e.rejeitados ?? []).filter((x) => x !== p.arquivo) }))
+      return json({ ok: true })
+    }
     if (p.tipo === 'reservar') {
       let n = 0
       await mudar((e) => {

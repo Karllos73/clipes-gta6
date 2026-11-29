@@ -119,6 +119,19 @@ export function aplicar(e: Estado, a: Acao): Estado {
       })
       break
     }
+    case 'revisao.rejeitar': {
+      // tira da fila e dos posts que ainda não saíram; o vídeo é apagado pela API
+      const i = item(a.n)
+      s.fila = s.fila.filter((f) => f.n !== a.n)
+      s.posts = s.posts.filter((p) => p.n !== a.n || p.estado === 'postado')
+      if (i.fonteId) {
+        const f = s.fontes.find((x) => x.id === i.fonteId)
+        if (f) f.estado = 'descartado'
+      }
+      const arquivo = i.externo ?? `clipe-${a.n}.mp4`
+      s.rejeitados = [...(s.rejeitados ?? []).filter((x) => x !== arquivo), arquivo]
+      break
+    }
     case 'revisao.refazer': {
       const i = item(a.n)
       i.etapa = 'renderizando'
