@@ -1,5 +1,7 @@
-import { useState } from 'react'
-import type { Streamer } from '../../shared/tipos'
+import { useEffect, useState } from 'react'
+import type { Rede, Streamer } from '../../shared/tipos'
+import { desconectar, statusContas, urlConectar } from '../api'
+import { dataHora, REDES } from '../rotulos'
 import { useEstado } from '../estado'
 import { Topo } from '../componentes/comum'
 
@@ -32,6 +34,7 @@ export default function Ajustes() {
           <div className="mini mt">O download da Twitch e do YouTube só funciona no PC (yt-dlp com cookies do Firefox).</div>
         </section>
       </div>
+      <Contas />
       <section className="cartao mt">
         <h2>Streamers acompanhados</h2>
         <div className="tabela-wrap">
@@ -71,5 +74,49 @@ export default function Ajustes() {
         </div>
       </section>
     </>
+  )
+}
+
+const PASSO: Record<Rede, string> = {
+  shorts: 'Precisa de GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET no Vercel. Até o Google aprovar o app, os vídeos sobem como privados.',
+  reels: 'Precisa de INSTAGRAM_APP_ID e INSTAGRAM_APP_SECRET no Vercel. A conta do Instagram tem que ser profissional.',
+  tiktok: 'Precisa de TIKTOK_CLIENT_KEY e TIKTOK_CLIENT_SECRET no Vercel. Até o TikTok aprovar o app, os posts ficam só para você.',
+}
+
+function Contas() {
+  const { estado, recarregar } = useEstado()
+  const [config, setConfig] = useState<Record<string, boolean> | null>(null)
+  const [erro, setErro] = useState('')
+  useEffect(() => {
+    statusContas().then((r) => setConfig(r.configurado)).catch((e) => setErro(String(e.message ?? e)))
+  }, [])
+  return (
+    <section className="cartao mt">
+      <h2>Contas para postar sozinho</h2>
+      <div className="mini">Com a conta conectada, o post aprovado sai no horário marcado, mesmo com o PC desligado.</div>
+      {erro && <div className="alerta">⚠ {erro}</div>}
+      <div className="grade g3 mt">
+        {(Object.keys(REDES) as Rede[]).map((r) => {
+          const conta = estado.contas?.[r]
+          const pronto = config?.[r]
+          return (
+            <div key={r} className="cartao">
+              <b>{REDES[r].nome}</b>
+              {conta ? (
+                <>
+                  <div className="s-verde mt">● Conectada{conta.nome ? `: ${conta.nome}` : ''}</div>
+                  <div className="mini">desde {dataHora(conta.conectadoEm)}</div>
+                  <button className="btn peq perigo mt" onClick={async () => { await desconectar(r).catch(() => {}); recarregar() }}>Desconectar</button>
+                </>
+              ) : pronto ? (
+                <a className="btn ok mt" href={urlConectar(r)}>Conectar conta</a>
+              ) : (
+                <div className="mini mt">{config ? PASSO[r] : 'Verificando…'}</div>
+              )}
+            </div>
+          )
+        })}
+      </div>
+    </section>
   )
 }

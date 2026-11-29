@@ -46,3 +46,7 @@ export const enviarAcao = (a: Acao) => chamar<Estado>('/api/estado', { method: '
 export const buscarAgora = () =>
   chamar<{ encontrados: number; erros: string[]; estado: Estado }>('/api/buscar', { method: 'POST' })
 export const linkVideo = (n: number) => chamar<{ url: string }>(`/api/video?n=${n}`)
+export const statusContas = () => chamar<{ configurado: Record<string, boolean> }>('/api/contas')
+export const desconectar = (rede: string) => chamar<Estado>('/api/contas', { method: 'POST', body: JSON.stringify({ rede }) })
+export const postarAgora = (id: string) => chamar<{ estado: Estado }>('/api/publicar', { method: 'POST', body: JSON.stringify({ id }) })
+export const urlConectar = (rede: string) => `/api/conectar?rede=${rede}&t=${encodeURIComponent(token() ?? '')}`

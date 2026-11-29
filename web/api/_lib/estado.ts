@@ -110,10 +110,10 @@ export function aplicar(e: Estado, a: Acao): Estado {
       i.legenda = a.legenda
       i.nota = undefined
       i.atualizadoEm = agora
-      // Reels sai como "manual" até a postagem automática do Instagram existir.
+      // Rede com conta conectada sai sozinha; as outras ficam "manual" (você posta).
       a.redes.forEach((rede, k) => {
         const quando = new Date(Date.parse(a.quando) + k * 30 * 60_000).toISOString()
-        const p: Post = { id: id(), n: a.n, rede, quando, legenda: a.legenda, estado: 'manual' }
+        const p: Post = { id: id(), n: a.n, rede, quando, legenda: a.legenda, estado: s.contas?.[rede] ? 'agendado' : 'manual' }
         s.posts.push(p)
       })
       break
@@ -130,7 +130,17 @@ export function aplicar(e: Estado, a: Acao): Estado {
       const p = s.posts.find((x) => x.id === a.id)
       if (!p) throw new ErroAcao('Post não encontrado.')
       p.estado = a.estado
+      if (a.estado !== 'falhou') p.erro = undefined
       if (a.views !== undefined) p.views = a.views
+      break
+    }
+    case 'post.reagendar': {
+      const p = s.posts.find((x) => x.id === a.id)
+      if (!p) throw new ErroAcao('Post não encontrado.')
+      if (Number.isNaN(Date.parse(a.quando))) throw new ErroAcao('Data inválida.')
+      p.quando = new Date(a.quando).toISOString()
+      if (p.estado === 'falhou') p.estado = s.contas?.[p.rede] ? 'agendado' : 'manual'
+      p.erro = undefined
       break
     }
     case 'post.remover':
