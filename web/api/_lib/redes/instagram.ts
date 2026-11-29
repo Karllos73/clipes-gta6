@@ -46,7 +46,24 @@ async function trocarUnificado(code: string, redirect: string) {
     ).catch(() => ({ data: [] }))
     ig = pags.data.find((p) => p.instagram_business_account)?.instagram_business_account?.id ?? ''
   }
-  if (!ig) throw new Error('Não achei a conta do Instagram. No login, selecione a conta do AnalogVice nos ativos.')
+  // usuário do sistema: procura nas contas do Instagram dos portfólios liberados
+  if (!ig) {
+    const negocios = new Set<string>()
+    for (const g of dbg.data.granular_scopes ?? []) if (g.scope === 'business_management') g.target_ids?.forEach((t) => negocios.add(t))
+    const meus = await pedirJson<{ data: { id: string }[] }>(`${GF}/me/businesses?access_token=${encodeURIComponent(token)}`).catch(() => ({ data: [] }))
+    meus.data.forEach((b) => negocios.add(b.id))
+    for (const b of negocios) {
+      for (const borda of ['owned_instagram_accounts', 'instagram_accounts', 'client_instagram_accounts']) {
+        const r = await pedirJson<{ data: { id: string }[] }>(`${GF}/${b}/${borda}?access_token=${encodeURIComponent(token)}`).catch(() => ({ data: [] }))
+        if (r.data[0]) { ig = r.data[0].id; break }
+      }
+      if (ig) break
+    }
+  }
+  if (!ig) {
+    const escopos = (dbg.data.granular_scopes ?? []).map((g) => `${g.scope}${g.target_ids?.length ? `(${g.target_ids.length})` : ''}`).join(', ') || 'nenhum'
+    throw new Error(`Não achei a conta do Instagram. A Meta liberou: ${escopos}. No login, selecione a conta do AnalogVice nos ativos.`)
+  }
   const eu = await pedirJson<{ username?: string }>(`${GF}/${ig}?fields=username&access_token=${encodeURIComponent(token)}`).catch(() => ({ username: undefined }))
   return { access_token: token, expira, usuario: ig, nome: eu.username, host: GF }
 }
