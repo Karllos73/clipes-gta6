@@ -18,6 +18,19 @@ async function tk<T>(url: string, token: string, corpo: unknown): Promise<T> {
   return r.data
 }
 
+export type CriadorTiktok = {
+  creator_avatar_url?: string
+  creator_username?: string
+  creator_nickname?: string
+  privacy_level_options: string[]
+  comment_disabled?: boolean
+  duet_disabled?: boolean
+  stitch_disabled?: boolean
+  max_video_post_duration_sec?: number
+}
+
+export const criadorTiktok = (token: string) => tk<CriadorTiktok>(`${API}/post/publish/creator_info/query/`, token, {})
+
 type TokenTk = { access_token: string; refresh_token: string; expires_in: number; open_id: string }
 
 export const tiktok: Conector = {
@@ -42,18 +55,27 @@ export const tiktok: Conector = {
     return { ...t, access_token: r.access_token, refresh_token: r.refresh_token, expira: Date.now() + r.expires_in * 1000 }
   },
   async publicar(v, t) {
-    const info = await tk<{ privacy_level_options: string[]; max_video_post_duration_sec?: number }>(
-      `${API}/post/publish/creator_info/query/`, t.access_token, {},
-    )
-    const publico = info.privacy_level_options.includes('PUBLIC_TO_EVERYONE')
-    const privacidade = publico ? 'PUBLIC_TO_EVERYONE' : 'SELF_ONLY'
+    const aj = v.tiktok
+    if (!aj?.privacidade) throw new Error('Falta escolher a privacidade e as opções do TikTok neste post.')
+    const info = await criadorTiktok(t.access_token)
+    if (!info.privacy_level_options.includes(aj.privacidade)) throw new Error(`O TikTok não aceita a privacidade ${aj.privacidade} agora. Escolha outra.`)
+    const privacidade = aj.privacidade
+    const publico = privacidade === 'PUBLIC_TO_EVERYONE'
     const tamanho = v.bytes.byteLength
     // arquivos até 64 MB vão num pedaço só
     const MB = 1024 * 1024
     const pedaco = tamanho <= 64 * MB ? tamanho : 10 * MB
     const total = Math.floor(tamanho / pedaco)
     const ini = await tk<{ publish_id: string; upload_url: string }>(`${API}/post/publish/video/init/`, t.access_token, {
-      post_info: { title: v.legenda.slice(0, 2200), privacy_level: privacidade, disable_comment: false, disable_duet: false, disable_stitch: false },
+      post_info: {
+        title: v.legenda.slice(0, 2200),
+        privacy_level: privacidade,
+        disable_comment: info.comment_disabled || !aj.comentarios,
+        disable_duet: info.duet_disabled || !aj.dueto,
+        disable_stitch: info.stitch_disabled || !aj.stitch,
+        brand_content_toggle: aj.comercial === 'parceria',
+        brand_organic_toggle: aj.comercial === 'propria',
+      },
       source_info: { source: 'FILE_UPLOAD', video_size: tamanho, chunk_size: pedaco, total_chunk_count: total },
     })
     for (let i = 0; i < total; i++) {
@@ -68,7 +90,7 @@ export const tiktok: Conector = {
     }
     return {
       id: ini.publish_id,
-      aviso: publico ? undefined : 'O TikTok publicou como "Somente eu" (app ainda sem auditoria). Mude para público no app.',
+      aviso: publico ? 'Enviado. O TikTok pode levar alguns minutos para processar o vídeo.' : 'Enviado com privacidade restrita, como você escolheu.',
     }
   },
 }

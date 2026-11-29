@@ -17,7 +17,7 @@ export async function GET() {
     }))
   }
   const vencidos = e.posts
-    .filter((p) => p.estado === 'agendado' && Date.parse(p.quando) <= agora && e.contas?.[p.rede])
+    .filter((p) => p.estado === 'agendado' && Date.parse(p.quando) <= agora && e.contas?.[p.rede] && (p.rede !== 'tiktok' || p.tiktok?.privacidade))
     .sort((a, b) => a.quando.localeCompare(b.quando))
     .slice(0, 3)
   const feitos = []

@@ -50,3 +50,14 @@ export const statusContas = () => chamar<{ configurado: Record<string, boolean> 
 export const desconectar = (rede: string) => chamar<Estado>('/api/contas', { method: 'POST', body: JSON.stringify({ rede }) })
 export const postarAgora = (id: string) => chamar<{ estado: Estado }>('/api/publicar', { method: 'POST', body: JSON.stringify({ id }) })
 export const urlConectar = (rede: string) => `/api/conectar?rede=${rede}&t=${encodeURIComponent(token() ?? '')}`
+export type CriadorTiktok = {
+  creator_avatar_url?: string
+  creator_username?: string
+  creator_nickname?: string
+  privacy_level_options: string[]
+  comment_disabled?: boolean
+  duet_disabled?: boolean
+  stitch_disabled?: boolean
+  max_video_post_duration_sec?: number
+}
+export const criadorTiktok = () => chamar<CriadorTiktok>('/api/contas?criador=tiktok')
