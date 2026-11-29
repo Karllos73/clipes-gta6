@@ -20,7 +20,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 cfg = json.load(open(os.path.join(AQUI, "agente.json"), encoding="utf8"))
 ROOT = cfg.get("pasta", r"C:/Users/Pichau/Downloads/clipes-gta6")
 VENV_PY = cfg.get("python_midia", r"C:/Users/Pichau/.venvs/media/Scripts/python.exe")
-YTDLP_PY = cfg.get("python_ytdlp", "python")
+YTDLP_PY = cfg.get("python_ytdlp")  # vazio = procura sozinho
 PASTA = os.path.join(ROOT, "site")  # site/<n>/ com fonte, words.json e spec.json
 PRONTOS = os.path.join(ROOT, "prontos")
 INTERVALO = 60
@@ -75,6 +75,36 @@ def id_drive(url):
     return m.group(1) if m else None
 
 
+def achar_ytdlp():
+    """Acha um jeito de rodar o yt-dlp. Se nenhum Python tiver, instala no venv de mídia."""
+    candidatos = []
+    if YTDLP_PY:
+        candidatos.append([YTDLP_PY, "-m", "yt_dlp"])
+    candidatos += [[VENV_PY, "-m", "yt_dlp"], ["py", "-m", "yt_dlp"], ["python", "-m", "yt_dlp"], ["yt-dlp"]]
+    for c in candidatos:
+        try:
+            if subprocess.run(c + ["--version"], capture_output=True, text=True, timeout=60).returncode == 0:
+                return c
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+    log("yt-dlp não encontrado: instalando no venv de mídia")
+    r = subprocess.run([VENV_PY, "-m", "pip", "install", "-U", "yt-dlp"], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError("não achei o yt-dlp e não consegui instalar: " + (r.stderr or r.stdout)[-200:])
+    return [VENV_PY, "-m", "yt_dlp"]
+
+
+_YTDLP = None
+
+
+def ytdlp():
+    global _YTDLP
+    if _YTDLP is None:
+        _YTDLP = achar_ytdlp()
+        log("yt-dlp: " + " ".join(_YTDLP))
+    return _YTDLP
+
+
 def baixar(item):
     n, url = item["n"], item.get("url")
     if not url:
@@ -93,11 +123,12 @@ def baixar(item):
         urllib.request.urlretrieve(link, tmp)
         os.replace(tmp, destino)
     else:
-        cmd = [YTDLP_PY, "-m", "yt_dlp", "-f", "bv*[height>=1080]+ba/b[height>=1080]/bv*+ba/b",
+        base = ytdlp()
+        cmd = base + ["-f", "bv*[height>=1080]+ba/b[height>=1080]/bv*+ba/b",
                "--merge-output-format", "mp4", "-o", destino, url]
         r = subprocess.run(cmd, capture_output=True, text=True)
         if r.returncode != 0 and "youtube" in url:  # YouTube às vezes pede login: tenta com o Firefox
-            r = subprocess.run(cmd[:3] + ["--cookies-from-browser", "firefox"] + cmd[3:], capture_output=True, text=True)
+            r = subprocess.run(base + ["--cookies-from-browser", "firefox"] + cmd[len(base):], capture_output=True, text=True)
         if r.returncode != 0:
             raise RuntimeError("yt-dlp falhou: " + (r.stderr or r.stdout)[-300:])
     return destino
