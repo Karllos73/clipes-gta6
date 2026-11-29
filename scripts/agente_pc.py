@@ -96,6 +96,26 @@ def achar_ytdlp():
 
 _YTDLP = None
 
+# módulo -> pacote do pip, para o venv de mídia (transcrição e rastreio do rosto)
+DEPENDENCIAS = {"faster_whisper": "faster-whisper", "cv2": "opencv-python", "numpy": "numpy"}
+
+
+def garantir_midia():
+    """Confere se o venv de mídia tem o que words.py e estilos.py usam; instala o que faltar."""
+    faltam = []
+    for mod, pacote in DEPENDENCIAS.items():
+        r = subprocess.run([VENV_PY, "-c", f"import {mod}"], capture_output=True, text=True)
+        if r.returncode != 0:
+            faltam.append(pacote)
+    if not faltam:
+        return
+    log("instalando no venv de mídia: " + ", ".join(faltam) + " (só na primeira vez, pode levar uns minutos)")
+    r = subprocess.run([VENV_PY, "-m", "pip", "install"] + faltam, capture_output=True, text=True)
+    if r.returncode != 0:
+        log("não consegui instalar: " + (r.stderr or r.stdout)[-400:])
+    else:
+        log("pronto")
+
 
 def ytdlp():
     global _YTDLP
@@ -280,6 +300,7 @@ def tratar(item, streamers):
 def main():
     log(f"agente ligado em {SITE}. Ctrl+C para parar.")
     os.makedirs(PASTA, exist_ok=True)
+    garantir_midia()
     while True:
         try:
             r = api("GET", "/api/pc")
