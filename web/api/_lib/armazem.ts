@@ -9,11 +9,20 @@ const CAMINHO = 'painel/estado.json'
 type Lido = { estado: Estado; etag?: string }
 
 async function lerBlob(): Promise<Lido> {
-  const { get } = await import('@vercel/blob')
+  const { get, head, BlobNotFoundError } = await import('@vercel/blob')
+  // O ETag do head() vem da API de controle e é o mesmo que o put(ifMatch) espera;
+  // o ETag da leitura pelo CDN pode vir em outro formato.
+  let etag: string
+  try {
+    etag = (await head(CAMINHO)).etag
+  } catch (e) {
+    if (e instanceof BlobNotFoundError) return { estado: estadoInicial() }
+    throw e
+  }
   const r = await get(CAMINHO, { access: 'private', useCache: false })
   if (!r) return { estado: estadoInicial() }
   const texto = await new Response(r.stream).text()
-  return { estado: JSON.parse(texto) as Estado, etag: r.blob.etag }
+  return { estado: JSON.parse(texto) as Estado, etag }
 }
 
 async function salvarBlob(estado: Estado, etag?: string) {
@@ -64,6 +73,7 @@ export async function mudar(fn: (e: Estado) => Estado): Promise<Estado> {
       return novo
     } catch (err) {
       if (tentativa === 2 || !/precondition|412|etag/i.test(String(err))) throw err
+      await new Promise((r) => setTimeout(r, 150 * (tentativa + 1)))
     }
   }
   throw new Error('Não consegui salvar.')

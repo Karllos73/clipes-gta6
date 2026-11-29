@@ -185,9 +185,13 @@ def renderizar(spec_path):
 def subir(n, arquivo):
     alvo = api("POST", "/api/pc", {"tipo": "upload", "n": n})
     dados = open(arquivo, "rb").read()
+    # mesmo jeito do SDK da Vercel: a loja vem dentro do token de delegação da URL
+    import base64, urllib.parse
+    deleg = urllib.parse.parse_qs(urllib.parse.urlparse(alvo["url"]).query)["vercel-blob-delegation"][0].split(".")[0]
+    loja = json.loads(base64.urlsafe_b64decode(deleg + "=" * (-len(deleg) % 4)))["storeId"]
     req = urllib.request.Request(alvo["url"], data=dados, method="PUT", headers={
         "x-api-version": "13", "x-vercel-blob-access": "private", "x-content-type": "video/mp4",
-        "x-allow-overwrite": "1", "x-add-random-suffix": "0", "content-type": "video/mp4",
+        "x-vercel-blob-store-id": loja, "content-type": "video/mp4",
     })
     with urllib.request.urlopen(req, timeout=600) as r:
         r.read()
