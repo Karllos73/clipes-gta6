@@ -1,20 +1,22 @@
 import type { Tela } from '../App'
-import { ESTILOS, FILA, type Etapa } from '../dados'
+import type { Estilo, Etapa } from '../../shared/tipos'
+import { useEstado } from '../estado'
 import { Barra, Topo } from '../componentes/comum'
+import { ESTILOS, tempo } from '../rotulos'
 
-const COLUNAS: Etapa[] = ['baixado', 'transcrevendo', 'renderizando', 'em revisão']
+const COLUNAS: Etapa[] = ['baixando', 'baixado', 'transcrevendo', 'renderizando', 'em revisão']
 
 export default function Fila({ ir }: { ir: (t: Tela) => void }) {
+  const { estado, acao, ocupado } = useEstado()
   return (
     <>
       <Topo
         titulo="Fila de edição"
-        sub="Cada clipe passa por transcrição (faster-whisper), rastreio do rosto e renderização no estilo escolhido."
-        acoes={<button className="btn">Pausar fila</button>}
+        sub="O PC pega cada clipe daqui, baixa, transcreve, rastreia o rosto e renderiza no estilo escolhido."
       />
-      <div className="kanban">
+      <div className="kanban" style={{ gridTemplateColumns: `repeat(${COLUNAS.length}, minmax(210px, 1fr))` }}>
         {COLUNAS.map((c) => {
-          const itens = FILA.filter((f) => f.etapa === c)
+          const itens = estado.fila.filter((f) => f.etapa === c)
           return (
             <section key={c} className="coluna">
               <h3>{c} <span>{itens.length}</span></h3>
@@ -25,13 +27,23 @@ export default function Fila({ ir }: { ir: (t: Tela) => void }) {
                     <span className="selo s-roxo">{f.estilo}</span>
                   </div>
                   <b>{f.gancho.replace(' | ', ' ')}</b>
-                  <div className="mini">{f.streamer} · {f.duracao}s · {ESTILOS[f.estilo]}</div>
-                  {c !== 'em revisão' && c !== 'baixado' && <Barra valor={f.progresso} />}
+                  <div className="mini">{f.streamer} · {tempo(f.duracao)} · {ESTILOS[f.estilo]}</div>
+                  {f.nota && <div className="mini" style={{ color: 'var(--amarelo)' }}>Ajuste: {f.nota}</div>}
+                  {(c === 'transcrevendo' || c === 'renderizando') && <Barra valor={f.progresso} />}
                   {c === 'em revisão' && <button className="btn peq prim" onClick={() => ir('revisao')}>Revisar</button>}
-                  {c === 'baixado' && (
-                    <select className="campo" defaultValue={f.estilo} aria-label="Estilo de edição">
-                      {Object.entries(ESTILOS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-                    </select>
+                  {(c === 'baixando' || c === 'baixado') && (
+                    <div className="linha">
+                      <select
+                        className="campo"
+                        value={f.estilo}
+                        disabled={ocupado}
+                        aria-label="Estilo de edição"
+                        onChange={(e) => acao({ tipo: 'fila.atualizar', n: f.n, campos: { estilo: e.target.value as Estilo } })}
+                      >
+                        {Object.entries(ESTILOS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                      </select>
+                      <button className="btn peq perigo" disabled={ocupado} onClick={() => acao({ tipo: 'fila.remover', n: f.n })}>Tirar</button>
+                    </div>
                   )}
                 </article>
               ))}

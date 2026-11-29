@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { FILA, FONTES, RESUMO } from './dados'
+import { useEstado } from './estado'
 import Painel from './telas/Painel'
 import Fontes from './telas/Fontes'
 import Fila from './telas/Fila'
@@ -11,11 +11,11 @@ import Ajustes from './telas/Ajustes'
 
 export type Tela = 'painel' | 'fontes' | 'fila' | 'revisao' | 'agenda' | 'tendencias' | 'compilados' | 'ajustes'
 
-const MENU: { id: Tela; nome: string; ic: string; cont?: number }[] = [
+const MENU: { id: Tela; nome: string; ic: string }[] = [
   { id: 'painel', nome: 'Painel', ic: '◉' },
-  { id: 'fontes', nome: 'Buscar VODs', ic: '⌕', cont: FONTES.filter((f) => f.estado === 'novo').length },
+  { id: 'fontes', nome: 'Buscar VODs', ic: '⌕' },
   { id: 'fila', nome: 'Fila de edição', ic: '✂' },
-  { id: 'revisao', nome: 'Revisão', ic: '▶', cont: FILA.filter((f) => f.etapa === 'em revisão').length },
+  { id: 'revisao', nome: 'Revisão', ic: '▶' },
   { id: 'agenda', nome: 'Agenda e posts', ic: '▦' },
   { id: 'tendencias', nome: 'Tendências', ic: '↗' },
   { id: 'compilados', nome: 'Compilados', ic: '▭' },
@@ -27,8 +27,14 @@ function telaDaUrl(): Tela {
   return MENU.some((m) => m.id === h) ? h : 'painel'
 }
 
+// PC conta como online se falou com o site nos últimos 3 minutos.
+export function pcOnline(ultimo?: string) {
+  return ultimo ? Date.now() - Date.parse(ultimo) < 3 * 60_000 : false
+}
+
 export default function App() {
   const [tela, setTela] = useState<Tela>(telaDaUrl)
+  const { estado, sair } = useEstado()
 
   useEffect(() => {
     const ouvir = () => setTela(telaDaUrl())
@@ -40,6 +46,12 @@ export default function App() {
     window.location.hash = t
     window.scrollTo(0, 0)
   }
+
+  const contagem: Partial<Record<Tela, number>> = {
+    fontes: estado.fontes.filter((f) => f.estado === 'novo').length,
+    revisao: estado.fila.filter((f) => f.etapa === 'em revisão').length,
+  }
+  const online = pcOnline(estado.pc.ultimoContato)
 
   return (
     <div className="app">
@@ -55,14 +67,13 @@ export default function App() {
           <button key={m.id} className={'nav-item' + (tela === m.id ? ' ativo' : '')} onClick={() => ir(m.id)}>
             <span className="ic" aria-hidden>{m.ic}</span>
             {m.nome}
-            {m.cont ? <span className="cont">{m.cont}</span> : null}
+            {contagem[m.id] ? <span className="cont">{contagem[m.id]}</span> : null}
           </button>
         ))}
         <div className="lateral-rodape">
-          <div className="linha">
-            <span className={'selo ' + (RESUMO.pcOnline ? 's-verde' : 's-vermelho')}>● PC {RESUMO.pcOnline ? 'online' : 'offline'}</span>
-          </div>
+          <span className={'selo ' + (online ? 's-verde' : 's-cinza')}>● PC {online ? 'online' : 'offline'}</span>
           <div className="mini mt">Downloads e renderização rodam no PC (Downloads\clipes-gta6).</div>
+          <button className="btn peq mt" onClick={sair}>Sair</button>
         </div>
       </nav>
       <main className="conteudo">
@@ -71,7 +82,7 @@ export default function App() {
         {tela === 'fila' && <Fila ir={ir} />}
         {tela === 'revisao' && <Revisao />}
         {tela === 'agenda' && <Agenda />}
-        {tela === 'tendencias' && <Tendencias />}
+        {tela === 'tendencias' && <Tendencias ir={ir} />}
         {tela === 'compilados' && <Compilados />}
         {tela === 'ajustes' && <Ajustes />}
       </main>

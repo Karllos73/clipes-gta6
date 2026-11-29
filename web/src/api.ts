@@ -1,0 +1,45 @@
+import type { Acao, Estado } from '../shared/tipos'
+
+const CHAVE = 'painel-token'
+
+export function token(): string | null {
+  try {
+    return localStorage.getItem(CHAVE)
+  } catch {
+    return null
+  }
+}
+
+export function sair() {
+  try {
+    localStorage.removeItem(CHAVE)
+  } catch {
+    /* sem storage */
+  }
+}
+
+export class NaoLogado extends Error {}
+
+async function chamar<T>(caminho: string, init?: RequestInit): Promise<T> {
+  const r = await fetch(caminho, {
+    ...init,
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${token() ?? ''}`, ...init?.headers },
+  })
+  const dados = await r.json().catch(() => ({}))
+  if (r.status === 401) throw new NaoLogado(dados.erro ?? 'Faça login.')
+  if (!r.ok) throw new Error(dados.erro ?? `Erro ${r.status}`)
+  return dados as T
+}
+
+export async function entrar(senha: string) {
+  const { token: t } = await chamar<{ token: string }>('/api/login', { method: 'POST', body: JSON.stringify({ senha }) })
+  try {
+    localStorage.setItem(CHAVE, t)
+  } catch {
+    /* sem storage: vale só nesta aba */
+  }
+  return t
+}
+
+export const buscarEstado = () => chamar<Estado>('/api/estado')
+export const enviarAcao = (a: Acao) => chamar<Estado>('/api/estado', { method: 'POST', body: JSON.stringify(a) })

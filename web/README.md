@@ -2,16 +2,27 @@
 
 Painel de uso pessoal para procurar, editar, revisar e postar os clipes de GTA VI no TikTok, YouTube Shorts e Instagram Reels. Só o Ruann usa, então não tem cadastro nem login.
 
-**Isto é só o esboço visual.** Todos os dados vêm de `src/dados.ts` (exemplos baseados nos lotes, tendências e regras reais do canal) e os botões ainda não falam com nenhum back-end.
+Fica no ar na Vercel. Os dados (fontes, fila, revisão, agenda, streamers) ficam salvos num JSON privado no Vercel Blob e tudo pede a senha do painel.
 
 ## Como rodar
 
 ```bash
 cd web
 npm install
-npm run dev      # abre em http://localhost:5173
+npm run dev      # abre em http://localhost:5173, senha "local"
 npm run build    # confere tipos e gera dist/
 ```
+
+No `npm run dev` a API roda junto e guarda os dados em `web/.dados-local.json` (fora do git).
+
+## Como funciona
+
+- `api/login.ts`: confere a senha (`PAINEL_SENHA`) e devolve um token.
+- `api/estado.ts`: `GET` devolve o estado inteiro, `POST` recebe uma ação (`shared/tipos.ts`, tipo `Acao`) e devolve o estado novo.
+- `api/_lib/estado.ts`: estado inicial e as regras de cada ação.
+- `api/_lib/armazem.ts`: lê e grava o JSON no Vercel Blob (ou no arquivo local), com proteção contra duas escritas ao mesmo tempo.
+
+Variáveis na Vercel: `PAINEL_SENHA` e `BLOB_READ_WRITE_TOKEN` (criada ao ligar o Blob ao projeto).
 
 ## Telas
 
@@ -28,4 +39,4 @@ npm run build    # confere tipos e gera dist/
 
 ## Stack
 
-Vite + React + TypeScript, CSS puro (`src/estilo.css`) com a identidade synthwave do canal. Navegação por `#hash`, sem roteador.
+Vite + React + TypeScript, CSS puro (`src/estilo.css`) com a identidade synthwave do canal. Navegação por `#hash`, sem roteador. API em Vercel Functions (`api/`), dados no Vercel Blob.

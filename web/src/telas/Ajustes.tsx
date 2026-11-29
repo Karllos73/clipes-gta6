@@ -1,18 +1,28 @@
-import { RESUMO, STREAMERS } from '../dados'
+import { useState } from 'react'
+import type { Streamer } from '../../shared/tipos'
+import { useEstado } from '../estado'
 import { Topo } from '../componentes/comum'
 
+const NOVO: Streamer = { login: '', nome: '', plataforma: 'twitch', prioridade: 'média', cam: '' }
+
 export default function Ajustes() {
+  const { estado, acao, ocupado } = useEstado()
+  const [clipe, setClipe] = useState(String(estado.numeracao.proximoClipe))
+  const [compilado, setCompilado] = useState(String(estado.numeracao.proximoCompilado))
+  const [novo, setNovo] = useState<Streamer>(NOVO)
+
   return (
     <>
-      <Topo titulo="Ajustes" sub="Só você usa este painel, então não tem cadastro nem login de outras pessoas." />
+      <Topo titulo="Ajustes" sub="Só você usa este painel: uma senha só, sem cadastro." />
       <div className="grade g2">
         <section className="cartao">
           <h2>Numeração</h2>
           <div className="linha">
             <label className="mini" htmlFor="nc">Próximo clipe</label>
-            <input id="nc" className="campo" type="number" defaultValue={RESUMO.proximoClipe} style={{ width: 100 }} />
+            <input id="nc" className="campo" type="number" value={clipe} onChange={(e) => setClipe(e.target.value)} style={{ width: 100 }} />
             <label className="mini" htmlFor="ncp">Próximo compilado</label>
-            <input id="ncp" className="campo" type="number" defaultValue={RESUMO.proximoCompilado} style={{ width: 80 }} />
+            <input id="ncp" className="campo" type="number" value={compilado} onChange={(e) => setCompilado(e.target.value)} style={{ width: 80 }} />
+            <button className="btn" disabled={ocupado} onClick={() => acao({ tipo: 'numeracao', proximoClipe: Number(clipe), proximoCompilado: Number(compilado) })}>Salvar</button>
           </div>
         </section>
         <section className="cartao">
@@ -26,20 +36,39 @@ export default function Ajustes() {
         <h2>Streamers acompanhados</h2>
         <div className="tabela-wrap">
           <table>
-            <thead><tr><th>Streamer</th><th>Plataforma</th><th>Prioridade</th><th>Posição da cam</th></tr></thead>
+            <thead><tr><th>Streamer</th><th>Plataforma</th><th>Prioridade</th><th>Posição da cam</th><th /></tr></thead>
             <tbody>
-              {STREAMERS.map((s) => (
+              {estado.streamers.map((s) => (
                 <tr key={s.login}>
-                  <td><b>{s.nome}</b></td>
+                  <td><b>{s.nome}</b> <span className="mini">{s.login}</span></td>
                   <td>{s.plataforma}</td>
                   <td><span className={'selo ' + (s.prioridade === 'alta' ? 's-rosa' : s.prioridade === 'média' ? 's-ciano' : 's-cinza')}>{s.prioridade}</span></td>
                   <td className="mini">{s.cam}</td>
+                  <td><button className="btn peq perigo" disabled={ocupado} onClick={() => acao({ tipo: 'streamer.remover', login: s.login })}>Remover</button></td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <button className="btn peq mt">+ Adicionar streamer</button>
+        <h3 className="mt">Adicionar streamer</h3>
+        <div className="linha">
+          <input className="campo" placeholder="login (ex.: cellbit)" value={novo.login} onChange={(e) => setNovo({ ...novo, login: e.target.value.toLowerCase().trim() })} aria-label="Login" />
+          <input className="campo" placeholder="Nome" value={novo.nome} onChange={(e) => setNovo({ ...novo, nome: e.target.value })} aria-label="Nome" />
+          <select className="campo" value={novo.plataforma} onChange={(e) => setNovo({ ...novo, plataforma: e.target.value as Streamer['plataforma'] })} aria-label="Plataforma">
+            <option value="twitch">twitch</option><option value="kick">kick</option><option value="youtube">youtube</option>
+          </select>
+          <select className="campo" value={novo.prioridade} onChange={(e) => setNovo({ ...novo, prioridade: e.target.value as Streamer['prioridade'] })} aria-label="Prioridade">
+            <option value="alta">alta</option><option value="média">média</option><option value="baixa">baixa</option>
+          </select>
+          <input className="campo" placeholder="Posição da cam" value={novo.cam} onChange={(e) => setNovo({ ...novo, cam: e.target.value })} aria-label="Posição da cam" />
+          <button
+            className="btn"
+            disabled={ocupado || !novo.login || !novo.nome}
+            onClick={async () => { if (await acao({ tipo: 'streamer.salvar', streamer: novo })) setNovo(NOVO) }}
+          >
+            Adicionar
+          </button>
+        </div>
       </section>
     </>
   )

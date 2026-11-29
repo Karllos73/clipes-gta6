@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import { REDES, type Rede } from '../dados'
+import type { Rede } from '../../shared/tipos'
+import { REDES } from '../rotulos'
 
 export function Topo({ titulo, sub, acoes }: { titulo: string; sub?: string; acoes?: ReactNode }) {
   return (
@@ -32,3 +33,7 @@ export function Barra({ valor }: { valor: number }) {
 
 export const mil = (n: number) =>
   n >= 1_000_000 ? (n / 1_000_000).toFixed(1).replace('.', ',') + ' mi' : n >= 1000 ? Math.round(n / 1000) + ' mil' : String(n)
+
+export function Vazio({ children }: { children: ReactNode }) {
+  return <div className="vazio">{children}</div>
+}
