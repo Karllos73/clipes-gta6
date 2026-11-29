@@ -1,0 +1,37 @@
+name: Teste de download na nuvem
+on:
+  push:
+    branches: [claude/project-thread-p0nkrh]
+    paths: [.github/workflows/teste-download.yml]
+  workflow_dispatch:
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Instalar yt-dlp e ffmpeg
+        run: |
+          pip install -q -U yt-dlp
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+          yt-dlp --version
+      - name: Twitch (último VOD do alanzoka, 60 s)
+        continue-on-error: true
+        run: |
+          url=$(yt-dlp --flat-playlist -I 1 --print url "https://www.twitch.tv/alanzoka/videos?filter=archives&sort=time")
+          echo "VOD: $url"
+          yt-dlp -f "best[height>=1080]/best" --download-sections "*600-660" -o twitch.mp4 "$url"
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height:format=duration -of csv=p=0 twitch.mp4
+      - name: Twitch clipe (mais visto da semana do Cellbit)
+        continue-on-error: true
+        run: |
+          url=$(yt-dlp --flat-playlist -I 1 --print url "https://www.twitch.tv/cellbit/clips?filter=clips&range=7d")
+          echo "Clipe: $url"
+          yt-dlp -o clipe.mp4 "$url"
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height:format=duration -of csv=p=0 clipe.mp4
+      - name: YouTube (teste)
+        continue-on-error: true
+        run: |
+          yt-dlp -f "bv*[height>=1080]+ba/b" --download-sections "*0-20" -o yt.mp4 "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 yt.mp4
+      - name: Resumo
+        run: ls -la *.mp4 || true
