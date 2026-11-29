@@ -45,3 +45,4 @@ export const buscarEstado = () => chamar<Estado>('/api/estado')
 export const enviarAcao = (a: Acao) => chamar<Estado>('/api/estado', { method: 'POST', body: JSON.stringify(a) })
 export const buscarAgora = () =>
   chamar<{ encontrados: number; erros: string[]; estado: Estado }>('/api/buscar', { method: 'POST' })
+export const linkVideo = (n: number) => chamar<{ url: string }>(`/api/video?n=${n}`)

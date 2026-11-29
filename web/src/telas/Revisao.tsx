@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { linkVideo } from '../api'
 import type { ItemFila, Rede } from '../../shared/tipos'
 import { useEstado } from '../estado'
 import { Topo, Vazio } from '../componentes/comum'
@@ -64,12 +65,18 @@ function Detalhe({ clipe }: { clipe: ItemFila }) {
   const [horaPost, setHoraPost] = useState('12:00')
   const [l1, l2] = clipe.gancho.split('|').map((s) => s.trim())
   const tudo = checks.every(Boolean)
+  const [video, setVideo] = useState<string | null>(null)
+  const [erroVideo, setErroVideo] = useState<string | null>(null)
+  useEffect(() => {
+    if (!clipe.arquivo?.startsWith('videos/')) return
+    linkVideo(clipe.n).then((r) => setVideo(r.url)).catch((e) => setErroVideo(e instanceof Error ? e.message : String(e)))
+  }, [clipe.n, clipe.arquivo, clipe.atualizadoEm])
 
   return (
     <>
       <div>
-        {clipe.arquivo && /^https:/.test(clipe.arquivo) ? (
-          <video className="previa" src={clipe.arquivo} controls playsInline />
+        {video ? (
+          <video className="previa" src={video} controls playsInline />
         ) : (
           <div className="previa" aria-label="Prévia do clipe">
             <div className="gancho">{clipe.gancho.replace(' | ', ' ')}</div>
@@ -83,7 +90,8 @@ function Detalhe({ clipe }: { clipe: ItemFila }) {
           <span className="selo s-roxo">{ESTILOS[clipe.estilo]}</span>
           <span className="mini">{clipe.duracao ?? '?'}s</span>
         </div>
-        {clipe.arquivo && !/^https:/.test(clipe.arquivo) && <div className="mini mt" style={{ textAlign: 'center' }}>Arquivo no PC: {clipe.arquivo}</div>}
+        {erroVideo && <div className="mini mt" style={{ textAlign: 'center', color: 'var(--amarelo)' }}>{erroVideo}</div>}
+        {clipe.nota && <div className="mini mt" style={{ textAlign: 'center', color: 'var(--amarelo)' }}>{clipe.nota}</div>}
       </div>
 
       <div className="pilha">

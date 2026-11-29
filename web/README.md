@@ -22,7 +22,10 @@ No `npm run dev` a API roda junto e guarda os dados em `web/.dados-local.json` (
 - `api/_lib/estado.ts`: estado inicial e as regras de cada ação.
 - `api/_lib/armazem.ts`: lê e grava o JSON no Vercel Blob (ou no arquivo local), com proteção contra duas escritas ao mesmo tempo.
 
-Variáveis na Vercel: `PAINEL_SENHA` e `BLOB_READ_WRITE_TOKEN` (criada ao ligar o Blob ao projeto).
+- `api/buscar.ts`: busca clipes de GTA VI na Twitch (botão e cron diário).
+- `api/pc.ts`: conversa com o programa do PC (`scripts/agente_pc.py`), que baixa, renderiza e sobe o vídeo; `api/video.ts` dá o link temporário para assistir na Revisão.
+
+Variáveis na Vercel: `PC_TOKEN`, `CRON_SECRET`, `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`, `PAINEL_SENHA` e `BLOB_READ_WRITE_TOKEN` (criada ao ligar o Blob ao projeto).
 
 ## Telas
 
