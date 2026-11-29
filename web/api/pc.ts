@@ -44,6 +44,7 @@ export async function POST(req: Request) {
         const s = aplicar(e, { tipo: 'fila.atualizar', n: p.n, campos })
         const i = s.fila.find((f) => f.n === p.n)!
         if (nota !== undefined) i.nota = nota || undefined
+        else if (i.nota?.startsWith('PC: ')) i.nota = undefined // andou: some o erro antigo
         // quando o PC baixa, a fonte também conta como baixada
         if (campos.etapa === 'baixado' && i.fonteId) {
           const f = s.fontes.find((x) => x.id === i.fonteId)
