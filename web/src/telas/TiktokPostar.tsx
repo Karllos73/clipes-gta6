@@ -59,8 +59,12 @@ export default function TiktokPostar({ p, duracao }: { p: Post; duracao?: number
           {(criador?.privacy_level_options ?? []).map((o) => (
             <option key={o} value={o} disabled={o === 'SELF_ONLY' && parceria}>{NOMES[o] ?? o}{o === 'SELF_ONLY' && parceria ? ' (não vale para conteúdo de marca)' : ''}</option>
           ))}
+          <option value="RASCUNHO">Mandar pro rascunho do app (você publica como público por lá)</option>
         </select>
       </div>
+      {privacidade === 'RASCUNHO' && (
+        <div className="mini mt">O vídeo chega numa notificação no app do TikTok. Abra, confira a legenda e publique como público.</div>
+      )}
 
       <div className="linha mt">
         <span className="mini">Permitir que outras pessoas:</span>

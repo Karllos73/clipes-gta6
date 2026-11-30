@@ -33,12 +33,52 @@ export const criadorTiktok = (token: string) => tk<CriadorTiktok>(`${API}/post/p
 
 type TokenTk = { access_token: string; refresh_token: string; expires_in: number; open_id: string }
 
+async function subirPedacos(url: string, bytes: Uint8Array, pedaco: number, total: number) {
+  const tamanho = bytes.byteLength
+  for (let i = 0; i < total; i++) {
+    const ini = i * pedaco
+    const fim = i === total - 1 ? tamanho : ini + pedaco // o último pedaço leva o resto
+    const r = await fetch(url, {
+      method: 'PUT',
+      headers: { 'content-type': 'video/mp4', 'content-range': `bytes ${ini}-${fim - 1}/${tamanho}`, 'content-length': String(fim - ini) },
+      body: bytes.slice(ini, fim) as BodyInit,
+    })
+    if (!r.ok && r.status !== 206) throw new Error(`TikTok upload ${r.status}: ${(await r.text()).slice(0, 200)}`)
+  }
+}
+
+function pedacos(tamanho: number) {
+  const MB = 1024 * 1024
+  const pedaco = tamanho <= 64 * MB ? tamanho : 10 * MB // até 64 MB vai num pedaço só
+  return { pedaco, total: Math.floor(tamanho / pedaco) }
+}
+
+// Rascunho: o vídeo vai para a caixa de entrada do app e você publica de lá (funciona antes da auditoria).
+async function enviarRascunho(bytes: Uint8Array, token: string) {
+  const { pedaco, total } = pedacos(bytes.byteLength)
+  let ini: { publish_id: string; upload_url: string }
+  try {
+    ini = await tk(`${API}/post/publish/inbox/video/init/`, token, {
+      source_info: { source: 'FILE_UPLOAD', video_size: bytes.byteLength, chunk_size: pedaco, total_chunk_count: total },
+    })
+  } catch (e) {
+    if (/scope/i.test(String(e))) throw new Error('Falta liberar o rascunho: ative "Upload" no app do TikTok for Developers e conecte a conta de novo em Ajustes.')
+    throw e
+  }
+  await subirPedacos(ini.upload_url, bytes, pedaco, total)
+  return { id: ini.publish_id, aviso: 'Enviado pro rascunho. Abra a notificação no app do TikTok e publique como público.' }
+}
+
 export const tiktok: Conector = {
   nome: 'TikTok',
   configurado: () => Boolean(chave() && segredo()),
   urlAutorizacao: (redirect, state) =>
     'https://www.tiktok.com/v2/auth/authorize/?' +
-    new URLSearchParams({ client_key: chave(), redirect_uri: redirect, response_type: 'code', state, scope: 'user.info.basic,video.publish' }),
+    new URLSearchParams({
+      client_key: chave(), redirect_uri: redirect, response_type: 'code', state,
+      // video.upload (rascunho no app) só depois de ativar "Upload" no app do TikTok for Developers
+      scope: 'user.info.basic,video.publish' + (process.env.TIKTOK_RASCUNHO ? ',video.upload' : ''),
+    }),
   async trocarCodigo(code, redirect) {
     const r = await pedirJson<TokenTk>(`${API}/oauth/token/`, form({
       client_key: chave(), client_secret: segredo(), code, grant_type: 'authorization_code', redirect_uri: redirect,
@@ -57,37 +97,32 @@ export const tiktok: Conector = {
   async publicar(v, t) {
     const aj = v.tiktok
     if (!aj?.privacidade) throw new Error('Falta escolher a privacidade e as opções do TikTok neste post.')
+    if (aj.privacidade === 'RASCUNHO') return enviarRascunho(v.bytes, t.access_token)
     const info = await criadorTiktok(t.access_token)
     if (!info.privacy_level_options.includes(aj.privacidade)) throw new Error(`O TikTok não aceita a privacidade ${aj.privacidade} agora. Escolha outra.`)
     const privacidade = aj.privacidade
     const publico = privacidade === 'PUBLIC_TO_EVERYONE'
     const tamanho = v.bytes.byteLength
-    // arquivos até 64 MB vão num pedaço só
-    const MB = 1024 * 1024
-    const pedaco = tamanho <= 64 * MB ? tamanho : 10 * MB
-    const total = Math.floor(tamanho / pedaco)
-    const ini = await tk<{ publish_id: string; upload_url: string }>(`${API}/post/publish/video/init/`, t.access_token, {
-      post_info: {
-        title: v.legenda.slice(0, 2200),
-        privacy_level: privacidade,
-        disable_comment: info.comment_disabled || !aj.comentarios,
-        disable_duet: info.duet_disabled || !aj.dueto,
-        disable_stitch: info.stitch_disabled || !aj.stitch,
-        brand_content_toggle: aj.comercial === 'parceria',
-        brand_organic_toggle: aj.comercial === 'propria',
-      },
-      source_info: { source: 'FILE_UPLOAD', video_size: tamanho, chunk_size: pedaco, total_chunk_count: total },
-    })
-    for (let i = 0; i < total; i++) {
-      const ini2 = i * pedaco
-      const fim = i === total - 1 ? tamanho : ini2 + pedaco // o último pedaço leva o resto
-      const r = await fetch(ini.upload_url, {
-        method: 'PUT',
-        headers: { 'content-type': 'video/mp4', 'content-range': `bytes ${ini2}-${fim - 1}/${tamanho}`, 'content-length': String(fim - ini2) },
-        body: v.bytes.slice(ini2, fim) as BodyInit,
+    const { pedaco, total } = pedacos(tamanho)
+    let ini: { publish_id: string; upload_url: string }
+    try {
+      ini = await tk<{ publish_id: string; upload_url: string }>(`${API}/post/publish/video/init/`, t.access_token, {
+        post_info: {
+          title: v.legenda.slice(0, 2200),
+          privacy_level: privacidade,
+          disable_comment: info.comment_disabled || !aj.comentarios,
+          disable_duet: info.duet_disabled || !aj.dueto,
+          disable_stitch: info.stitch_disabled || !aj.stitch,
+          brand_content_toggle: aj.comercial === 'parceria',
+          brand_organic_toggle: aj.comercial === 'propria',
+        },
+        source_info: { source: 'FILE_UPLOAD', video_size: tamanho, chunk_size: pedaco, total_chunk_count: total },
       })
-      if (!r.ok && r.status !== 206) throw new Error(`TikTok upload ${r.status}: ${(await r.text()).slice(0, 200)}`)
+    } catch (e) {
+      if (/unaudited/i.test(String(e))) throw new Error('O TikTok ainda não aprovou o app, então não dá pra postar público direto. Escolha "Mandar pro rascunho do app" e publique pelo celular, ou poste como "Somente eu".')
+      throw e
     }
+    await subirPedacos(ini.upload_url, v.bytes, pedaco, total)
     return {
       id: ini.publish_id,
       aviso: publico ? 'Enviado. O TikTok pode levar alguns minutos para processar o vídeo.' : 'Enviado com privacidade restrita, como você escolheu.',
