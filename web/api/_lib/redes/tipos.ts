@@ -1,7 +1,7 @@
 import type { AjustesTiktok } from '../../../shared/tipos.js'
 import type { Tokens } from '../segredos.js'
 
-export type Video = { bytes: Uint8Array; urlPublica: string; legenda: string; tiktok?: AjustesTiktok }
+export type Video = { bytes: Uint8Array; urlPublica: string; legenda: string; titulo?: string; tiktok?: AjustesTiktok }
 
 export type Conector = {
   nome: string

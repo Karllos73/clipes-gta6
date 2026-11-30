@@ -37,7 +37,9 @@ export const youtube: Conector = {
     return { ...t, access_token: r.access_token, expira: Date.now() + r.expires_in * 1000 } satisfies Tokens
   },
   async publicar(v, t) {
-    const titulo = (v.legenda.split(/créditos:/i)[0].replace(/#\S+/g, '').trim() || 'GTA 6').slice(0, 90) + ' #shorts'
+    const titulo = v.titulo?.trim()
+      ? v.titulo.trim().slice(0, 100)
+      : (v.legenda.split(/créditos:/i)[0].replace(/#\S+/g, '').trim() || 'GTA 6').slice(0, 90) + ' #shorts'
     const meta = {
       snippet: { title: titulo, description: v.legenda, categoryId: '20', tags: ['gta6', 'gtavi', 'shorts'] },
       status: { privacyStatus: 'public', selfDeclaredMadeForKids: false },

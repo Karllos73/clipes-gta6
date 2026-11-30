@@ -120,6 +120,7 @@ function DetalhePost({ p, fechar }: { p: Post; fechar: () => void }) {
       {p.erro && <div className="alerta">⚠ {p.erro}</div>}
       {p.aviso && <div className="alerta">ℹ {p.aviso}</div>}
       {p.link && <div className="mt"><a href={p.link} target="_blank" rel="noreferrer">Abrir o post ↗</a></div>}
+      {p.titulo && <div className="mt"><span className="mini">Título:</span> <b>{p.titulo}</b></div>}
       <pre className="campo" style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{p.legenda}</pre>
       {p.rede === 'tiktok' && conectada && <TiktokPostar p={p} duracao={estado.fila.find((f) => f.n === p.n)?.duracao} />}
       <div className="linha mt">
