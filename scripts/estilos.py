@@ -19,12 +19,13 @@ Clip dict:
 """
 import json, subprocess, sys, os
 
-ROOT = r"C:/Users/Pichau/Downloads/clipes-gta6"
-FONTS = r"C:/Users/Pichau/AppData/Local/Microsoft/Windows/Fonts"
-OUT = ROOT + "/prontos"
+# No PC usa os caminhos de sempre; na nuvem (GitHub Actions) as variáveis EST_* apontam para outras pastas.
+ROOT = os.environ.get("EST_ROOT", r"C:/Users/Pichau/Downloads/clipes-gta6")
+FONTS = os.environ.get("EST_FONTS", r"C:/Users/Pichau/AppData/Local/Microsoft/Windows/Fonts")
+OUT = os.environ.get("EST_OUT", ROOT + "/prontos")
 SFX = ROOT + "/sfx"
 MUS = ROOT + "/musicas"
-EMOJI = os.path.expanduser("~/.claude/skills/ghost-editor/library/emoji").replace("\\", "/")
+EMOJI = os.environ.get("EST_EMOJI", os.path.expanduser("~/.claude/skills/ghost-editor/library/emoji").replace("\\", "/"))
 TMP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "estilos-tmp")
 os.makedirs(TMP, exist_ok=True)
 FPS = 30
@@ -115,7 +116,7 @@ def region(label_in, label_out, src_box, W, H, zs, fx=0.5, fy=0.5):
     return f + f"[{label_out}]"
 
 
-VENV_PY = r"C:/Users/Pichau/.venvs/media/Scripts/python.exe"
+VENV_PY = os.environ.get("EST_PY", r"C:/Users/Pichau/.venvs/media/Scripts/python.exe")
 
 
 def get_track(c):
@@ -497,22 +498,20 @@ def render(c):
         cmd[cmd.index(out)] = main
     subprocess.run(cmd, check=True)
     if tz:
-        teaser(main, out, tz["t"], tz.get("d", 1.4), n)
+        teaser(main, out, tz["a"], tz["b"], n)
     print("ok", out, flush=True)
 
 
-def teaser(main, out, t, d, n):
-    """cold open: the punchline for d s, a fast rewind (reversed, 3x, tape-rewind sound), then the whole clip."""
-    a = os.path.join(TMP, f"tz{n}.mp4")
+def teaser(main, out, a, b, n):
+    """cold open: the key moment from a to b (b = end of the streamer's sentence), a dry cut,
+    then the full clip starting on a white flash. No rewind."""
     enc = ["-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2"]
-    rw = f"{SFX}/reaction-tape-rewind.wav"
-    fc = (f"[0:v]trim={t}:{t + d},setpts=PTS-STARTPTS,split[t1][t2];[0:a]atrim={t}:{t + d},asetpts=PTS-STARTPTS[ta];"
-          f"[t2]reverse,setpts=PTS/3,eq=saturation=0.4:contrast=1.1,fps={FPS}[rv];"
-          f"[1:a]atrim=0:{d / 3:.3f},asetpts=PTS-STARTPTS,volume=-4dB,afade=t=out:st={max(0, d / 3 - 0.08):.3f}:d=0.08[ra];"
-          f"[0:v]setpts=PTS-STARTPTS[mv];[0:a]asetpts=PTS-STARTPTS[ma];"
-          f"[t1][ta][rv][ra][mv][ma]concat=n=3:v=1:a=1[v][a0];[a0]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", main, "-i", rw, "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
+    d = b - a
+    fc = (f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS[t1];[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=out:st={d - 0.06:.3f}:d=0.06[ta];"
+          f"[0:v]setpts=PTS-STARTPTS,fade=t=in:st=0:d=0.3:color=white[mv];[0:a]asetpts=PTS-STARTPTS,afade=t=in:d=0.05[ma];"
+          f"[t1][ta][mv][ma]concat=n=2:v=1:a=1[v][a0];[a0]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", main, "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
                     *enc, "-movflags", "+faststart", out], check=True)
 
 

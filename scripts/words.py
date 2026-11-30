@@ -4,7 +4,7 @@ import numpy as np
 from faster_whisper import WhisperModel
 
 out = sys.argv[1]
-model = WhisperModel(r"C:/Users/Pichau/Downloads/clipes-gta6/modelo-pt", device="cpu", compute_type="int8", cpu_threads=10)
+model = WhisperModel(os.environ.get("WHISPER_MODELO", r"C:/Users/Pichau/Downloads/clipes-gta6/modelo-pt"), device="cpu", compute_type="int8", cpu_threads=int(os.environ.get("WHISPER_THREADS", "10")))
 res = json.load(open(out, encoding="utf8")) if os.path.exists(out) else {}
 for path in sys.argv[2:]:
     cid = os.path.basename(path)[:-4]

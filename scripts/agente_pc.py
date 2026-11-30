@@ -242,15 +242,15 @@ def subir(n, arquivo):
     return subir_para(api("POST", "/api/pc", {"tipo": "upload", "n": n}), arquivo)
 
 
-def subir_para(alvo, arquivo):
+def subir_para(alvo, arquivo, tipo="video/mp4"):
     dados = open(arquivo, "rb").read()
     # mesmo jeito do SDK da Vercel: a loja vem dentro do token de delegação da URL
     import base64, urllib.parse
     deleg = urllib.parse.parse_qs(urllib.parse.urlparse(alvo["url"]).query)["vercel-blob-delegation"][0].split(".")[0]
     loja = json.loads(base64.urlsafe_b64decode(deleg + "=" * (-len(deleg) % 4)))["storeId"]
     req = urllib.request.Request(alvo["url"], data=dados, method="PUT", headers={
-        "x-api-version": "13", "x-vercel-blob-access": "private", "x-content-type": "video/mp4",
-        "x-vercel-blob-store-id": loja, "content-type": "video/mp4",
+        "x-api-version": "13", "x-vercel-blob-access": "private", "x-content-type": tipo,
+        "x-vercel-blob-store-id": loja, "content-type": tipo,
     })
     with urllib.request.urlopen(req, timeout=600) as r:
         r.read()
@@ -385,6 +385,61 @@ def vigiar_prontos():
             log(f"{nome}: não consegui subir agora ({e}); tento de novo depois")
 
 
+# ---------- 5. pacote para a nuvem (sfx, músicas, emojis, fontes) ----------
+
+FONTES_USADAS = ("montserrat", "bebas", "impact", "arial")
+ultimo_pacote = 0
+
+
+def arquivos_pacote():
+    """(caminho no PC, nome dentro do zip) de tudo que o estilos.py usa além do vídeo."""
+    itens = []
+    for pasta, dentro in ((os.path.join(ROOT, "sfx"), "sfx"), (os.path.join(ROOT, "musicas"), "musicas"),
+                          (os.path.expanduser("~/.claude/skills/ghost-editor/library/emoji"), "emoji"),
+                          (os.path.expanduser("~/.claude/skills/ghost-editor/library/models"), "models")):
+        for raiz, _, nomes in os.walk(pasta):
+            for nome in nomes:
+                if nome.lower().endswith((".txt", ".md")):
+                    continue
+                cam = os.path.join(raiz, nome)
+                itens.append((cam, dentro + "/" + os.path.relpath(cam, pasta).replace("\\", "/")))
+    for pasta in (os.path.expanduser(r"~/AppData/Local/Microsoft/Windows/Fonts"), r"C:/Windows/Fonts"):
+        try:
+            for nome in os.listdir(pasta):
+                if nome.lower().startswith(FONTES_USADAS) and nome.lower().endswith((".ttf", ".otf")):
+                    itens.append((os.path.join(pasta, nome), "fonts/" + nome))
+        except FileNotFoundError:
+            pass
+    return itens
+
+
+def sincronizar_pacote():
+    """Sobe o pacote quando algo mudou (no máximo uma conferência por hora)."""
+    global ultimo_pacote
+    if time.time() - ultimo_pacote < 3600:
+        return
+    ultimo_pacote = time.time()
+    import hashlib, zipfile
+    itens = arquivos_pacote()
+    marca = hashlib.sha1(json.dumps(sorted((z, os.path.getsize(c), int(os.path.getmtime(c))) for c, z in itens)).encode()).hexdigest()
+    reg = ler_registro()
+    if reg.get("pacote") == marca:
+        return
+    zipado = os.path.join(AQUI, "pacote-nuvem.zip")
+    with zipfile.ZipFile(zipado, "w", zipfile.ZIP_STORED) as z:
+        vistos = set()
+        for cam, nome in itens:
+            if nome not in vistos:
+                vistos.add(nome)
+                z.write(cam, nome)
+    log(f"subindo pacote da nuvem ({len(itens)} arquivos, {os.path.getsize(zipado) // 1_000_000} MB)")
+    alvo = api("POST", "/api/pc", {"tipo": "pacote", "n": 0, "operacao": "put"})
+    subir_para(alvo, zipado, "application/zip")
+    reg["pacote"] = marca
+    salvar_registro(reg)
+    log("pacote da nuvem atualizado")
+
+
 def mover_rejeitados(nomes):
     """Clipes rejeitados no site saem da pasta prontos (vão para prontos/rejeitados, dá para recuperar)."""
     for nome in nomes:
@@ -413,6 +468,10 @@ def main():
                 tratar(item, r["streamers"])
             mover_rejeitados(r.get("rejeitados", []))
             vigiar_prontos()
+            try:
+                sincronizar_pacote()
+            except Exception as e:
+                log("não consegui subir o pacote da nuvem:", e)
         except Exception as e:
             log("sem contato com o site:", e)
         time.sleep(INTERVALO)

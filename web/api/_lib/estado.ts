@@ -168,6 +168,10 @@ export function aplicar(e: Estado, a: Acao): Estado {
     case 'post.remover':
       s.posts = s.posts.filter((p) => p.id !== a.id)
       break
+    case 'modo.edicao':
+      if (a.modo !== 'pc' && a.modo !== 'nuvem') throw new ErroAcao('Modo inválido.')
+      s.modoEdicao = a.modo
+      break
     case 'numeracao':
       if (!(a.proximoClipe > 0 && a.proximoCompilado > 0)) throw new ErroAcao('Números inválidos.')
       s.numeracao = { proximoClipe: Math.floor(a.proximoClipe), proximoCompilado: Math.floor(a.proximoCompilado) }

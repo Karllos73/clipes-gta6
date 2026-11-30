@@ -1,11 +1,26 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "crons": [
-    { "path": "/api/buscar", "schedule": "0 10 * * *" },
-    { "path": "/api/publicar", "schedule": "0 15 * * *" }
+    {
+      "path": "/api/buscar",
+      "schedule": "0 10 * * *"
+    },
+    {
+      "path": "/api/publicar",
+      "schedule": "0 15 * * *"
+    }
   ],
   "functions": {
-    "api/publicar.ts": { "maxDuration": 300 },
-    "api/buscar.ts": { "maxDuration": 60 }
+    "api/publicar.ts": {
+      "maxDuration": 300
+    },
+    "api/buscar.ts": {
+      "maxDuration": 60
+    }
+  },
+  "git": {
+    "deploymentEnabled": {
+      "nuvem": false
+    }
   }
 }
