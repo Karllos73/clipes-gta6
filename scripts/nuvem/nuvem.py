@@ -151,6 +151,19 @@ def pacote():
 
 
 def subir(n, arquivo):
+    """envia o vídeo pronto; a conexão com o Blob às vezes cai no meio (broken pipe/reset), então tenta de novo."""
+    log(f"#{n} enviando {os.path.getsize(arquivo) // 1_000_000} MB")
+    for tentativa in range(1, 5):
+        try:
+            return _subir(n, arquivo)
+        except Exception as e:
+            if tentativa == 4:
+                raise
+            log(f"#{n} envio falhou ({e}); tentando de novo")
+            time.sleep(15 * tentativa)
+
+
+def _subir(n, arquivo):
     alvo = api("POST", "/api/pc", {"tipo": "upload", "n": n})
     deleg = urllib.parse.parse_qs(urllib.parse.urlparse(alvo["url"]).query)["vercel-blob-delegation"][0].split(".")[0]
     loja = json.loads(base64.urlsafe_b64decode(deleg + "=" * (-len(deleg) % 4)))["storeId"]

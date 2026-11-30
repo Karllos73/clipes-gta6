@@ -30,7 +30,8 @@ jobs:
       - name: Código (main)
         uses: actions/checkout@v4
         with:
-          ref: main
+          # disparo manual usa o código do branch escolhido (para testar); o resto usa main
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || 'main' }}
           path: codigo
       - name: Dados (branch nuvem)
         run: |
