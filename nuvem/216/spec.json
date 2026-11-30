@@ -1,0 +1,82 @@
+{
+ "ss": 0,
+ "track": true,
+ "fz": "auto",
+ "site": "twitch.tv",
+ "style": "story",
+ "to": 27.0,
+ "name": "Cellbit",
+ "login": "cellbit",
+ "cuts": [
+  [
+   3.0,
+   30.0
+  ]
+ ],
+ "cam": [
+  1392,
+  171,
+  528,
+  294
+ ],
+ "game": [
+  0,
+  0,
+  1380,
+  1080
+ ],
+ "gamefx": "eq=brightness=0.05:gamma=1.3",
+ "title": "*CELLBIT ACHOU|UMA SALA SECRETA*",
+ "auto": [
+  [
+   3,
+   22
+  ]
+ ],
+ "hlw": {
+  "círculo": "yellow",
+  "símbolos": "red",
+  "maluco": "red",
+  "louco": "yellow"
+ },
+ "zoom": [
+  [
+   17.1,
+   1.0,
+   1.2,
+   "game"
+  ]
+ ],
+ "flash": [
+  17.1
+ ],
+ "camcuts": [
+  [
+   23.5,
+   1.2
+  ]
+ ],
+ "music": {
+  "file": "montagem.m4a",
+  "drop": 18.0,
+  "at": 17.1,
+  "mode": "bed",
+  "db": -16
+ },
+ "sfx": [
+  [
+   4.2,
+   "cinematic-rumble-riser.wav",
+   -14
+  ],
+  [
+   17.1,
+   "cc0-huh-voice.wav",
+   -10
+  ]
+ ],
+ "n": 216,
+ "src": "",
+ "wordsfile": "",
+ "wid": "216"
+}

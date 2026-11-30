@@ -1,0 +1,100 @@
+{
+ "ss": 0,
+ "track": true,
+ "fz": "auto",
+ "site": "twitch.tv",
+ "style": "story",
+ "to": 46.5,
+ "name": "Cellbit",
+ "login": "cellbit",
+ "cuts": [
+  [
+   3.5,
+   23.0
+  ],
+  [
+   33.0,
+   60.0
+  ]
+ ],
+ "cam": [
+  1392,
+  171,
+  528,
+  294
+ ],
+ "game": [
+  0,
+  0,
+  1380,
+  1080
+ ],
+ "gamefx": "eq=brightness=0.06:gamma=1.5",
+ "title": "*CELLBIT MERGULHOU|NO ESCURO*",
+ "teaser": {
+  "a": 5.9,
+  "b": 8.6
+ },
+ "auto": [
+  [
+   3.5,
+   60
+  ]
+ ],
+ "fix": {
+  "descoberto": "descoberta",
+  "sobre": "super",
+  "a": "",
+  "quática": "aquática",
+  "vou": "",
+  "tratar": "",
+  "ruga": "tartaruga!"
+ },
+ "hlw": {
+  "caralho": "red",
+  "deus": "yellow",
+  "puta": "red",
+  "barulho": "cyan",
+  "aquática": "cyan"
+ },
+ "zoom": [
+  [
+   6.9,
+   0.8,
+   1.25,
+   "cam"
+  ]
+ ],
+ "flash": [
+  6.9
+ ],
+ "camcuts": [
+  [
+   40.1,
+   1.2
+  ]
+ ],
+ "music": {
+  "file": "montagem.m4a",
+  "drop": 18.0,
+  "at": 6.9,
+  "mode": "bed",
+  "db": -17
+ },
+ "sfx": [
+  [
+   6.9,
+   "meme-vine-boom.wav",
+   -12
+  ],
+  [
+   40.1,
+   "cc0-oof-voice.wav",
+   -14
+  ]
+ ],
+ "n": 213,
+ "src": "",
+ "wordsfile": "",
+ "wid": "213"
+}

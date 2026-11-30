@@ -1,0 +1,121 @@
+{
+ "ss": 0,
+ "track": true,
+ "fz": "auto",
+ "site": "twitch.tv",
+ "style": "split",
+ "to": 30.6,
+ "name": "alanzoka",
+ "login": "alanzoka",
+ "cuts": [
+  [
+   0,
+   11.0
+  ],
+  [
+   14.0,
+   33.6
+  ]
+ ],
+ "cam": [
+  1980,
+  648,
+  532,
+  352
+ ],
+ "game": [
+  0,
+  0,
+  1960,
+  1440
+ ],
+ "hook": "ALANZOKA BATEU A MOTO|E UM PORCO ATACOU",
+ "teaser": {
+  "a": 17.5,
+  "b": 20.5
+ },
+ "auto": [
+  [
+   0,
+   5
+  ],
+  [
+   17,
+   21
+  ],
+  [
+   29.5,
+   33.6
+  ]
+ ],
+ "fix": {
+  "emílio": "",
+  "mais": ""
+ },
+ "hlw": {
+  "banco": "green",
+  "graça": "yellow",
+  "cabeçada": "red"
+ },
+ "zoom": [
+  [
+   6.0,
+   0.8,
+   1.25,
+   "game"
+  ],
+  [
+   18.5,
+   0.8,
+   1.25,
+   "game"
+  ]
+ ],
+ "flash": [
+  6.0,
+  18.5
+ ],
+ "camcuts": [
+  [
+   27.3,
+   1.2
+  ]
+ ],
+ "music": [
+  {
+   "file": "monkeys.m4a",
+   "at": 0,
+   "mode": "bed",
+   "db": -18,
+   "cut": 18.5
+  },
+  {
+   "file": "metamorphosis.m4a",
+   "drop": 10.8,
+   "at": 18.5,
+   "mode": "drop",
+   "db": -15
+  }
+ ],
+ "sfx": [
+  [
+   6.0,
+   "impact-2.wav",
+   -6
+  ],
+  [
+   18.5,
+   "meme-vine-boom.wav",
+   -12
+  ],
+  [
+   27.1,
+   "meme-goofy-laugh.wav",
+   -16
+  ]
+ ],
+ "n": 214,
+ "src": "",
+ "wordsfile": "",
+ "wid": "214"
+}
