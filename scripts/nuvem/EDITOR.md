@@ -19,6 +19,8 @@ Não baixe nem renderize nada: o GitHub Actions faz isso (`.github/workflows/nuv
    - `words.json`: fala com tempo de cada palavra (`{"<n>": [[inicio, fim, "palavra"], ...]}`).
    - `quadros/tXXX.X.jpg`: quadros do vídeo em 1920x1080 no segundo XXX.X. **Abra os quadros** (Read) para achar
      a caixa da cam do streamer e a área do jogo, em pixels da fonte: `[x, y, largura, altura]`.
+     Atenção: se `info.json` tiver `largura` diferente de 1920 (ex.: 2560x1440), multiplique as coordenadas
+     medidas nos quadros por `largura / 1920`, porque o renderizador corta o vídeo original.
    - Entenda o que acontece (fala + quadros), escolha o melhor trecho de 25 a 60 s e escreva `nuvem/<n>/spec.json`.
 4. `git add nuvem && git commit -m "roteiro: <n>..." && git pull --rebase origin nuvem && git push origin nuvem`.
    O push dispara a renderização; em ~10 min o clipe aparece na aba Revisão do site.
