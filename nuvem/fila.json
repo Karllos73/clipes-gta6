@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-11-30 10:11 UTC",
+ "atualizado": "2026-11-30 10:15 UTC",
  "tarefas": [
   {
    "n": 208,
@@ -23,9 +23,10 @@
    "gancho": "KKKKKKKKKKKKKKKKK",
    "estilo": "story",
    "duracao": 60,
-   "etapa": "baixando",
-   "progresso": 0,
-   "atualizadoEm": "2026-11-30T09:28:00.129Z"
+   "etapa": "baixado",
+   "progresso": 30,
+   "atualizadoEm": "2026-11-30T10:12:21.272Z",
+   "nota": "Nuvem: esperando o roteiro de edição do Claude"
   },
   {
    "n": 214,
@@ -34,10 +35,11 @@
    "streamer": "alanzoka",
    "gancho": "ALANZOKA BATE DE MOTO NO TRÂNSITO, É E ATACADO POR PORCO",
    "estilo": "split",
-   "duracao": 33.6,
-   "etapa": "baixando",
-   "progresso": 0,
-   "atualizadoEm": "2026-11-30T09:28:20.713Z"
+   "duracao": 34,
+   "etapa": "baixado",
+   "progresso": 30,
+   "atualizadoEm": "2026-11-30T10:12:39.652Z",
+   "nota": "Nuvem: esperando o roteiro de edição do Claude"
   },
   {
    "n": 215,
@@ -47,9 +49,10 @@
    "gancho": "AS VOZES... VOCÊ TAMBÉM ESCUTA... AS VOZES? OS SÍMBOLOS... OS CAVALOS... VOCÊ ENTENDE...?",
    "estilo": "neon",
    "duracao": 60,
-   "etapa": "baixando",
-   "progresso": 0,
-   "atualizadoEm": "2026-11-30T09:28:33.918Z"
+   "etapa": "baixado",
+   "progresso": 30,
+   "atualizadoEm": "2026-11-30T10:12:57.571Z",
+   "nota": "Nuvem: esperando o roteiro de edição do Claude"
   },
   {
    "n": 216,
@@ -59,9 +62,10 @@
    "gancho": "O MAIOR SEGREDO ATE AGORA?",
    "estilo": "story",
    "duracao": 30,
-   "etapa": "baixando",
-   "progresso": 0,
-   "atualizadoEm": "2026-11-30T09:30:21.744Z"
+   "etapa": "baixado",
+   "progresso": 30,
+   "atualizadoEm": "2026-11-30T10:13:10.220Z",
+   "nota": "Nuvem: esperando o roteiro de edição do Claude"
   }
  ],
  "streamers": [
