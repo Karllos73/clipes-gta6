@@ -106,6 +106,8 @@ export function aplicar(e: Estado, a: Acao): Estado {
       const i = item(a.n)
       if (!a.redes.length) throw new ErroAcao('Escolha pelo menos uma rede.')
       if (Number.isNaN(Date.parse(a.quando))) throw new ErroAcao('Data inválida.')
+      const titulo = a.tituloShorts?.trim()
+      if (a.redes.includes('shorts') && titulo && titulo.length > 100) throw new ErroAcao('O título do Shorts passa de 100 caracteres.')
       i.etapa = 'aprovado'
       i.legenda = a.legenda
       i.nota = undefined
@@ -114,6 +116,7 @@ export function aplicar(e: Estado, a: Acao): Estado {
       a.redes.forEach((rede, k) => {
         const quando = new Date(Date.parse(a.quando) + k * 30 * 60_000).toISOString()
         const p: Post = { id: id(), n: a.n, rede, quando, legenda: a.legenda, estado: s.contas?.[rede] ? 'agendado' : 'manual' }
+        if (rede === 'shorts' && titulo) p.titulo = titulo
         if (rede === 'tiktok' && p.estado === 'agendado') p.aviso = 'Falta escolher a privacidade e as opções do TikTok antes de postar.'
         s.posts.push(p)
       })

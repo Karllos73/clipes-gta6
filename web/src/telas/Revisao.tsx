@@ -58,6 +58,10 @@ function Detalhe({ clipe }: { clipe: ItemFila }) {
   const [legenda, setLegenda] = useState(
     clipe.legenda ?? `${clipe.gancho.replace(' | ', ' ').toLowerCase()} 😭 Créditos: ${clipe.streamer} (twitch.tv/${loginStreamer}) #gta6 #${loginStreamer} #gtavi #fyp`,
   )
+  const [titulo, setTitulo] = useState(() => {
+    const base = (clipe.legenda ?? clipe.gancho.replace(' | ', ' ').toLowerCase()).split(/créditos:/i)[0].replace(/#\S+/g, '').trim()
+    return (base.slice(0, 90) + ' #shorts').trim()
+  })
   const [nota, setNota] = useState('')
   const [redes, setRedes] = useState<Rede[]>(['tiktok', 'shorts', 'reels'])
   const amanha = new Date(Date.now() + 86400_000)
@@ -108,6 +112,15 @@ function Detalhe({ clipe }: { clipe: ItemFila }) {
           <h2>Post</h2>
           <label className="mini" htmlFor="leg">Legenda (vale para as redes marcadas)</label>
           <textarea id="leg" className="campo" value={legenda} onChange={(e) => setLegenda(e.target.value)} />
+          {redes.includes('shorts') && (
+            <>
+              <label className="mini" htmlFor="tit" style={{ display: 'block', marginTop: 10 }}>
+                Título do Shorts ({titulo.length}/100){titulo.length > 100 && <b style={{ color: 'var(--rosa, #ff3dbe)' }}> passou do limite</b>}
+              </label>
+              <input id="tit" className="campo" value={titulo} onChange={(e) => setTitulo(e.target.value)} style={{ width: '100%' }} />
+              <div className="mini">No YouTube a legenda acima vira a descrição.</div>
+            </>
+          )}
           <div className="linha mt">
             {(Object.keys(REDES) as Rede[]).map((r) => (
               <label key={r} className="chk">
@@ -125,8 +138,8 @@ function Detalhe({ clipe }: { clipe: ItemFila }) {
           <div className="linha mt">
             <button
               className="btn ok"
-              disabled={!tudo || !redes.length || ocupado}
-              onClick={() => acao({ tipo: 'revisao.aprovar', n: clipe.n, legenda, redes, quando: new Date(`${dia}T${horaPost}:00-03:00`).toISOString() })}
+              disabled={!tudo || !redes.length || ocupado || (redes.includes('shorts') && (!titulo.trim() || titulo.length > 100))}
+              onClick={() => acao({ tipo: 'revisao.aprovar', n: clipe.n, legenda, redes, tituloShorts: titulo, quando: new Date(`${dia}T${horaPost}:00-03:00`).toISOString() })}
             >
               ✓ Aprovar e agendar
             </button>

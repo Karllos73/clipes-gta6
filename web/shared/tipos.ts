@@ -73,6 +73,7 @@ export type Post = {
   link?: string
   tentouEm?: string
   tiktok?: AjustesTiktok
+  titulo?: string // só Shorts: título do vídeo (o YouTube aceita no máximo 100 caracteres)
 }
 
 export type Tendencia = {
@@ -116,7 +117,7 @@ export type Acao =
   | { tipo: 'fila.criar'; fonteId: string; estilo: Estilo; gancho: string }
   | { tipo: 'fila.atualizar'; n: number; campos: Partial<Pick<ItemFila, 'estilo' | 'gancho' | 'etapa' | 'progresso' | 'duracao' | 'arquivo'>> }
   | { tipo: 'fila.remover'; n: number }
-  | { tipo: 'revisao.aprovar'; n: number; legenda: string; redes: Rede[]; quando: string }
+  | { tipo: 'revisao.aprovar'; n: number; legenda: string; redes: Rede[]; quando: string; tituloShorts?: string }
   | { tipo: 'revisao.refazer'; n: number; nota: string }
   | { tipo: 'revisao.rejeitar'; n: number }
   | { tipo: 'post.estado'; id: string; estado: EstadoPost; views?: number }

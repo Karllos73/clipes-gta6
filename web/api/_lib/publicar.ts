@@ -36,7 +36,7 @@ export async function publicarPost(id: string): Promise<Post> {
     if (novo !== t) await salvarTokens(p.rede, (t = novo))
     const bytes = await bytesDoVideo(p.n)
     const urlPublica = (await urlAssinada('get', caminhoVideo(p.n))) ?? ''
-    const r = await c.publicar({ bytes, urlPublica, legenda: p.legenda, tiktok: p.tiktok }, t)
+    const r = await c.publicar({ bytes, urlPublica, legenda: p.legenda, titulo: p.titulo, tiktok: p.tiktok }, t)
     resultado = { estado: 'postado', link: r.link, aviso: r.aviso, erro: undefined }
   } catch (err) {
     console.error(err)
