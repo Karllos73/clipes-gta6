@@ -57,11 +57,16 @@ export default function TiktokPostar({ p, duracao }: { p: Post; duracao?: number
         <select id={'priv' + p.id} className="campo" value={privacidade} onChange={(e) => setPrivacidade(e.target.value)}>
           <option value="" disabled>Escolha…</option>
           {(criador?.privacy_level_options ?? []).map((o) => (
-            <option key={o} value={o} disabled={o === 'SELF_ONLY' && parceria}>{NOMES[o] ?? o}{o === 'SELF_ONLY' && parceria ? ' (não vale para conteúdo de marca)' : ''}</option>
+            <option key={o} value={o} disabled={(o === 'SELF_ONLY' && parceria) || (criador?.sandbox && o !== 'SELF_ONLY')}>
+              {NOMES[o] ?? o}{o === 'SELF_ONLY' && parceria ? ' (não vale para conteúdo de marca)' : criador?.sandbox && o !== 'SELF_ONLY' ? ' (só depois que o TikTok aprovar o app)' : ''}
+            </option>
           ))}
           <option value="RASCUNHO">Mandar pro rascunho do app (você publica como público por lá)</option>
         </select>
       </div>
+      {criador?.sandbox && privacidade && privacidade !== 'RASCUNHO' && privacidade !== 'SELF_ONLY' && (
+        <div className="alerta mt">⚠ O TikTok ainda não aprovou o app: esse post vai pro rascunho do app em vez de sair público.</div>
+      )}
       {privacidade === 'RASCUNHO' && (
         <div className="mini mt">O vídeo chega numa notificação no app do TikTok. Abra, confira a legenda e publique como público.</div>
       )}

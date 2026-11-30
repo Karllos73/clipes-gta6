@@ -59,5 +59,6 @@ export type CriadorTiktok = {
   duet_disabled?: boolean
   stitch_disabled?: boolean
   max_video_post_duration_sec?: number
+  sandbox?: boolean // app ainda não aprovado pelo TikTok: só "Somente eu" sai direto
 }
 export const criadorTiktok = () => chamar<CriadorTiktok>('/api/contas?criador=tiktok')
