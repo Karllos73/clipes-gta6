@@ -5,7 +5,7 @@ out: {"samples": [[t, cx, cy, size], ...]}  t relative to ss, source-pixel coord
 import sys, json, os
 import cv2
 
-MODEL = os.path.expanduser("~/.claude/skills/ghost-editor/library/models/face_detection_yunet_2023mar.onnx")
+MODEL = os.environ.get("EST_YUNET", os.path.expanduser("~/.claude/skills/ghost-editor/library/models/face_detection_yunet_2023mar.onnx"))
 URL = "https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx"
 if not os.path.exists(MODEL):
     import urllib.request

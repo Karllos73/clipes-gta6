@@ -1,22 +1,26 @@
 import type { Estilo, ItemFila } from '../shared/tipos.js'
 import { json } from './_lib/auth.js'
-import { mudar } from './_lib/armazem.js'
+import { ler, mudar } from './_lib/armazem.js'
 import { aplicar, ErroAcao } from './_lib/estado.js'
-import { caminhoVideo, pcAutorizado, urlAssinada } from './_lib/pc.js'
+import { CAMINHO_PACOTE, caminhoVideo, pcAutorizado, urlAssinada } from './_lib/pc.js'
 
 // GET: o PC avisa que está vivo e recebe o trabalho pendente.
 export async function GET(req: Request) {
   if (!pcAutorizado(req)) return json({ erro: 'Token do PC inválido.' }, 401)
   const agora = new Date().toISOString()
-  const estado = await mudar((e) => ({ ...e, pc: { ...e.pc, ultimoContato: agora } }))
-  const tarefas = estado.fila.filter((f) => f.etapa === 'baixando' || f.etapa === 'baixado' || f.etapa === 'renderizando' || f.etapa === 'transcrevendo')
-  return json({ tarefas, streamers: estado.streamers, rejeitados: estado.rejeitados ?? [] })
+  // ?quem=nuvem: GitHub Actions. Sem nada: o agente do PC. Cada um só recebe a fila no modo dele.
+  const nuvem = new URL(req.url).searchParams.get('quem') === 'nuvem'
+  const estado = nuvem ? await ler() : await mudar((e) => ({ ...e, pc: { ...e.pc, ultimoContato: agora } }))
+  const meu = (estado.modoEdicao ?? 'pc') === (nuvem ? 'nuvem' : 'pc')
+  const tarefas = !meu ? [] : estado.fila.filter((f) => f.etapa === 'baixando' || f.etapa === 'baixado' || f.etapa === 'renderizando' || f.etapa === 'transcrevendo')
+  return json({ tarefas, streamers: estado.streamers, rejeitados: estado.rejeitados ?? [], naFila: estado.fila.map((f) => f.n) })
 }
 
 type Pedido =
   | { tipo: 'atualizar'; n: number; campos: Partial<Pick<ItemFila, 'etapa' | 'progresso' | 'duracao' | 'arquivo' | 'nota'>> }
   | { tipo: 'erro'; n: number; mensagem: string }
   | { tipo: 'upload'; n: number }
+  | { tipo: 'pacote'; n: number; operacao: 'put' | 'get' } // pacote de sfx/músicas/fontes para a nuvem
   | { tipo: 'movido'; n: number; arquivo: string } // o PC já tirou o arquivo rejeitado da pasta prontos
   | { tipo: 'reservar'; n: number } // n = número no nome do arquivo (0 se não tiver)
   | { tipo: 'importar'; n: number; arquivo: string; legenda?: string; streamer?: string; estilo?: string; duracao?: number }
@@ -30,6 +34,11 @@ export async function POST(req: Request) {
   if (!p || typeof p.n !== 'number') return json({ erro: 'Pedido inválido.' }, 400)
   try {
     // vídeo editado fora do site (pasta "prontos"): reserva um número e devolve onde subir
+    if (p.tipo === 'pacote') {
+      const url = await urlAssinada(p.operacao === 'put' ? 'put' : 'get', CAMINHO_PACOTE, 'application/zip')
+      if (!url) return json({ erro: 'Blob não configurado.' }, 500)
+      return json({ url, pathname: CAMINHO_PACOTE })
+    }
     if (p.tipo === 'movido') {
       await mudar((e) => ({ ...e, rejeitados: (e.rejeitados ?? []).filter((x) => x !== p.arquivo) }))
       return json({ ok: true })

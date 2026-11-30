@@ -1,0 +1,255 @@
+[
+ {
+  "n": 203,
+  "style": "split",
+  "src": "C:/Users/Pichau/Downloads/clipes-gta6/lote49/2813337825.mp4",
+  "ss": 0,
+  "to": 58,
+  "cuts": [
+   [
+    24,
+    44
+   ],
+   [
+    47.5,
+    57.5
+   ]
+  ],
+  "name": "Cellbit",
+  "login": "cellbit",
+  "cam": [
+   0,
+   118,
+   456,
+   256
+  ],
+  "game": [
+   460,
+   40,
+   1460,
+   950
+  ],
+  "track": true,
+  "fz": "auto",
+  "gamefx": "eq=brightness=0.04:gamma=1.3",
+  "hook": "ELE TENTOU DAR|GRAU COM A LUCIA",
+  "teaser": {
+   "a": 7.5,
+   "b": 12.1
+  },
+  "wordsfile": "C:/Users/Pichau/Downloads/clipes-gta6/lote49/words.json",
+  "wid": "2813337825",
+  "auto": [
+   [
+    31,
+    36.2
+   ],
+   [
+    47.5,
+    57.5
+   ]
+  ],
+  "fix": {
+   "bom": "mal"
+  },
+  "hlw": {
+   "lucia!": "pink",
+   "lucia,": "pink",
+   "empinar": "yellow",
+   "grau": "yellow"
+  },
+  "camcuts": [
+   [
+    20.5,
+    0.9
+   ]
+  ],
+  "sfx": [
+   [
+    15.2,
+    "meme-church-bell.wav",
+    -16
+   ]
+  ]
+ },
+ {
+  "n": 204,
+  "style": "neon",
+  "src": "C:/Users/Pichau/Downloads/clipes-gta6/lote49/762233942.mp4",
+  "ss": 0,
+  "to": 37,
+  "name": "yayahuz",
+  "login": "yayahuz",
+  "cam": [
+   1502,
+   478,
+   402,
+   298
+  ],
+  "game": [
+   0,
+   48,
+   1470,
+   940
+  ],
+  "track": true,
+  "fz": "auto",
+  "hook": "O CACHORRO VAI|ENTREGAR ELA",
+  "teaser": {
+   "a": 9.0,
+   "b": 13.05
+  },
+  "wordsfile": "C:/Users/Pichau/Downloads/clipes-gta6/lote49/words.json",
+  "wid": "762233942",
+  "auto": [
+   [
+    0,
+    20
+   ]
+  ],
+  "hlw": {
+   "cachorro": "yellow",
+   "entregar": "red"
+  },
+  "camcuts": [
+   [
+    24.8,
+    0.9
+   ]
+  ],
+  "sfx": [
+   [
+    12.3,
+    "meme-vine-boom.wav",
+    -14
+   ]
+  ]
+ },
+ {
+  "n": 205,
+  "style": "drop",
+  "src": "C:/Users/Pichau/Downloads/clipes-gta6/lote49/2354216800.mp4",
+  "ss": 0,
+  "to": 34,
+  "cuts": [
+   [
+    0,
+    22
+   ],
+   [
+    27,
+    34
+   ]
+  ],
+  "name": "alanzoka",
+  "login": "alanzoka",
+  "cam": [
+   2010,
+   652,
+   518,
+   345
+  ],
+  "game": [
+   623,
+   0,
+   1314,
+   1290
+  ],
+  "track": true,
+  "fz": "auto",
+  "hook": "SEM BATER O|CAMINHO INTEIRO...",
+  "teaser": {
+   "a": 3.5,
+   "b": 8.6
+  },
+  "wordsfile": "C:/Users/Pichau/Downloads/clipes-gta6/lote49/words.json",
+  "wid": "2354216800",
+  "auto": [
+   [
+    7,
+    34
+   ]
+  ],
+  "fix": {
+   "mora": "morre",
+   "pôde": "",
+   "cor": "",
+   "saman": ""
+  },
+  "hlw": {
+   "ponte,": "red",
+   "capota": "red",
+   "inteiro": "yellow"
+  },
+  "camcuts": [
+   [
+    15.5,
+    0.9
+   ]
+  ],
+  "sfx": [
+   [
+    5.2,
+    "meme-goofy-scream.wav",
+    -15
+   ]
+  ]
+ },
+ {
+  "n": 206,
+  "style": "goofy",
+  "src": "C:/Users/Pichau/Downloads/clipes-gta6/lote49/3979622715.mp4",
+  "ss": 0,
+  "to": 34,
+  "name": "alanzoka",
+  "login": "alanzoka",
+  "cam": [
+   2010,
+   652,
+   518,
+   345
+  ],
+  "game": [
+   0,
+   0,
+   1930,
+   1290
+  ],
+  "track": true,
+  "fz": "auto",
+  "hook": "A LUCIA VIROU|O CARRO",
+  "teaser": {
+   "a": 1.0,
+   "b": 6.0
+  },
+  "wordsfile": "C:/Users/Pichau/Downloads/clipes-gta6/lote49/words.json",
+  "wid": "3979622715",
+  "auto": [
+   [
+    0,
+    6.5
+   ],
+   [
+    13,
+    34
+   ]
+  ],
+  "fix": {
+   "mamã": "mamãe",
+   "chi": ""
+  },
+  "camcuts": [
+   [
+    13.3,
+    0.9
+   ]
+  ],
+  "sfx": [
+   [
+    1.6,
+    "meme-truck-horn.wav",
+    -15
+   ]
+  ]
+ }
+]

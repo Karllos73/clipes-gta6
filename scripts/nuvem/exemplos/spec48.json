@@ -1,0 +1,245 @@
+[
+ {
+  "n": 199,
+  "style": "story",
+  "src": "C:/Users/Pichau/Downloads/clipes-gta6/lote48/1227474910.mp4",
+  "ss": 0,
+  "to": 37,
+  "cuts": [
+   [
+    0,
+    25.5
+   ],
+   [
+    27,
+    37
+   ]
+  ],
+  "name": "alanzoka",
+  "login": "alanzoka",
+  "cam": [
+   2010,
+   652,
+   518,
+   345
+  ],
+  "game": [
+   0,
+   0,
+   1930,
+   1290
+  ],
+  "track": true,
+  "fz": "auto",
+  "gamefx": "eq=brightness=0.04:gamma=1.3",
+  "title": "*ALANZOKA DEVOLVEU|O BEBÊ ALIENÍGENA*",
+  "teaser": {
+   "a": 8.5,
+   "b": 12.1
+  },
+  "wordsfile": "C:/Users/Pichau/Downloads/clipes-gta6/lote48/words.json",
+  "wid": "1227474910",
+  "auto": [
+   [
+    0,
+    36.3
+   ]
+  ],
+  "fix": {
+   "a": ""
+  },
+  "hlw": {
+   "alienígena.": "green",
+   "alienígena": "green",
+   "acordou!": "yellow"
+  },
+  "camcuts": [
+   [
+    25.8,
+    1.0
+   ]
+  ],
+  "sfx": [
+   [
+    25.8,
+    "meme-vine-boom.wav",
+    -13
+   ]
+  ]
+ },
+ {
+  "n": 200,
+  "style": "split",
+  "src": "C:/Users/Pichau/Downloads/clipes-gta6/lote48/3384353409.mp4",
+  "ss": 0,
+  "to": 42,
+  "cuts": [
+   [
+    8,
+    42
+   ]
+  ],
+  "name": "alanzoka",
+  "login": "alanzoka",
+  "cam": [
+   2010,
+   652,
+   518,
+   345
+  ],
+  "game": [
+   0,
+   0,
+   1930,
+   1290
+  ],
+  "track": true,
+  "fz": "auto",
+  "hook": "ELE DISSE QUE|NÃO IA DORMIR",
+  "teaser": {
+   "a": 11.3,
+   "b": 17.3
+  },
+  "wordsfile": "C:/Users/Pichau/Downloads/clipes-gta6/lote48/words.json",
+  "wid": "3384353409",
+  "auto": [
+   [
+    13,
+    41
+   ]
+  ],
+  "fix": {
+   "alendo": "",
+   "porra": "porra"
+  },
+  "hlw": {
+   "morrer": "red",
+   "vida": "yellow",
+   "dormindo": "cyan"
+  },
+  "camcuts": [
+   [
+    22.5,
+    1.0
+   ]
+  ],
+  "sfx": [
+   [
+    17.3,
+    "meme-goofy-laugh.wav",
+    -16
+   ]
+  ]
+ },
+ {
+  "n": 201,
+  "style": "neon",
+  "src": "C:/Users/Pichau/Downloads/clipes-gta6/lote48/3831965693.mp4",
+  "ss": 0,
+  "to": 30,
+  "cuts": [
+   [
+    3,
+    24
+   ]
+  ],
+  "name": "Cellbit",
+  "login": "cellbit",
+  "cam": [
+   0,
+   118,
+   456,
+   256
+  ],
+  "game": [
+   460,
+   40,
+   1460,
+   950
+  ],
+  "track": true,
+  "fz": "auto",
+  "hook": "O CARA FECHOU|O CELLBIT",
+  "teaser": {
+   "a": 7.7,
+   "b": 12.3
+  },
+  "wordsfile": "C:/Users/Pichau/Downloads/clipes-gta6/lote48/words.json",
+  "wid": "3831965693",
+  "auto": [
+   [
+    3,
+    15.3
+   ]
+  ],
+  "hlw": {
+   "fechou,": "red",
+   "fechou": "red"
+  },
+  "camcuts": [
+   [
+    18.5,
+    0.8
+   ]
+  ],
+  "sfx": [
+   [
+    4.7,
+    "meme-samsung-horn.wav",
+    -14
+   ]
+  ]
+ },
+ {
+  "n": 202,
+  "style": "goofy",
+  "src": "C:/Users/Pichau/Downloads/clipes-gta6/lote48/839135882.mp4",
+  "ss": 0,
+  "to": 30,
+  "name": "alanzoka",
+  "login": "alanzoka",
+  "cam": [
+   2010,
+   652,
+   518,
+   345
+  ],
+  "game": [
+   0,
+   0,
+   1930,
+   1290
+  ],
+  "track": true,
+  "fz": "auto",
+  "hook": "LU, CUIDADO!",
+  "teaser": {
+   "a": 19.8,
+   "b": 22.4
+  },
+  "wordsfile": "C:/Users/Pichau/Downloads/clipes-gta6/lote48/words.json",
+  "wid": "839135882",
+  "auto": [
+   [
+    0,
+    30
+   ]
+  ],
+  "fix": {
+   "hidrântito": "hidrante"
+  },
+  "camcuts": [
+   [
+    28.0,
+    0.9
+   ]
+  ],
+  "sfx": [
+   [
+    20.3,
+    "meme-truck-horn.wav",
+    -15
+   ]
+  ]
+ }
+]

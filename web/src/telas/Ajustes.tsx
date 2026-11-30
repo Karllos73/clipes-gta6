@@ -28,10 +28,22 @@ export default function Ajustes() {
           </div>
         </section>
         <section className="cartao">
-          <h2>PC de edição</h2>
-          <div className="sutil">Pasta: <code>C:\Users\Pichau\Downloads\clipes-gta6</code></div>
-          <div className="sutil">Saída: <code>prontos\</code></div>
-          <div className="mini mt">O download da Twitch e do YouTube só funciona no PC (yt-dlp com cookies do Firefox).</div>
+          <h2>Quem edita os clipes da fila</h2>
+          <div className="linha">
+            <label className="chk">
+              <input type="radio" name="modo" checked={(estado.modoEdicao ?? 'pc') === 'pc'} disabled={ocupado} onChange={() => acao({ tipo: 'modo.edicao', modo: 'pc' })} />
+              Meu PC (agente ligado)
+            </label>
+            <label className="chk">
+              <input type="radio" name="modo" checked={estado.modoEdicao === 'nuvem'} disabled={ocupado} onChange={() => acao({ tipo: 'modo.edicao', modo: 'nuvem' })} />
+              Nuvem (PC desligado)
+            </label>
+          </div>
+          <div className="mini mt">
+            {estado.modoEdicao === 'nuvem'
+              ? 'O GitHub baixa e transcreve, o Claude faz o roteiro de edição e o GitHub renderiza. Só Twitch (YouTube bloqueia downloads da nuvem). Leva algumas horas por clipe.'
+              : 'O agente do PC baixa, edita e sobe. Pasta: C:\\Users\\Pichau\\Downloads\\clipes-gta6.'}
+          </div>
         </section>
       </div>
       <Contas />

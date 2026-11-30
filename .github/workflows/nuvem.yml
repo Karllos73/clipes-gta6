@@ -1,0 +1,57 @@
+name: Edição na nuvem
+
+# Edita os clipes da fila sem o PC ligado (quando o modo "Nuvem" está marcado nos Ajustes do site).
+#  - a cada 20 min: baixa as fontes novas, transcreve e tira quadros (pasta nuvem/ do branch "nuvem")
+#  - o Claude, numa tarefa agendada, lê isso e escreve nuvem/<n>/spec.json (roteiro de edição)
+#  - push no branch "nuvem" (ou a cada 20 min): renderiza os specs novos e manda para a Revisão
+on:
+  schedule:
+    - cron: '7,27,47 * * * *'
+  push:
+    branches: [nuvem]
+    paths: ['nuvem/**/spec.json']
+  workflow_dispatch:
+
+concurrency:
+  group: nuvem
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  editar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PC_TOKEN: ${{ secrets.PC_TOKEN }}
+      DADOS: ${{ github.workspace }}/dados
+    steps:
+      - name: Código (main)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: codigo
+      - name: Dados (branch nuvem)
+        run: |
+          git clone --quiet "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" dados
+          cd dados
+          git config user.name "nuvem-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin nuvem > /dev/null; then git checkout --quiet nuvem; else git checkout --quiet -b nuvem origin/main; fi
+      - name: Ferramentas
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+          pip install -q -U yt-dlp numpy opencv-python-headless
+      - name: Preparar (baixar, transcrever, quadros)
+        run: python codigo/scripts/nuvem/nuvem.py preparar
+      - name: Renderizar specs novos
+        run: python codigo/scripts/nuvem/nuvem.py renderizar
+      - name: Salvar no branch nuvem
+        if: always()
+        run: |
+          cd dados
+          git add -A nuvem
+          if git diff --cached --quiet; then echo "nada mudou"; exit 0; fi
+          git commit --quiet -m "nuvem: $(date -u +'%Y-%m-%d %H:%M')"
+          for i in 1 2 3; do git pull --quiet --rebase origin nuvem 2>/dev/null; git push --quiet origin nuvem && break; sleep 5; done

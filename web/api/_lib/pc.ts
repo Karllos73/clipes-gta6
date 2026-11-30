@@ -11,9 +11,10 @@ export function pcAutorizado(req: Request): boolean {
 }
 
 export const caminhoVideo = (n: number) => `videos/${n}.mp4`
+export const CAMINHO_PACOTE = 'assets/pacote.zip' // sfx, músicas, emojis e fontes que o PC manda para a nuvem renderizar
 
 // URLs assinadas do Vercel Blob privado: o PC sobe o vídeo e o site assiste sem expor o token.
-export async function urlAssinada(operacao: 'put' | 'get', pathname: string): Promise<string | null> {
+export async function urlAssinada(operacao: 'put' | 'get', pathname: string, tipo = 'video/mp4'): Promise<string | null> {
   if (!process.env.BLOB_READ_WRITE_TOKEN) return null
   const { issueSignedToken, presignUrl } = await import('@vercel/blob')
   const validUntil = Date.now() + 60 * 60_000
@@ -23,7 +24,7 @@ export async function urlAssinada(operacao: 'put' | 'get', pathname: string): Pr
     pathname,
     access: 'private',
     validUntil,
-    ...(operacao === 'put' ? { allowOverwrite: true, maximumSizeInBytes: 300 * 1024 * 1024, allowedContentTypes: ['video/mp4'] } : {}),
+    ...(operacao === 'put' ? { allowOverwrite: true, maximumSizeInBytes: 500 * 1024 * 1024, allowedContentTypes: [tipo] } : {}),
   })
   return presignedUrl
 }

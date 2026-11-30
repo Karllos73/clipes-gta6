@@ -104,6 +104,7 @@ export type Estado = {
   pc: { ultimoContato?: string }
   busca?: { ultima: string; encontrados: number; erro?: string }
   contas?: Partial<Record<Rede, { nome?: string; conectadoEm: string }>>
+  modoEdicao?: 'pc' | 'nuvem' // quem edita os clipes da fila: o agente do PC ou o GitHub + Claude na nuvem
   rejeitados?: string[] // arquivos da pasta "prontos" que o PC deve mover para prontos/rejeitados
   atualizadoEm: string
 }
@@ -122,6 +123,7 @@ export type Acao =
   | { tipo: 'post.reagendar'; id: string; quando: string }
   | { tipo: 'post.tiktok'; id: string; tiktok: AjustesTiktok }
   | { tipo: 'post.remover'; id: string }
+  | { tipo: 'modo.edicao'; modo: 'pc' | 'nuvem' }
   | { tipo: 'numeracao'; proximoClipe: number; proximoCompilado: number }
   | { tipo: 'streamer.salvar'; streamer: Streamer }
   | { tipo: 'streamer.remover'; login: string }
