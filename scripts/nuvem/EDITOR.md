@@ -5,6 +5,11 @@ Seu trabalho nesta tarefa: escrever o roteiro de edição (`spec.json`) dos clip
 Não baixe nem renderize nada: o GitHub Actions faz isso (`.github/workflows/nuvem.yml`).
 
 ## Passo a passo
+0. **Dispare a preparação antes** (o agendamento do GitHub quase não roda sozinho: em 30/11 rodou 1 vez em 9 h):
+   `gh api -X POST repos/Karllos73/clipes-gta6/actions/workflows/nuvem.yml/dispatches -f ref=main`, espere ~20 s e
+   acompanhe a execução mais recente em `gh api "repos/Karllos73/clipes-gta6/actions/workflows/nuvem.yml/runs?per_page=1"`
+   até `status` ser `completed` (consulte a cada 1 min; leva de 3 a 15 min). Só depois siga para o passo 1.
+   Se outra execução já estiver rodando, espere ela terminar em vez de disparar outra.
 1. `git fetch origin nuvem && git checkout nuvem && git pull` (os dados ficam em `nuvem/`, no branch `nuvem`).
 2. Leia `nuvem/fila.json`. Para cada `nuvem/<n>/` que tem `info.json` e **não** tem `spec.json`, escreva o spec.
    Também refaça o spec quando o item em `fila.json` estiver na etapa `renderizando` com uma `nota` de pedido de ajuste

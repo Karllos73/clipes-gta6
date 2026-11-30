@@ -12,7 +12,11 @@ export default function Fila({ ir }: { ir: (t: Tela) => void }) {
     <>
       <Topo
         titulo="Fila de edição"
-        sub="O PC pega cada clipe daqui, baixa, transcreve, rastreia o rosto e renderiza no estilo escolhido."
+        sub={
+          estado.modoEdicao === 'nuvem'
+            ? 'Modo nuvem: o GitHub baixa e transcreve, o Claude escreve o roteiro de edição e o GitHub renderiza. Leva algumas horas por clipe.'
+            : 'O PC pega cada clipe daqui, baixa, transcreve, rastreia o rosto e renderiza no estilo escolhido.'
+        }
       />
       <div className="kanban" style={{ gridTemplateColumns: `repeat(${COLUNAS.length}, minmax(210px, 1fr))` }}>
         {COLUNAS.map((c) => {
