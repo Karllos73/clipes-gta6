@@ -1,0 +1,73 @@
+{
+ "atualizado": "2026-11-30 01:10 UTC",
+ "tarefas": [
+  {
+   "n": 208,
+   "streamer": "alanzoka",
+   "gancho": "O MALUCO SEGUIU O ALAN ATÉ RECUPERAR O DINHEIRO 💸",
+   "estilo": "neon",
+   "duracao": 44,
+   "etapa": "renderizando",
+   "progresso": 0,
+   "legenda": "O maluco seguiu o Alan até recuperar o dinheiro 💸 Créditos: alanzoka (twitch.tv/alanzoka) #gta6 #alanzoka #gtavi #fyp",
+   "arquivo": "videos/208.mp4",
+   "externo": "clipe-208.mp4",
+   "atualizadoEm": "2026-11-30T00:12:48.065Z",
+   "nota": "nesse video seria interessante que a parte q mostra o q vai acontecer no video antes, fique só com a fala \"Ce veio atras de mim cara?\""
+  }
+ ],
+ "streamers": [
+  {
+   "login": "cellbit",
+   "nome": "Cellbit",
+   "plataforma": "twitch",
+   "prioridade": "alta",
+   "cam": "em cima à direita (1392,174,528,294) ou (1460,175,420,280)"
+  },
+  {
+   "login": "alanzoka",
+   "nome": "alanzoka",
+   "plataforma": "twitch",
+   "prioridade": "alta",
+   "cam": "(1502,496,384,256) ou (1500,276,384,256)"
+  },
+  {
+   "login": "gaules",
+   "nome": "Gaules",
+   "plataforma": "twitch",
+   "prioridade": "média",
+   "cam": "(1500,345,380,239)"
+  },
+  {
+   "login": "tioorochi",
+   "nome": "Tio Orochi",
+   "plataforma": "twitch",
+   "prioridade": "média",
+   "cam": "muda por clipe; jogo (0,0,1600,900)"
+  },
+  {
+   "login": "coringa",
+   "nome": "Coringa",
+   "plataforma": "kick",
+   "prioridade": "média",
+   "cam": "conferir na fonte"
+  },
+  {
+   "login": "yayahuz",
+   "nome": "yayah",
+   "plataforma": "twitch",
+   "prioridade": "baixa",
+   "cam": "(1486,482,408,272)"
+  }
+ ],
+ "naFila": [
+  198,
+  204,
+  205,
+  207,
+  208,
+  209,
+  210,
+  211
+ ]
+}
