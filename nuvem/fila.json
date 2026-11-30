@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-11-30 08:17 UTC",
+ "atualizado": "2026-11-30 10:11 UTC",
  "tarefas": [
   {
    "n": 208,
@@ -14,6 +14,54 @@
    "externo": "clipe-208.mp4",
    "atualizadoEm": "2026-11-30T00:12:48.065Z",
    "nota": "nesse video seria interessante que a parte q mostra o q vai acontecer no video antes, fique só com a fala \"Ce veio atras de mim cara?\""
+  },
+  {
+   "n": 213,
+   "fonteId": "tw-CourageousSnappyTrayPJSalt-sRkgfflZS9j7t6r0",
+   "url": "https://www.twitch.tv/cellbit/clip/CourageousSnappyTrayPJSalt-sRkgfflZS9j7t6r0",
+   "streamer": "Cellbit",
+   "gancho": "KKKKKKKKKKKKKKKKK",
+   "estilo": "story",
+   "duracao": 60,
+   "etapa": "baixando",
+   "progresso": 0,
+   "atualizadoEm": "2026-11-30T09:28:00.129Z"
+  },
+  {
+   "n": 214,
+   "fonteId": "tw-UgliestIcyLouseEleGiggle-XEyCVqqoJMqRTyFG",
+   "url": "https://www.twitch.tv/alanzoka/clip/UgliestIcyLouseEleGiggle-XEyCVqqoJMqRTyFG",
+   "streamer": "alanzoka",
+   "gancho": "ALANZOKA BATE DE MOTO NO TRÂNSITO, É E ATACADO POR PORCO",
+   "estilo": "split",
+   "duracao": 33.6,
+   "etapa": "baixando",
+   "progresso": 0,
+   "atualizadoEm": "2026-11-30T09:28:20.713Z"
+  },
+  {
+   "n": 215,
+   "fonteId": "tw-AcceptableMuddyJaguarJonCarnage-A-3UcV6UUgslTLgV",
+   "url": "https://www.twitch.tv/cellbit/clip/AcceptableMuddyJaguarJonCarnage-A-3UcV6UUgslTLgV",
+   "streamer": "Cellbit",
+   "gancho": "AS VOZES... VOCÊ TAMBÉM ESCUTA... AS VOZES? OS SÍMBOLOS... OS CAVALOS... VOCÊ ENTENDE...?",
+   "estilo": "neon",
+   "duracao": 60,
+   "etapa": "baixando",
+   "progresso": 0,
+   "atualizadoEm": "2026-11-30T09:28:33.918Z"
+  },
+  {
+   "n": 216,
+   "fonteId": "tw-EphemeralSullenAmazonFailFish-YnSom54eWCGY3spu",
+   "url": "https://www.twitch.tv/cellbit/clip/EphemeralSullenAmazonFailFish-YnSom54eWCGY3spu",
+   "streamer": "Cellbit",
+   "gancho": "O MAIOR SEGREDO ATE AGORA?",
+   "estilo": "story",
+   "duracao": 30,
+   "etapa": "baixando",
+   "progresso": 0,
+   "atualizadoEm": "2026-11-30T09:30:21.744Z"
   }
  ],
  "streamers": [
@@ -68,6 +116,10 @@
   208,
   209,
   210,
-  211
+  211,
+  213,
+  214,
+  215,
+  216
  ]
 }
