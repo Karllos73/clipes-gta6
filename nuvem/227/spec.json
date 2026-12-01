@@ -1,0 +1,138 @@
+{
+ "ss": 0,
+ "to": 51.1,
+ "track": true,
+ "fz": "auto",
+ "site": "twitch.tv",
+ "style": "split",
+ "name": "alanzoka",
+ "login": "alanzoka",
+ "cam": [
+  2010,
+  652,
+  518,
+  345
+ ],
+ "game": [
+  0,
+  0,
+  1930,
+  1290
+ ],
+ "gamefx": "eq=brightness=0.04:gamma=1.25",
+ "hook": "ABSOLUTE|NEXTAGE",
+ "auto": [
+  [
+   0,
+   2.2
+  ]
+ ],
+ "hlw": {
+  "possível": "red",
+  "pegar": "yellow"
+ },
+ "caps": [
+  {
+   "w": [
+    [
+     10.9,
+     "*NEXT"
+    ],
+    [
+     11.4,
+     "STAGE*"
+    ]
+   ],
+   "e": 12.4,
+   "c": "cyan"
+  },
+  {
+   "w": [
+    [
+     36.5,
+     "NO"
+    ],
+    [
+     37.3,
+     "NO"
+    ],
+    [
+     38.1,
+     "NOOO"
+    ]
+   ],
+   "e": 40.0,
+   "c": "red"
+  }
+ ],
+ "zoom": [
+  [
+   10.9,
+   0.8,
+   1.2,
+   "game"
+  ],
+  [
+   24.0,
+   0.8,
+   1.2,
+   "game"
+  ],
+  [
+   36.5,
+   1.0,
+   1.3,
+   "cam"
+  ]
+ ],
+ "flash": [
+  36.5
+ ],
+ "camcuts": [
+  [
+   41.2,
+   1.2
+  ]
+ ],
+ "react": {
+  "t": 44.0,
+  "fx": 0.5
+ },
+ "music": [
+  {
+   "file": "monkeys.m4a",
+   "at": 0,
+   "mode": "bed",
+   "db": -18,
+   "cut": 36.5
+  },
+  {
+   "file": "metamorphosis.m4a",
+   "drop": 10.8,
+   "at": 36.5,
+   "mode": "drop",
+   "db": -15
+  }
+ ],
+ "sfx": [
+  [
+   10.9,
+   "whoosh-2.wav",
+   -12
+  ],
+  [
+   36.5,
+   "impact-2.wav",
+   -6
+  ],
+  [
+   41.2,
+   "meme-goofy-scream.wav",
+   -16
+  ]
+ ],
+ "n": 227,
+ "src": "",
+ "wordsfile": "",
+ "wid": "227"
+}

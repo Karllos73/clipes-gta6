@@ -1,0 +1,79 @@
+{
+ "ss": 0,
+ "to": 12.4,
+ "track": true,
+ "fz": "auto",
+ "site": "twitch.tv",
+ "style": "goofy",
+ "name": "Gaules",
+ "login": "gaules",
+ "cam": [
+  1500,
+  345,
+  380,
+  239
+ ],
+ "game": [
+  0,
+  0,
+  1480,
+  1080
+ ],
+ "hook": "O GAULES|NÃO AGUENTOU",
+ "caps": [
+  {
+   "w": [
+    [
+     4.0,
+     "KKKKKKK"
+    ]
+   ],
+   "e": 6.0,
+   "c": "yellow",
+   "big": 1
+  }
+ ],
+ "zoom": [
+  [
+   1.0,
+   0.8,
+   1.2,
+   "game"
+  ],
+  [
+   4.0,
+   0.9,
+   1.3,
+   "cam"
+  ]
+ ],
+ "flash": [
+  4.0
+ ],
+ "react": {
+  "t": 6.0,
+  "fx": 0.5
+ },
+ "music": {
+  "file": "monkeys.m4a",
+  "at": 0,
+  "mode": "bed",
+  "db": -17
+ },
+ "sfx": [
+  [
+   2.6,
+   "cinematic-rumble-riser.wav",
+   -14
+  ],
+  [
+   4.0,
+   "meme-vine-boom.wav",
+   -4
+  ]
+ ],
+ "n": 229,
+ "src": "",
+ "wordsfile": "",
+ "wid": "229"
+}

@@ -1,0 +1,80 @@
+{
+ "ss": 0,
+ "to": 15.8,
+ "track": true,
+ "fz": "auto",
+ "site": "twitch.tv",
+ "style": "goofy",
+ "name": "Cellbit",
+ "login": "cellbit",
+ "cam": [
+  1392,
+  171,
+  528,
+  294
+ ],
+ "game": [
+  0,
+  0,
+  1380,
+  1080
+ ],
+ "gamefx": "eq=brightness=0.05:gamma=1.3",
+ "hook": "DIA MAIS NORMAL|NA FLÓRIDA",
+ "caps": [
+  {
+   "w": [
+    [
+     8.0,
+     "FLÓRIDA"
+    ]
+   ],
+   "e": 9.6,
+   "c": "yellow",
+   "big": 1
+  }
+ ],
+ "zoom": [
+  [
+   4.0,
+   0.8,
+   1.2,
+   "game"
+  ],
+  [
+   7.4,
+   0.6,
+   1.3,
+   "cam"
+  ]
+ ],
+ "flash": [
+  8.0
+ ],
+ "react": {
+  "t": 12.0,
+  "fx": 0.5
+ },
+ "music": {
+  "file": "monkeys.m4a",
+  "at": 0,
+  "mode": "bed",
+  "db": -16
+ },
+ "sfx": [
+  [
+   8.0,
+   "impact-1.wav",
+   -6
+  ],
+  [
+   12.0,
+   "cc0-huh-voice.wav",
+   -10
+  ]
+ ],
+ "n": 225,
+ "src": "",
+ "wordsfile": "",
+ "wid": "225"
+}

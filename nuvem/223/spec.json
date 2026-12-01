@@ -1,0 +1,116 @@
+{
+ "ss": 0,
+ "to": 32.8,
+ "track": true,
+ "fz": "auto",
+ "site": "twitch.tv",
+ "style": "story",
+ "name": "alanzoka",
+ "login": "alanzoka",
+ "cam": [
+  2010,
+  652,
+  518,
+  345
+ ],
+ "game": [
+  0,
+  0,
+  1930,
+  1290
+ ],
+ "gamefx": "eq=brightness=0.04:gamma=1.25",
+ "cuts": [
+  [
+   4.2,
+   13.0
+  ],
+  [
+   15.6,
+   39.6
+  ]
+ ],
+ "title": "*ALANZOKA ENCONTROU O|FILHO DO MICHAEL*",
+ "auto": [
+  [
+   4.7,
+   13.0
+  ],
+  [
+   15.8,
+   30.0
+  ]
+ ],
+ "hlw": {
+  "michael": "yellow",
+  "milhão": "green",
+  "flopado": "red",
+  "acabadaço": "red"
+ },
+ "zoom": [
+  [
+   6.9,
+   0.7,
+   1.2,
+   "game"
+  ],
+  [
+   15.4,
+   1.0,
+   1.3,
+   "cam"
+  ],
+  [
+   20.6,
+   0.8,
+   1.2,
+   "game"
+  ]
+ ],
+ "flash": [
+  15.4
+ ],
+ "camcuts": [
+  [
+   22.2,
+   1.2
+  ]
+ ],
+ "react": {
+  "t": 28.5,
+  "fx": 0.5
+ },
+ "music": {
+  "file": "montagem.m4a",
+  "drop": 18.0,
+  "at": 15.4,
+  "mode": "drop",
+  "db": -16
+ },
+ "sfx": [
+  [
+   6.9,
+   "kaching-1.wav",
+   -12
+  ],
+  [
+   15.4,
+   "cc0-wow-voice.wav",
+   -10
+  ],
+  [
+   22.2,
+   "reaction-gasp.wav",
+   -12
+  ],
+  [
+   28.5,
+   "whoosh-2.wav",
+   -12
+  ]
+ ],
+ "n": 223,
+ "src": "",
+ "wordsfile": "",
+ "wid": "223"
+}

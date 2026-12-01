@@ -1,0 +1,104 @@
+{
+ "ss": 0,
+ "to": 41.2,
+ "track": true,
+ "fz": "auto",
+ "site": "twitch.tv",
+ "style": "drop",
+ "name": "yayah",
+ "login": "yayahuz",
+ "cam": [
+  1502,
+  478,
+  402,
+  298
+ ],
+ "game": [
+  0,
+  48,
+  1470,
+  940
+ ],
+ "cuts": [
+  [
+   8.5,
+   49.7
+  ]
+ ],
+ "hook": "ACHOU QUE IA|CONSEGUIR KKKK",
+ "auto": [
+  [
+   9.8,
+   12.3
+  ],
+  [
+   35.9,
+   37.3
+  ],
+  [
+   41.1,
+   44.1
+  ]
+ ],
+ "hlw": {
+  "final": "red",
+  "direita": "yellow"
+ },
+ "zoom": [
+  [
+   14.0,
+   0.8,
+   1.2,
+   "game"
+  ],
+  [
+   27.4,
+   0.9,
+   1.25,
+   "game"
+  ],
+  [
+   28.3,
+   0.9,
+   1.3,
+   "cam"
+  ]
+ ],
+ "flash": [
+  27.4
+ ],
+ "camcuts": [
+  [
+   33.5,
+   1.2
+  ]
+ ],
+ "music": {
+  "file": "murder.m4a",
+  "drop": 17.0,
+  "at": 27.4,
+  "mode": "drop",
+  "db": -15
+ },
+ "sfx": [
+  [
+   26.8,
+   "whoosh-3.wav",
+   -12
+  ],
+  [
+   27.4,
+   "cinematic-deep-boom.wav",
+   -4
+  ],
+  [
+   29.5,
+   "meme-goofy-laugh.wav",
+   -15
+  ]
+ ],
+ "n": 226,
+ "src": "",
+ "wordsfile": "",
+ "wid": "226"
+}
