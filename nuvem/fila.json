@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-01 10:16 UTC",
+ "atualizado": "2026-12-01 12:09 UTC",
  "tarefas": [
   {
    "n": 208,
@@ -23,9 +23,10 @@
    "gancho": "GAULÊS DA TIRO EPICO NO GTAVI",
    "estilo": "story",
    "duracao": 30,
-   "etapa": "baixando",
-   "progresso": 0,
-   "atualizadoEm": "2026-12-01T01:43:44.882Z"
+   "etapa": "baixado",
+   "progresso": 30,
+   "atualizadoEm": "2026-12-01T10:17:05.668Z",
+   "nota": "Nuvem: esperando o roteiro de edição do Claude"
   }
  ],
  "streamers": [
