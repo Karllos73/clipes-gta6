@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-01 12:09 UTC",
+ "atualizado": "2026-12-01 17:09 UTC",
  "tarefas": [
   {
    "n": 208,
@@ -16,17 +16,52 @@
    "nota": "nesse video seria interessante que a parte q mostra o q vai acontecer no video antes, fique só com a fala \"Ce veio atras de mim cara?\""
   },
   {
-   "n": 217,
-   "fonteId": "tw-FlaccidWildMonkeyEagleEye-_fDCwA03ErZk7l7_",
-   "url": "https://www.twitch.tv/gaules/clip/FlaccidWildMonkeyEagleEye-_fDCwA03ErZk7l7_",
-   "streamer": "Gaules",
-   "gancho": "GAULÊS DA TIRO EPICO NO GTAVI",
+   "n": 218,
+   "fonteId": "tw-CrazyUgliestBeaverBIRB-GE-QzcN_d3hMhAra",
+   "url": "https://www.twitch.tv/alanzoka/clip/CrazyUgliestBeaverBIRB-GE-QzcN_d3hMhAra",
+   "streamer": "alanzoka",
+   "gancho": "A PRAIA DA GALETA OFICIAL :0",
    "estilo": "story",
+   "duracao": 14.5,
+   "etapa": "baixando",
+   "progresso": 0,
+   "atualizadoEm": "2026-12-01T13:48:01.881Z"
+  },
+  {
+   "n": 219,
+   "fonteId": "tw-BoredAlluringCougarArgieB8-YLxWaxRJ6l-wk_ya",
+   "url": "https://www.twitch.tv/alanzoka/clip/BoredAlluringCougarArgieB8-YLxWaxRJ6l-wk_ya",
+   "streamer": "alanzoka",
+   "gancho": "HORA DA LINGUIÇA KKK",
+   "estilo": "goofy",
+   "duracao": 29.9,
+   "etapa": "baixando",
+   "progresso": 0,
+   "atualizadoEm": "2026-12-01T13:48:09.943Z"
+  },
+  {
+   "n": 220,
+   "fonteId": "tw-PuzzledKathishToothYee-4eqskAO5aUQPRP_t",
+   "url": "https://www.twitch.tv/alanzoka/clip/PuzzledKathishToothYee-4eqskAO5aUQPRP_t",
+   "streamer": "alanzoka",
+   "gancho": "ELE ADIVINHOU",
+   "estilo": "split",
    "duracao": 30,
-   "etapa": "baixado",
-   "progresso": 30,
-   "atualizadoEm": "2026-12-01T10:17:05.668Z",
-   "nota": "Nuvem: esperando o roteiro de edição do Claude"
+   "etapa": "baixando",
+   "progresso": 0,
+   "atualizadoEm": "2026-12-01T13:48:20.466Z"
+  },
+  {
+   "n": 221,
+   "fonteId": "tw-TemperedNeighborlyLeopardSmoocherZ-dQPNjEYIsbOXeM3L",
+   "url": "https://www.twitch.tv/yayahuz/clip/TemperedNeighborlyLeopardSmoocherZ-dQPNjEYIsbOXeM3L",
+   "streamer": "yayah",
+   "gancho": "91% │DIA 11 JOGANDO GTA 6 🌴🦩!LOJINHA",
+   "estilo": "drop",
+   "duracao": 30,
+   "etapa": "baixando",
+   "progresso": 0,
+   "atualizadoEm": "2026-12-01T13:48:37.590Z"
   }
  ],
  "streamers": [
@@ -86,6 +121,10 @@
   214,
   215,
   216,
-  217
+  217,
+  218,
+  219,
+  220,
+  221
  ]
 }
