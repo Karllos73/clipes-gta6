@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-01 17:09 UTC",
+ "atualizado": "2026-12-01 18:09 UTC",
  "tarefas": [
   {
    "n": 208,
@@ -22,10 +22,11 @@
    "streamer": "alanzoka",
    "gancho": "A PRAIA DA GALETA OFICIAL :0",
    "estilo": "story",
-   "duracao": 14.5,
-   "etapa": "baixando",
-   "progresso": 0,
-   "atualizadoEm": "2026-12-01T13:48:01.881Z"
+   "duracao": 15,
+   "etapa": "baixado",
+   "progresso": 30,
+   "atualizadoEm": "2026-12-01T17:09:40.161Z",
+   "nota": "Nuvem: esperando o roteiro de edição do Claude"
   },
   {
    "n": 219,
@@ -34,10 +35,11 @@
    "streamer": "alanzoka",
    "gancho": "HORA DA LINGUIÇA KKK",
    "estilo": "goofy",
-   "duracao": 29.9,
-   "etapa": "baixando",
-   "progresso": 0,
-   "atualizadoEm": "2026-12-01T13:48:09.943Z"
+   "duracao": 30,
+   "etapa": "baixado",
+   "progresso": 30,
+   "atualizadoEm": "2026-12-01T17:09:55.272Z",
+   "nota": "Nuvem: esperando o roteiro de edição do Claude"
   },
   {
    "n": 220,
@@ -47,9 +49,10 @@
    "gancho": "ELE ADIVINHOU",
    "estilo": "split",
    "duracao": 30,
-   "etapa": "baixando",
-   "progresso": 0,
-   "atualizadoEm": "2026-12-01T13:48:20.466Z"
+   "etapa": "baixado",
+   "progresso": 30,
+   "atualizadoEm": "2026-12-01T17:10:17.592Z",
+   "nota": "Nuvem: esperando o roteiro de edição do Claude"
   },
   {
    "n": 221,
@@ -59,9 +62,10 @@
    "gancho": "91% │DIA 11 JOGANDO GTA 6 🌴🦩!LOJINHA",
    "estilo": "drop",
    "duracao": 30,
-   "etapa": "baixando",
-   "progresso": 0,
-   "atualizadoEm": "2026-12-01T13:48:37.590Z"
+   "etapa": "baixado",
+   "progresso": 30,
+   "atualizadoEm": "2026-12-01T17:10:32.313Z",
+   "nota": "Nuvem: esperando o roteiro de edição do Claude"
   }
  ],
  "streamers": [
