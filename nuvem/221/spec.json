@@ -1,0 +1,109 @@
+{
+ "ss": 0,
+ "to": 21.9,
+ "track": true,
+ "fz": "auto",
+ "site": "twitch.tv",
+ "style": "drop",
+ "name": "yayah",
+ "login": "yayahuz",
+ "cam": [
+  1502,
+  478,
+  402,
+  298
+ ],
+ "game": [
+  0,
+  48,
+  1470,
+  940
+ ],
+ "cuts": [
+  [
+   0,
+   9.0
+  ],
+  [
+   12.5,
+   25.4
+  ]
+ ],
+ "hook": "ELA GASTOU 3 MIL|DÓLARES PRA NADA",
+ "teaser": {
+  "a": 14.3,
+  "b": 16.6
+ },
+ "auto": [
+  [
+   3.7,
+   8.6
+  ],
+  [
+   16.3,
+   20.3
+  ],
+  [
+   23.8,
+   25.3
+  ]
+ ],
+ "hlw": {
+  "3": "yellow",
+  "mil": "yellow",
+  "dólares": "green",
+  "apareceu": "red",
+  "mentira": "red"
+ },
+ "zoom": [
+  [
+   12.8,
+   0.8,
+   1.25,
+   "game"
+  ],
+  [
+   14.4,
+   0.9,
+   1.3,
+   "cam"
+  ]
+ ],
+ "flash": [
+  12.8
+ ],
+ "camcuts": [
+  [
+   20.3,
+   1.2
+  ]
+ ],
+ "music": {
+  "file": "metamorphosis.m4a",
+  "drop": 10.8,
+  "at": 12.8,
+  "mode": "drop",
+  "db": -15
+ },
+ "sfx": [
+  [
+   12.0,
+   "cinematic-rumble-riser.wav",
+   -14
+  ],
+  [
+   12.8,
+   "cinematic-deep-boom.wav",
+   -4
+  ],
+  [
+   15.9,
+   "meme-truck-horn.wav",
+   -15
+  ]
+ ],
+ "n": 221,
+ "src": "",
+ "wordsfile": "",
+ "wid": "221"
+}
