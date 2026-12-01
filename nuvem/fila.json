@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-01 21:33 UTC",
+ "atualizado": "2026-12-01 22:10 UTC",
  "tarefas": [
   {
    "n": 208,
@@ -35,10 +35,11 @@
    "streamer": "alanzoka",
    "gancho": "QUE MASOQUISMO É ESSE",
    "estilo": "split",
-   "duracao": 39.6,
-   "etapa": "baixando",
-   "progresso": 0,
-   "atualizadoEm": "2026-12-01T21:08:51.499Z"
+   "duracao": 40,
+   "etapa": "baixado",
+   "progresso": 30,
+   "atualizadoEm": "2026-12-01T21:33:40.151Z",
+   "nota": "Nuvem: esperando o roteiro de edição do Claude"
   },
   {
    "n": 223,
@@ -47,10 +48,11 @@
    "streamer": "alanzoka",
    "gancho": "REAÇAO ALANZOKA FILHO DO MICHAEL GTA 6",
    "estilo": "story",
-   "duracao": 39.6,
-   "etapa": "baixando",
-   "progresso": 0,
-   "atualizadoEm": "2026-12-01T21:08:59.496Z"
+   "duracao": 40,
+   "etapa": "baixado",
+   "progresso": 30,
+   "atualizadoEm": "2026-12-01T21:34:00.483Z",
+   "nota": "Nuvem: esperando o roteiro de edição do Claude"
   },
   {
    "n": 224,
@@ -60,9 +62,10 @@
    "gancho": "EU POSSO EXPLICAR",
    "estilo": "split",
    "duracao": 60,
-   "etapa": "baixando",
-   "progresso": 0,
-   "atualizadoEm": "2026-12-01T21:09:07.881Z"
+   "etapa": "baixado",
+   "progresso": 30,
+   "atualizadoEm": "2026-12-01T21:34:45.144Z",
+   "nota": "Nuvem: esperando o roteiro de edição do Claude"
   },
   {
    "n": 225,
@@ -71,10 +74,11 @@
    "streamer": "Cellbit",
    "gancho": "DIA MAIS NORMAL NA FLORIDA",
    "estilo": "split",
-   "duracao": 15.8,
-   "etapa": "baixando",
-   "progresso": 0,
-   "atualizadoEm": "2026-12-01T21:09:16.878Z"
+   "duracao": 16,
+   "etapa": "baixado",
+   "progresso": 30,
+   "atualizadoEm": "2026-12-01T21:35:13.494Z",
+   "nota": "Nuvem: esperando o roteiro de edição do Claude"
   },
   {
    "n": 226,
@@ -83,10 +87,11 @@
    "streamer": "yayah",
    "gancho": "ACHOU QUE IA CONSEGUIR KKKK",
    "estilo": "story",
-   "duracao": 49.7,
-   "etapa": "baixando",
-   "progresso": 0,
-   "atualizadoEm": "2026-12-01T21:30:55.964Z"
+   "duracao": 50,
+   "etapa": "baixado",
+   "progresso": 30,
+   "atualizadoEm": "2026-12-01T21:35:27.748Z",
+   "nota": "Nuvem: esperando o roteiro de edição do Claude"
   },
   {
    "n": 227,
@@ -95,10 +100,11 @@
    "streamer": "alanzoka",
    "gancho": "ABSOLUTE NEXTAGE",
    "estilo": "split",
-   "duracao": 51.1,
-   "etapa": "baixando",
-   "progresso": 0,
-   "atualizadoEm": "2026-12-01T21:31:14.286Z"
+   "duracao": 51,
+   "etapa": "baixado",
+   "progresso": 30,
+   "atualizadoEm": "2026-12-01T21:35:49.358Z",
+   "nota": "Nuvem: esperando o roteiro de edição do Claude"
   },
   {
    "n": 228,
@@ -107,10 +113,11 @@
    "streamer": "yayah",
    "gancho": "13 ANOS",
    "estilo": "split",
-   "duracao": 44.3,
-   "etapa": "baixando",
-   "progresso": 0,
-   "atualizadoEm": "2026-12-01T21:31:24.298Z"
+   "duracao": 44,
+   "etapa": "baixado",
+   "progresso": 30,
+   "atualizadoEm": "2026-12-01T21:36:04.282Z",
+   "nota": "Nuvem: esperando o roteiro de edição do Claude"
   },
   {
    "n": 229,
@@ -119,10 +126,11 @@
    "streamer": "Gaules",
    "gancho": "KKKKKKKKKKKKKKK",
    "estilo": "split",
-   "duracao": 12.4,
-   "etapa": "baixando",
-   "progresso": 0,
-   "atualizadoEm": "2026-12-01T21:31:29.051Z"
+   "duracao": 12,
+   "etapa": "baixado",
+   "progresso": 30,
+   "atualizadoEm": "2026-12-01T21:36:13.073Z",
+   "nota": "Nuvem: esperando o roteiro de edição do Claude"
   }
  ],
  "streamers": [
