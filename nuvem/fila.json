@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-02 02:10 UTC",
+ "atualizado": "2026-12-02 04:07 UTC",
  "tarefas": [
   {
    "n": 208,
@@ -29,19 +29,6 @@
    "nota": "Nuvem: esperando o roteiro de edição do Claude"
   },
   {
-   "n": 230,
-   "fonteId": "tw-TrappedUninterestedKeyboardPipeHype-vxFFnPvOffh5Xo3R",
-   "url": "https://www.twitch.tv/alanzoka/clip/TrappedUninterestedKeyboardPipeHype-vxFFnPvOffh5Xo3R",
-   "streamer": "alanzoka",
-   "gancho": "LUCIA TOMOU UM ROLO KKKK",
-   "estilo": "goofy",
-   "duracao": 22,
-   "etapa": "baixado",
-   "progresso": 30,
-   "atualizadoEm": "2026-12-02T00:49:06.444Z",
-   "nota": "Nuvem: esperando o roteiro de edição do Claude"
-  },
-  {
    "n": 231,
    "fonteId": "tw-BitterShakingWaterDxCat-xXEZyjnpOyF83Mrb",
    "url": "https://www.twitch.tv/alanzoka/clip/BitterShakingWaterDxCat-xXEZyjnpOyF83Mrb",
@@ -52,32 +39,6 @@
    "etapa": "baixado",
    "progresso": 30,
    "atualizadoEm": "2026-12-02T00:49:34.416Z",
-   "nota": "Nuvem: esperando o roteiro de edição do Claude"
-  },
-  {
-   "n": 232,
-   "fonteId": "tw-PoisedIncredulousLarkVoteYea-YUl50JLj67jZiB5e",
-   "url": "https://www.twitch.tv/alanzoka/clip/PoisedIncredulousLarkVoteYea-YUl50JLj67jZiB5e",
-   "streamer": "alanzoka",
-   "gancho": "FIN FIN FIN!",
-   "estilo": "split",
-   "duracao": 30,
-   "etapa": "baixado",
-   "progresso": 30,
-   "atualizadoEm": "2026-12-02T00:50:22.294Z",
-   "nota": "Nuvem: esperando o roteiro de edição do Claude"
-  },
-  {
-   "n": 233,
-   "fonteId": "tw-SoftFrigidPoxANELE-k4sX_PdrtthsnZON",
-   "url": "https://www.twitch.tv/cellbit/clip/SoftFrigidPoxANELE-k4sX_PdrtthsnZON",
-   "streamer": "Cellbit",
-   "gancho": "MARIAOMINHOCA",
-   "estilo": "split",
-   "duracao": 19,
-   "etapa": "baixado",
-   "progresso": 30,
-   "atualizadoEm": "2026-12-02T00:50:32.378Z",
    "nota": "Nuvem: esperando o roteiro de edição do Claude"
   }
  ],
