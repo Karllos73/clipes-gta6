@@ -30,7 +30,8 @@ jobs:
       - name: Código (main)
         uses: actions/checkout@v4
         with:
-          ref: main
+          # disparo manual usa o código do branch escolhido (para testar); o resto usa main
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || 'main' }}
           path: codigo
       - name: Dados (branch nuvem)
         run: |
@@ -52,6 +53,8 @@ jobs:
         run: |
           cd dados
           git add -A nuvem
+          # os quadros (.jpg) estão no .gitignore, mas o Claude precisa deles para achar a cam
+          git add -f nuvem/*/quadros/*.jpg 2>/dev/null || true
           if git diff --cached --quiet; then echo "nada mudou"; exit 0; fi
           git commit --quiet -m "nuvem: $(date -u +'%Y-%m-%d %H:%M')"
           for i in 1 2 3; do git pull --quiet --rebase origin nuvem 2>/dev/null || true; git push --quiet origin nuvem && exit 0; sleep 5; done; exit 1
