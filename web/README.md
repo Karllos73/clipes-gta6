@@ -25,7 +25,7 @@ No `npm run dev` a API roda junto e guarda os dados em `web/.dados-local.json` (
 - `api/buscar.ts`: busca clipes de GTA VI na Twitch (botão e cron diário).
 - `api/pc.ts`: conversa com o programa do PC (`scripts/agente_pc.py`), que baixa, renderiza e sobe o vídeo; `api/video.ts` dá o link temporário para assistir na Revisão.
 
-Variáveis na Vercel: `PC_TOKEN`, `CRON_SECRET`, `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`, `PAINEL_SENHA` e `BLOB_READ_WRITE_TOKEN` (criada ao ligar o Blob ao projeto).
+Variáveis na Vercel: `PC_TOKEN`, `CRON_SECRET`, `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`, `PAINEL_SENHA` e `BLOB_READ_WRITE_TOKEN` (criada ao ligar o Blob ao projeto). `GITHUB_TOKEN` (token fine-grained só do repositório, permissão Actions: leitura e escrita) deixa a Vercel disparar o download na nuvem: de hora em hora, ao abrir o painel e quando um clipe entra na fila.
 
 ## Telas
 
