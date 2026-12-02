@@ -1,0 +1,124 @@
+{
+ "ss": 0,
+ "to": 13.8,
+ "style": "story",
+ "track": true,
+ "fz": "auto",
+ "site": "twitch.tv",
+ "name": "alanzoka",
+ "login": "alanzoka",
+ "cam": [
+  2010,
+  652,
+  518,
+  345
+ ],
+ "game": [
+  0,
+  0,
+  1930,
+  1290
+ ],
+ "gamefx": "eq=brightness=0.04:gamma=1.25",
+ "cuts": [
+  [
+   2.4,
+   7.6
+  ],
+  [
+   10.8,
+   19.4
+  ]
+ ],
+ "title": "*ALANZOKA NO|MODO INFLUENCER*",
+ "auto": [
+  [
+   3.3,
+   7.2
+  ]
+ ],
+ "hlw": {
+  "baby": "red",
+  "todo": "yellow",
+  "mundo": "yellow"
+ },
+ "caps": [
+  {
+   "w": [
+    [
+     8.0,
+     "*FIN"
+    ],
+    [
+     8.3,
+     "FIN"
+    ],
+    [
+     8.6,
+     "FIN*"
+    ]
+   ],
+   "e": 10.5,
+   "c": "white",
+   "hl": {
+    "2": "yellow"
+   }
+  }
+ ],
+ "zoom": [
+  [
+   0.4,
+   0.9,
+   1.3,
+   "cam"
+  ],
+  [
+   5.4,
+   0.8,
+   1.2,
+   "game"
+  ],
+  [
+   8.0,
+   0.9,
+   1.25,
+   "cam"
+  ]
+ ],
+ "flash": [
+  0.4,
+  8.0
+ ],
+ "react": {
+  "t": 11.2,
+  "fx": 0.5
+ },
+ "music": {
+  "file": "montagem.m4a",
+  "drop": 18.0,
+  "at": 8.0,
+  "mode": "drop",
+  "db": -16
+ },
+ "sfx": [
+  [
+   0.4,
+   "meme-vine-boom.wav",
+   -6
+  ],
+  [
+   5.4,
+   "whoosh-1.wav",
+   -12
+  ],
+  [
+   8.0,
+   "reaction-cartoon-pop.wav",
+   -10
+  ]
+ ],
+ "n": 232,
+ "src": "",
+ "wordsfile": "",
+ "wid": "232"
+}

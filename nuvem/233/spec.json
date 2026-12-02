@@ -1,0 +1,109 @@
+{
+ "ss": 0,
+ "to": 12.3,
+ "style": "neon",
+ "track": true,
+ "fz": "auto",
+ "site": "twitch.tv",
+ "name": "Cellbit",
+ "login": "cellbit",
+ "cam": [
+  1392,
+  171,
+  528,
+  294
+ ],
+ "game": [
+  0,
+  0,
+  1380,
+  1080
+ ],
+ "gamefx": "eq=brightness=0.05:gamma=1.3",
+ "cuts": [
+  [
+   0.8,
+   8.4
+  ],
+  [
+   14.2,
+   18.9
+  ]
+ ],
+ "hook": "O CELLBIT|LEU O NÚMERO 😳",
+ "auto": [
+  [
+   1.5,
+   8.3
+  ],
+  [
+   14.5,
+   18.4
+  ]
+ ],
+ "fix": {
+  "mario": "MARIAOMINHOCA",
+  "aminhoca": ""
+ },
+ "hlw": {
+  "sub": "green",
+  "subzinho": "green",
+  "número": "yellow",
+  "porra": "red"
+ },
+ "zoom": [
+  [
+   3.0,
+   0.8,
+   1.2,
+   "game"
+  ],
+  [
+   7.9,
+   0.9,
+   1.3,
+   "cam"
+  ],
+  [
+   11.3,
+   0.8,
+   1.3,
+   "cam"
+  ]
+ ],
+ "flash": [
+  7.9
+ ],
+ "react": {
+  "t": 10.2,
+  "fx": 0.5
+ },
+ "music": {
+  "file": "murder.m4a",
+  "drop": 17.0,
+  "at": 7.9,
+  "mode": "drop",
+  "db": -15
+ },
+ "sfx": [
+  [
+   7.3,
+   "cinematic-rumble-riser.wav",
+   -14
+  ],
+  [
+   7.9,
+   "cinematic-deep-boom.wav",
+   -4
+  ],
+  [
+   11.4,
+   "cc0-wow-voice.wav",
+   -10
+  ]
+ ],
+ "n": 233,
+ "src": "",
+ "wordsfile": "",
+ "wid": "233"
+}
