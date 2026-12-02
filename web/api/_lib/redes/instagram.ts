@@ -108,6 +108,18 @@ export const instagram: Conector = {
     return { ...t, access_token: r.access_token, expira: Date.now() + r.expires_in * 1000 }
   },
   async publicar(v, t) {
+    try {
+      return await publicarReel(v, t)
+    } catch (e) {
+      // código 200 "API access blocked": a Meta bloqueou o app ou a conta. Não é bug do painel.
+      if (/API access blocked/i.test(String(e)))
+        throw new Error('A Meta bloqueou o acesso do app à API (não é erro do vídeo). Abra developers.facebook.com > app AnalogVice Clips Gta e veja o aviso de restrição no topo; depois conecte o Instagram de novo em Ajustes e clique em Postar agora.')
+      throw e
+    }
+  },
+}
+
+async function publicarReel(v: Parameters<Conector['publicar']>[0], t: Parameters<Conector['publicar']>[1]) {
     const G = t.host ?? GI
     const tok = encodeURIComponent(t.access_token)
     const c = await pedirJson<{ id: string }>(`${G}/${t.usuario}/media`, form({
@@ -124,5 +136,4 @@ export const instagram: Conector = {
     const p = await pedirJson<{ id: string }>(`${G}/${t.usuario}/media_publish`, form({ creation_id: c.id, access_token: t.access_token }))
     const info = await pedirJson<{ permalink?: string }>(`${G}/${p.id}?fields=permalink&access_token=${tok}`).catch(() => ({ permalink: undefined }))
     return { id: p.id, link: info.permalink }
-  },
 }
