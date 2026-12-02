@@ -86,6 +86,12 @@ def quadros(src, pasta, dur):
         t += passo
 
 
+def pedido_ajuste(nota):
+    """nota escrita pelo Ruann na Revisão (as automáticas começam com "PC:" ou "Nuvem:")"""
+    nota = (nota or "").strip()
+    return bool(nota) and not nota.startswith(("PC:", "Nuvem:"))
+
+
 def preparar():
     r = api("GET", "/api/pc?quem=nuvem")
     tarefas = r.get("tarefas", [])
@@ -104,7 +110,11 @@ def preparar():
         quando = time.mktime(time.strptime(t["atualizadoEm"][:19], "%Y-%m-%dT%H:%M:%S")) - time.timezone
         return time.time() - quando < 6 * 3600
     tarefas_ok = [t for t in tarefas if not falhou_agora(t)]
-    novos = [t for t in tarefas_ok if t["etapa"] == "baixando" or (t["etapa"] == "baixado" and not os.path.exists(os.path.join(DADOS, str(t["n"]), "info.json")))]
+    sem_dados = lambda t: not os.path.exists(os.path.join(DADOS, str(t["n"]), "info.json"))
+    # pedido de ajuste num clipe que foi editado no PC: a nuvem não tem os dados, então baixa e transcreve
+    # do zero e guarda o pedido em info.json para o Claude refazer a edição levando ele em conta
+    ajuste_sem_dados = lambda t: t["etapa"] == "renderizando" and sem_dados(t) and pedido_ajuste(t.get("nota"))
+    novos = [t for t in tarefas_ok if t["etapa"] == "baixando" or (t["etapa"] == "baixado" and sem_dados(t)) or ajuste_sem_dados(t)]
     if not novos:
         log("nada novo na fila")
         return
@@ -114,6 +124,10 @@ def preparar():
         n = t["n"]
         try:
             pasta = os.path.join(DADOS, str(n))
+            ajuste = t.get("nota") if ajuste_sem_dados(t) else None
+            if not t.get("url"):
+                erro(n, "esse clipe não tem link da fonte (foi editado fora do site); o ajuste só dá pra fazer no PC")
+                continue
             secao = trecho(t.get("url") or "")
             src = os.path.join(TRAB, "src", f"{n}.mp4")
             log(f"#{n} baixando {t.get('url')}")
@@ -128,9 +142,10 @@ def preparar():
             subprocess.run([sys.executable, "-X", "utf8", os.path.join(SCRIPTS, "words.py"), os.path.join(pasta, "words.json"), src], check=True, env=env)
             quadros(src, os.path.join(pasta, "quadros"), dur)
             json.dump({"n": n, "url": t["url"], "secao": secao, "largura": w, "altura": h, "duracao": round(dur, 2),
-                       "streamer": t.get("streamer"), "gancho": t.get("gancho"), "estilo": t.get("estilo")},
+                       "streamer": t.get("streamer"), "gancho": t.get("gancho"), "estilo": t.get("estilo"), "ajuste": ajuste},
                       open(os.path.join(pasta, "info.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
-            atualizar(n, etapa="baixado", progresso=30, duracao=round(dur), nota="Nuvem: esperando o roteiro de edição do Claude")
+            espera = "Nuvem: esperando o roteiro de edição do Claude" + (f" (ajuste pedido: {ajuste})" if ajuste else "")
+            atualizar(n, etapa="baixado", progresso=30, duracao=round(dur), nota=espera[:300])
             log(f"#{n} pronto para o roteiro")
         except Exception as e:
             erro(n, str(e))

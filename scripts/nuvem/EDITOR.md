@@ -27,6 +27,8 @@ Não baixe nem renderize nada: o GitHub Actions faz isso (`.github/workflows/nuv
 5. Se não houver nada para fazer, termine sem commit.
 
 ## Como escrever o spec
+- Se `info.json` tiver `"ajuste"`, o clipe foi editado no PC e o Ruann pediu uma mudança na Revisão. A nuvem não tem
+  a edição do PC: faça uma edição nova do zero, mas atendendo ao pedido escrito em `ajuste`.
 - Siga a documentação no topo de `scripts/estilos.py` e o guia `scripts/nuvem/estilos-referencia.md`.
 - Exemplos reais feitos à mão: `scripts/nuvem/exemplos/spec48.json` e `spec49.json` (copie a estrutura).
 - Campos `src`, `wordsfile`, `wid` e `n` são preenchidos pelo GitHub: pode deixar qualquer valor.

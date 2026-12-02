@@ -29,7 +29,13 @@ export type CriadorTiktok = {
   max_video_post_duration_sec?: number
 }
 
-export const criadorTiktok = (token: string) => tk<CriadorTiktok>(`${API}/post/publish/creator_info/query/`, token, {})
+// Chave de sandbox começa com "sb": o app ainda não foi aprovado e só "Somente eu" sai direto.
+export const tiktokSandbox = () => chave().startsWith('sb')
+
+export const criadorTiktok = async (token: string): Promise<CriadorTiktok & { sandbox: boolean }> => ({
+  ...(await tk<CriadorTiktok>(`${API}/post/publish/creator_info/query/`, token, {})),
+  sandbox: tiktokSandbox(),
+})
 
 type TokenTk = { access_token: string; refresh_token: string; expires_in: number; open_id: string }
 
@@ -119,8 +125,17 @@ export const tiktok: Conector = {
         source_info: { source: 'FILE_UPLOAD', video_size: tamanho, chunk_size: pedaco, total_chunk_count: total },
       })
     } catch (e) {
-      if (/unaudited/i.test(String(e))) throw new Error('O TikTok ainda não aprovou o app, então não dá pra postar público direto. Escolha "Mandar pro rascunho do app" e publique pelo celular, ou poste como "Somente eu".')
-      throw e
+      if (!/unaudited/i.test(String(e))) throw e
+      // App ainda não auditado: só "Somente eu" sai direto. Em vez de falhar, manda pro rascunho do app.
+      if (process.env.TIKTOK_RASCUNHO) {
+        try {
+          const r = await enviarRascunho(v.bytes, t.access_token)
+          return { ...r, aviso: 'O TikTok ainda não aprovou o app, então mandei pro rascunho. ' + r.aviso }
+        } catch (e2) {
+          throw new Error('O TikTok ainda não aprovou o app e o envio pro rascunho também falhou: ' + (e2 instanceof Error ? e2.message : String(e2)))
+        }
+      }
+      throw new Error('O TikTok ainda não aprovou o app, então não dá pra postar público direto. Escolha "Mandar pro rascunho do app" e publique pelo celular, ou poste como "Somente eu".')
     }
     await subirPedacos(ini.upload_url, v.bytes, pedaco, total)
     return {

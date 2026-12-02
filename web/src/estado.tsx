@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Acao, Estado } from '../shared/tipos'
 import { buscarEstado, enviarAcao, entrar, NaoLogado, sair } from './api'
 
@@ -38,6 +38,18 @@ export function Provedor({ children }: { children: ReactNode }) {
     const t = setInterval(() => document.visibilityState === 'visible' && recarregar(), 30_000)
     return () => clearInterval(t)
   }, [recarregar])
+
+  // O agendador do GitHub atrasa horas às vezes. Com o painel aberto, a própria página
+  // pede a publicação dos posts que já passaram da hora (no máximo a cada 5 min).
+  const ultimoDisparo = useRef(0)
+  useEffect(() => {
+    if (!estado) return
+    const agora = Date.now()
+    const vencido = estado.posts.some((p) => p.estado === 'agendado' && Date.parse(p.quando) <= agora)
+    if (!vencido || agora - ultimoDisparo.current < 5 * 60_000) return
+    ultimoDisparo.current = agora
+    fetch('/api/publicar').then(() => recarregar()).catch(() => {})
+  }, [estado, recarregar])
 
   const acao = useCallback(async (a: Acao) => {
     setOcupado(true)
