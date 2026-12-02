@@ -1,11 +1,14 @@
 import { autorizado, json } from './_lib/auth.js'
 import { ler, mudar } from './_lib/armazem.js'
 import { publicarPost } from './_lib/publicar.js'
+import { dispararNuvem, nuvemTemTrabalho } from './_lib/nuvem.js'
 
 // GET: disparo a cada ~10 min (GitHub Actions) e pelo cron da Vercel. Publica o que já passou da hora.
 // Não precisa de senha: só publica o que você mesmo agendou, e no máximo 3 por vez.
+// Também dispara o download na nuvem se tiver clipe parado em "Baixando".
 export async function GET() {
   const e = await ler()
+  const nuvem = nuvemTemTrabalho(e) ? await dispararNuvem() : 'nada na fila'
   const agora = Date.now()
   // post "postando" há mais de 15 min = a função caiu no meio; conta como falha
   if (e.posts.some((p) => p.estado === 'postando' && p.tentouEm && agora - Date.parse(p.tentouEm) > 15 * 60_000)) {
@@ -29,7 +32,7 @@ export async function GET() {
       feitos.push({ id: p.id, erro: err instanceof Error ? err.message : String(err) })
     }
   }
-  return json({ publicados: feitos, pendentes: e.posts.filter((p) => p.estado === 'agendado').length - vencidos.length })
+  return json({ publicados: feitos, pendentes: e.posts.filter((p) => p.estado === 'agendado').length - vencidos.length, nuvem })
 }
 
 // POST {id}: botão "Postar agora".
