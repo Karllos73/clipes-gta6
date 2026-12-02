@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-02 00:48 UTC",
+ "atualizado": "2026-12-02 01:05 UTC",
  "tarefas": [
   {
    "n": 208,
@@ -35,10 +35,11 @@
    "streamer": "alanzoka",
    "gancho": "LUCIA TOMOU UM ROLO KKKK",
    "estilo": "goofy",
-   "duracao": 22.3,
-   "etapa": "baixando",
-   "progresso": 0,
-   "atualizadoEm": "2026-12-02T00:02:28.210Z"
+   "duracao": 22,
+   "etapa": "baixado",
+   "progresso": 30,
+   "atualizadoEm": "2026-12-02T00:49:06.444Z",
+   "nota": "Nuvem: esperando o roteiro de edição do Claude"
   },
   {
    "n": 231,
@@ -47,10 +48,11 @@
    "streamer": "alanzoka",
    "gancho": "A LUCIA KKKKKKKKKKK",
    "estilo": "split",
-   "duracao": 44.6,
-   "etapa": "baixando",
-   "progresso": 0,
-   "atualizadoEm": "2026-12-02T00:02:32.474Z"
+   "duracao": 45,
+   "etapa": "baixado",
+   "progresso": 30,
+   "atualizadoEm": "2026-12-02T00:49:34.416Z",
+   "nota": "Nuvem: esperando o roteiro de edição do Claude"
   },
   {
    "n": 232,
@@ -60,9 +62,10 @@
    "gancho": "FIN FIN FIN!",
    "estilo": "split",
    "duracao": 30,
-   "etapa": "baixando",
-   "progresso": 0,
-   "atualizadoEm": "2026-12-02T00:02:40.024Z"
+   "etapa": "baixado",
+   "progresso": 30,
+   "atualizadoEm": "2026-12-02T00:50:22.294Z",
+   "nota": "Nuvem: esperando o roteiro de edição do Claude"
   },
   {
    "n": 233,
@@ -71,10 +74,11 @@
    "streamer": "Cellbit",
    "gancho": "MARIAOMINHOCA",
    "estilo": "split",
-   "duracao": 18.9,
-   "etapa": "baixando",
-   "progresso": 0,
-   "atualizadoEm": "2026-12-02T00:02:50.251Z"
+   "duracao": 19,
+   "etapa": "baixado",
+   "progresso": 30,
+   "atualizadoEm": "2026-12-02T00:50:32.378Z",
+   "nota": "Nuvem: esperando o roteiro de edição do Claude"
   }
  ],
  "streamers": [
