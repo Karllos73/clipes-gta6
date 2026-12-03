@@ -1,47 +1,6 @@
 {
- "atualizado": "2026-12-03 14:08 UTC",
- "tarefas": [
-  {
-   "n": 208,
-   "streamer": "alanzoka",
-   "gancho": "O MALUCO SEGUIU O ALAN ATÉ RECUPERAR O DINHEIRO 💸",
-   "estilo": "neon",
-   "duracao": 44,
-   "etapa": "renderizando",
-   "progresso": 0,
-   "legenda": "O maluco seguiu o Alan até recuperar o dinheiro 💸 Créditos: alanzoka (twitch.tv/alanzoka) #gta6 #alanzoka #gtavi #fyp",
-   "arquivo": "videos/208.mp4",
-   "externo": "clipe-208.mp4",
-   "atualizadoEm": "2026-12-02T01:05:33.513Z",
-   "nota": "PC: nuvem: esse clipe não tem link da fonte (foi editado fora do site); o ajuste só dá pra fazer no PC"
-  },
-  {
-   "n": 219,
-   "fonteId": "tw-BoredAlluringCougarArgieB8-YLxWaxRJ6l-wk_ya",
-   "url": "https://www.twitch.tv/alanzoka/clip/BoredAlluringCougarArgieB8-YLxWaxRJ6l-wk_ya",
-   "streamer": "alanzoka",
-   "gancho": "HORA DA LINGUIÇA KKK",
-   "estilo": "goofy",
-   "duracao": 30,
-   "etapa": "baixado",
-   "progresso": 30,
-   "atualizadoEm": "2026-12-01T17:09:55.272Z",
-   "nota": "Nuvem: esperando o roteiro de edição do Claude"
-  },
-  {
-   "n": 231,
-   "fonteId": "tw-BitterShakingWaterDxCat-xXEZyjnpOyF83Mrb",
-   "url": "https://www.twitch.tv/alanzoka/clip/BitterShakingWaterDxCat-xXEZyjnpOyF83Mrb",
-   "streamer": "alanzoka",
-   "gancho": "A LUCIA KKKKKKKKKKK",
-   "estilo": "split",
-   "duracao": 45,
-   "etapa": "baixado",
-   "progresso": 30,
-   "atualizadoEm": "2026-12-02T00:49:34.416Z",
-   "nota": "Nuvem: esperando o roteiro de edição do Claude"
-  }
- ],
+ "atualizado": "2026-12-03 18:08 UTC",
+ "tarefas": [],
  "streamers": [
   {
    "login": "cellbit",
@@ -114,6 +73,23 @@
   230,
   231,
   232,
-  233
+  233,
+  234,
+  235,
+  236,
+  237,
+  238,
+  239,
+  240,
+  241,
+  242,
+  243,
+  244,
+  245,
+  246,
+  247,
+  248,
+  249,
+  250
  ]
 }
