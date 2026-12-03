@@ -1,4 +1,4 @@
-import type { Acao, Estado, Fonte, Post } from '../../shared/tipos.js'
+import type { Acao, Estado, Estilo, Fonte, Post } from '../../shared/tipos.js'
 
 // Estado inicial com o que já se sabe do canal (CONTEXTO.md e tendencias/2026-11-28.md).
 export function estadoInicial(): Estado {
@@ -93,6 +93,42 @@ export function aplicar(e: Estado, a: Acao): Estado {
       if (f.estado === 'novo') f.estado = 'na fila do PC'
       break
     }
+    case 'ideia.escolher': {
+      const ideia = s.semana?.ideias.find((x) => x.id === a.id)
+      if (!ideia) throw new ErroAcao('Ideia não encontrada.')
+      if (!a.escolhida) {
+        // desfaz: tira da fila só se ainda nem começou a edição
+        const i = ideia.n !== undefined ? s.fila.find((f) => f.n === ideia.n) : undefined
+        if (i && i.etapa !== 'baixando' && i.etapa !== 'baixado') throw new ErroAcao(`O clipe #${i.n} dessa ideia já está sendo editado. Rejeite na Revisão se não quiser.`)
+        if (i) {
+          s.fila = s.fila.filter((f) => f !== i)
+          const f = s.fontes.find((x) => x.id === i.fonteId)
+          if (f && f.estado === 'na fila do PC') f.estado = 'novo'
+        }
+        ideia.escolhida = false
+        ideia.n = undefined
+        break
+      }
+      ideia.escolhida = true
+      if (!ideia.url || ideia.n !== undefined) break // sem link: só marca; você acha o clipe em Buscar VODs
+      let f = s.fontes.find((x) => x.url === ideia.url)
+      if (!f) {
+        f = { id: id(), streamer: ideia.streamer?.trim() || '?', titulo: ideia.titulo, origem: origemDaUrl(ideia.url), url: ideia.url,
+          criadoEm: agora, categoria: ideia.categoria, alertas: [], estado: 'novo' }
+        s.fontes.unshift(f)
+      }
+      // estilo: o sugerido, ou um diferente do último clipe da fila (variar sempre)
+      const estilos: Estilo[] = ['split', 'neon', 'story', 'goofy', 'drop']
+      const ultimo = s.fila[s.fila.length - 1]?.estilo
+      const estilo = ideia.estilo && estilos.includes(ideia.estilo) ? ideia.estilo : estilos[(estilos.indexOf(ultimo ?? 'drop') + 1) % estilos.length]
+      const n = s.numeracao.proximoClipe
+      s.numeracao.proximoClipe = n + 1
+      s.fila.push({ n, fonteId: f.id, url: f.url, streamer: f.streamer, gancho: ideia.gancho || ideia.titulo.toUpperCase(), estilo,
+        etapa: f.estado === 'baixado' ? 'baixado' : 'baixando', progresso: 0, ideia: ideia.id, atualizadoEm: agora })
+      if (f.estado === 'novo') f.estado = 'na fila do PC'
+      ideia.n = n
+      break
+    }
     case 'fila.atualizar': {
       Object.assign(item(a.n), a.campos, { atualizadoEm: agora })
       break
@@ -115,7 +151,8 @@ export function aplicar(e: Estado, a: Acao): Estado {
       // Rede com conta conectada sai sozinha; as outras ficam "manual" (você posta).
       a.redes.forEach((rede, k) => {
         const quando = new Date(Date.parse(a.quando) + k * 30 * 60_000).toISOString()
-        const p: Post = { id: id(), n: a.n, rede, quando, legenda: a.legenda, estado: s.contas?.[rede] ? 'agendado' : 'manual' }
+        const legenda = a.legendas?.[rede]?.trim() || a.legenda
+        const p: Post = { id: id(), n: a.n, rede, quando, legenda, estado: s.contas?.[rede] ? 'agendado' : 'manual' }
         if (rede === 'shorts' && titulo) p.titulo = titulo
         if (rede === 'tiktok' && p.estado === 'agendado') p.aviso = 'Falta escolher a privacidade e as opções do TikTok antes de postar.'
         s.posts.push(p)

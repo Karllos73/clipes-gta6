@@ -9,7 +9,7 @@ on:
     - cron: '7,27,47 * * * *'
   push:
     branches: [nuvem]
-    paths: ['nuvem/**/spec.json']
+    paths: ['nuvem/**/spec.json', 'nuvem/**/social.json', 'nuvem/semana.json']
   workflow_dispatch:
 
 concurrency:
