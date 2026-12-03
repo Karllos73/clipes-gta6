@@ -25,7 +25,7 @@ export async function POST(req: Request) {
     const novo = await mudar((e) => aplicar(e, acao))
     if (acao.tipo === 'revisao.rejeitar' || acao.tipo === 'fila.remover') await apagarVideo(acao.n)
     // clipe novo na fila: a nuvem começa a baixar na hora, sem esperar o agendamento
-    if (acao.tipo === 'fila.criar' && nuvemTemTrabalho(novo)) await dispararNuvem()
+    if ((acao.tipo === 'fila.criar' || (acao.tipo === 'ideia.escolher' && acao.escolhida)) && nuvemTemTrabalho(novo)) await dispararNuvem()
     return json(novo)
   } catch (err) {
     if (err instanceof ErroAcao) return json({ erro: err.message }, 400)

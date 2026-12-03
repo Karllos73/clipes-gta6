@@ -69,6 +69,10 @@ A cam muda entre lives: confira sempre na fonte.
 | `words.py` / `review.py` | Timestamps por palavra e revisão de clipes com faster-whisper |
 
 ## Rotinas e outros
+- **Time de especialistas (03/12/2026)**: chefe de operações + pesquisador, roteirista, editor, social-media e analista em
+  `.claude/agents/`. Rotina semanal (segunda) em `scripts/nuvem/SEMANA.md`: 10 ideias na tela Tendências, o Ruann
+  escolhe de 3 a 5, ideia com link entra na fila. Aprovar na Revisão é a aprovação para postar (decisão do Ruann em 03/12).
+  CSVs de métricas em `metricas/`.
 - Tarefa diária "Caçador de tendências GTA 6" (7h17, horário de Fortaleza) salva listas em `tendencias/`.
 - 24/11 ele quis um "canal dark" com 6 agentes de IA (tendências, roteiro, narração, edição, capa, publicação); parou na narração por falta de créditos do ElevenLabs (voz testada "Gabriel").
 - Detalhes brutos de cada decisão estão em `memoria/`.

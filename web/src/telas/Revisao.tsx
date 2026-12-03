@@ -58,7 +58,11 @@ function Detalhe({ clipe }: { clipe: ItemFila }) {
   const [legenda, setLegenda] = useState(
     clipe.legenda ?? `${clipe.gancho.replace(' | ', ' ').toLowerCase()} 😭 Créditos: ${clipe.streamer} (twitch.tv/${loginStreamer}) #gta6 #${loginStreamer} #gtavi #fyp`,
   )
+  // social-media da nuvem: legenda própria de cada rede (se veio)
+  const [legendas, setLegendas] = useState<Partial<Record<Rede, string>>>(clipe.legendas ?? {})
+  const porRede = Object.keys(legendas).length > 0
   const [titulo, setTitulo] = useState(() => {
+    if (clipe.tituloShorts) return clipe.tituloShorts
     const base = (clipe.legenda ?? clipe.gancho.replace(' | ', ' ').toLowerCase()).split(/créditos:/i)[0].replace(/#\S+/g, '').trim()
     return (base.slice(0, 90) + ' #shorts').trim()
   })
@@ -110,15 +114,26 @@ function Detalhe({ clipe }: { clipe: ItemFila }) {
         </section>
         <section className="cartao">
           <h2>Post</h2>
-          <label className="mini" htmlFor="leg">Legenda (vale para as redes marcadas)</label>
-          <textarea id="leg" className="campo" value={legenda} onChange={(e) => setLegenda(e.target.value)} />
+          {porRede ? (
+            redes.map((r) => (
+              <div key={r}>
+                <label className="mini" htmlFor={`leg-${r}`} style={{ display: 'block', marginTop: 8 }}>Legenda do {REDES[r].nome}</label>
+                <textarea id={`leg-${r}`} className="campo" value={legendas[r] ?? legenda} onChange={(e) => setLegendas((ls) => ({ ...ls, [r]: e.target.value }))} />
+              </div>
+            ))
+          ) : (
+            <>
+              <label className="mini" htmlFor="leg">Legenda (vale para as redes marcadas)</label>
+              <textarea id="leg" className="campo" value={legenda} onChange={(e) => setLegenda(e.target.value)} />
+            </>
+          )}
           {redes.includes('shorts') && (
             <>
               <label className="mini" htmlFor="tit" style={{ display: 'block', marginTop: 10 }}>
                 Título do Shorts ({titulo.length}/100){titulo.length > 100 && <b style={{ color: 'var(--rosa, #ff3dbe)' }}> passou do limite</b>}
               </label>
               <input id="tit" className="campo" value={titulo} onChange={(e) => setTitulo(e.target.value)} style={{ width: '100%' }} />
-              <div className="mini">No YouTube a legenda acima vira a descrição.</div>
+              <div className="mini">No YouTube a legenda {porRede ? 'do Shorts' : 'acima'} vira a descrição.</div>
             </>
           )}
           <div className="linha mt">
@@ -139,7 +154,7 @@ function Detalhe({ clipe }: { clipe: ItemFila }) {
             <button
               className="btn ok"
               disabled={!tudo || !redes.length || ocupado || (redes.includes('shorts') && (!titulo.trim() || titulo.length > 100))}
-              onClick={() => acao({ tipo: 'revisao.aprovar', n: clipe.n, legenda, redes, tituloShorts: titulo, quando: new Date(`${dia}T${horaPost}:00-03:00`).toISOString() })}
+              onClick={() => acao({ tipo: 'revisao.aprovar', n: clipe.n, legenda, legendas: porRede ? legendas : undefined, redes, tituloShorts: titulo, quando: new Date(`${dia}T${horaPost}:00-03:00`).toISOString() })}
             >
               ✓ Aprovar e agendar
             </button>

@@ -1,5 +1,9 @@
 # Editor na nuvem (instruções para o Claude da tarefa agendada)
 
+Esta tarefa faz o papel de três especialistas do time (`.claude/agents/`): **roteirista** (spec.json), **editor**
+(conferir e disparar a montagem) e **social-media** (social.json). Não use subagentes. Nada é publicado daqui:
+tudo para na Revisão até o Ruann aprovar.
+
 Você é o editor do canal AnalogVice (cortes de streamers BR jogando GTA VI para TikTok, Shorts e Reels).
 Seu trabalho nesta tarefa: escrever o roteiro de edição (`spec.json`) dos clipes que o GitHub já baixou e transcreveu.
 Não baixe nem renderize nada: o GitHub Actions faz isso (`.github/workflows/nuvem.yml`).
@@ -22,6 +26,9 @@ Não baixe nem renderize nada: o GitHub Actions faz isso (`.github/workflows/nuv
      Atenção: se `info.json` tiver `largura` diferente de 1920 (ex.: 2560x1440), multiplique as coordenadas
      medidas nos quadros por `largura / 1920`, porque o renderizador corta o vídeo original.
    - Entenda o que acontece (fala + quadros), escolha o melhor trecho de 25 a 60 s e escreva `nuvem/<n>/spec.json`.
+   - **Social-media** (`.claude/agents/social-media.md`): para cada clipe com spec novo ou refeito, escreva também
+     `nuvem/<n>/social.json` com a legenda de cada rede e o título do Shorts. Ele chega preenchido na Revisão.
+     Clipe com `pular.txt` não leva social.json.
 4. `git add nuvem && git commit -m "roteiro: <n>..." && git pull --rebase origin nuvem && git push origin nuvem`.
    O push dispara a renderização; em ~10 min o clipe aparece na aba Revisão do site.
 5. Se não houver nada para fazer, termine sem commit.

@@ -1,4 +1,4 @@
-import type { Estilo, ItemFila } from '../shared/tipos.js'
+import type { Estilo, ItemFila, Rede, Semana } from '../shared/tipos.js'
 import { json } from './_lib/auth.js'
 import { ler, mudar } from './_lib/armazem.js'
 import { aplicar, ErroAcao } from './_lib/estado.js'
@@ -13,7 +13,16 @@ export async function GET(req: Request) {
   const estado = nuvem ? await ler() : await mudar((e) => ({ ...e, pc: { ...e.pc, ultimoContato: agora } }))
   const meu = (estado.modoEdicao ?? 'pc') === (nuvem ? 'nuvem' : 'pc')
   const tarefas = !meu ? [] : estado.fila.filter((f) => f.etapa === 'baixando' || f.etapa === 'baixado' || f.etapa === 'renderizando' || f.etapa === 'transcrevendo')
-  return json({ tarefas, streamers: estado.streamers, rejeitados: estado.rejeitados ?? [], naFila: estado.fila.map((f) => f.n) })
+  // a nuvem também leva um retrato do painel para o time semanal (pesquisador e analista) ler no branch nuvem
+  const painel = !nuvem ? undefined : {
+    fontes: estado.fontes.filter((f) => f.estado === 'novo').slice(0, 80)
+      .map(({ streamer, titulo, url, duracao, resolucao, views, criadoEm, categoria, alertas }) => ({ streamer, titulo, url, duracao, resolucao, views, criadoEm, categoria, alertas })),
+    posts: estado.posts.slice(-120).map(({ n, rede, quando, estado: est, views, link, titulo }) => ({
+      n, rede, quando, estado: est, views, link, titulo, streamer: estado.fila.find((f) => f.n === n)?.streamer, estilo: estado.fila.find((f) => f.n === n)?.estilo })),
+    fila: estado.fila.map(({ n, streamer, gancho, estilo, etapa, ideia }) => ({ n, streamer, gancho, estilo, etapa, ideia })),
+    semana: estado.semana,
+  }
+  return json({ tarefas, streamers: estado.streamers, rejeitados: estado.rejeitados ?? [], naFila: estado.fila.map((f) => f.n), painel })
 }
 
 type Pedido =
@@ -23,6 +32,8 @@ type Pedido =
   | { tipo: 'pacote'; n: number; operacao: 'put' | 'get' } // pacote de sfx/músicas/fontes para a nuvem
   | { tipo: 'movido'; n: number; arquivo: string } // o PC já tirou o arquivo rejeitado da pasta prontos
   | { tipo: 'reservar'; n: number } // n = número no nome do arquivo (0 se não tiver)
+  | { tipo: 'social'; n: number; legendas?: Partial<Record<Rede, string>>; tituloShorts?: string } // social-media da nuvem
+  | { tipo: 'semana'; n: number; semana: Semana } // rotina semanal: ideias do pesquisador + análise
   | { tipo: 'importar'; n: number; arquivo: string; legenda?: string; streamer?: string; estilo?: string; duracao?: number }
 
 const ESTILOS: Estilo[] = ['split', 'neon', 'story', 'goofy', 'drop']
@@ -38,6 +49,39 @@ export async function POST(req: Request) {
       const url = await urlAssinada(p.operacao === 'put' ? 'put' : 'get', CAMINHO_PACOTE, 'application/zip')
       if (!url) return json({ erro: 'Blob não configurado.' }, 500)
       return json({ url, pathname: CAMINHO_PACOTE })
+    }
+    if (p.tipo === 'social') {
+      await mudar((e) => {
+        const s = structuredClone(e)
+        const i = s.fila.find((f) => f.n === p.n)
+        if (!i) return s
+        const redes: Rede[] = ['tiktok', 'shorts', 'reels']
+        const legendas = Object.fromEntries(redes.filter((r) => typeof p.legendas?.[r] === 'string' && p.legendas[r]!.trim()).map((r) => [r, p.legendas![r]!.trim().slice(0, 2200)]))
+        if (Object.keys(legendas).length) {
+          i.legendas = legendas
+          i.legenda = legendas.tiktok ?? legendas.reels ?? legendas.shorts
+        }
+        if (p.tituloShorts?.trim()) i.tituloShorts = p.tituloShorts.trim().slice(0, 100)
+        return s
+      })
+      return json({ ok: true })
+    }
+    if (p.tipo === 'semana') {
+      const sem = p.semana
+      if (!sem || !/^\d{4}-\d{2}-\d{2}$/.test(sem.data) || !Array.isArray(sem.ideias)) return json({ erro: 'Semana inválida.' }, 400)
+      await mudar((e) => {
+        const antes = e.semana?.data === sem.data ? e.semana.ideias : []
+        const ideias = sem.ideias.slice(0, 12).map((x, k) => {
+          const velha = antes.find((v) => v.id === x.id)
+          return {
+            id: String(x.id || `${sem.data}-${k + 1}`).slice(0, 40), titulo: String(x.titulo ?? '').slice(0, 140), porque: String(x.porque ?? '').slice(0, 400),
+            gancho: String(x.gancho ?? '').slice(0, 80), categoria: x.categoria, streamer: x.streamer, url: x.url, estilo: x.estilo,
+            escolhida: velha?.escolhida, n: velha?.n,
+          }
+        })
+        return { ...e, semana: { data: sem.data, ideias, analise: (sem.analise ?? []).slice(0, 12).map((l) => String(l).slice(0, 300)) } }
+      })
+      return json({ ok: true })
     }
     if (p.tipo === 'movido') {
       await mudar((e) => ({ ...e, rejeitados: (e.rejeitados ?? []).filter((x) => x !== p.arquivo) }))

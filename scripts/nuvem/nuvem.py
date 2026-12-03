@@ -99,6 +99,9 @@ def preparar():
     json.dump({"atualizado": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "tarefas": tarefas,
                "streamers": r.get("streamers", []), "naFila": r.get("naFila", [])},
               open(os.path.join(DADOS, "fila.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    # retrato do painel (fontes novas, posts com views, fila, semana) para o time semanal ler (scripts/nuvem/SEMANA.md)
+    if r.get("painel"):
+        json.dump(r["painel"], open(os.path.join(DADOS, "painel.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
     # limpa pastas de clipes que já saíram do site
     if r.get("naFila") is not None:
         for d in glob.glob(os.path.join(DADOS, "[0-9]*")):
@@ -190,7 +193,36 @@ def _subir(n, arquivo):
     return alvo["pathname"]
 
 
+def _marca(caminho):
+    return hashlib.sha1(open(caminho, "rb").read()).hexdigest()
+
+
+def extras():
+    """Manda ao site o que o time escreveu sem precisar renderizar:
+    nuvem/semana.json (ideias do pesquisador + análise) e nuvem/<n>/social.json (legendas por rede)."""
+    enviados = os.path.join(DADOS, "enviados.json")
+    feito = json.load(open(enviados)) if os.path.exists(enviados) else {}
+    alvos = [("semana", os.path.join(DADOS, "semana.json"))] + [
+        (os.path.basename(os.path.dirname(c)), c) for c in sorted(glob.glob(os.path.join(DADOS, "*", "social.json")))]
+    for chave, caminho in alvos:
+        if not os.path.exists(caminho) or feito.get(chave) == _marca(caminho):
+            continue
+        try:
+            d = json.load(open(caminho, encoding="utf8"))
+            if chave == "semana":
+                api("POST", "/api/pc", {"tipo": "semana", "n": 0, "semana": d})
+            else:
+                api("POST", "/api/pc", {"tipo": "social", "n": int(chave), "legendas": d.get("legendas"), "tituloShorts": d.get("tituloShorts")})
+            feito[chave] = _marca(caminho)
+            log(f"{chave}: enviado ao site")
+        except Exception as e:
+            log(f"{chave}: não consegui enviar:", e)
+    if os.path.isdir(DADOS):
+        json.dump(feito, open(enviados, "w"), indent=1)
+
+
 def renderizar():
+    extras()
     feitos = 0
     for spec_path in sorted(glob.glob(os.path.join(DADOS, "*", "spec.json"))):
         pasta = os.path.dirname(spec_path)

@@ -45,6 +45,9 @@ export type ItemFila = {
   nota?: string // pedido de ajuste da revisão
   arquivo?: string // caminho do vídeo pronto (no PC ou na nuvem)
   externo?: string // nome do arquivo quando veio pronto da pasta "prontos" do PC
+  legendas?: Partial<Record<Rede, string>> // social-media: legenda própria de cada rede
+  tituloShorts?: string // social-media: título sugerido para o Shorts
+  ideia?: string // id da ideia da semana que originou o clipe
   atualizadoEm: string
 }
 
@@ -85,6 +88,26 @@ export type Tendencia = {
   alerta?: string
 }
 
+// Ideia da rotina semanal: o pesquisador traz 10, o Ruann escolhe de 3 a 5 no painel.
+export type Ideia = {
+  id: string
+  titulo: string // a ideia em uma linha
+  porque: string // o que viralizou e embasa a ideia
+  gancho: string // texto do tema que abre o vídeo
+  categoria?: Categoria
+  streamer?: string
+  url?: string // clipe ou VOD da Twitch (com ?t= ou trecho) para a nuvem baixar
+  estilo?: Estilo
+  escolhida?: boolean
+  n?: number // número do clipe na fila depois de escolhida
+}
+
+export type Semana = {
+  data: string // AAAA-MM-DD da segunda-feira
+  ideias: Ideia[]
+  analise?: string[] // resumo do analista sobre a semana anterior, um ponto por linha
+}
+
 export type Estrategia = {
   conta: string
   rede: Rede
@@ -106,6 +129,7 @@ export type Estado = {
   busca?: { ultima: string; encontrados: number; erro?: string }
   contas?: Partial<Record<Rede, { nome?: string; conectadoEm: string }>>
   modoEdicao?: 'pc' | 'nuvem' // quem edita os clipes da fila: o agente do PC ou o GitHub + Claude na nuvem
+  semana?: Semana // rotina semanal do time (pesquisador + analista)
   rejeitados?: string[] // arquivos da pasta "prontos" que o PC deve mover para prontos/rejeitados
   atualizadoEm: string
 }
@@ -117,7 +141,7 @@ export type Acao =
   | { tipo: 'fila.criar'; fonteId: string; estilo: Estilo; gancho: string }
   | { tipo: 'fila.atualizar'; n: number; campos: Partial<Pick<ItemFila, 'estilo' | 'gancho' | 'etapa' | 'progresso' | 'duracao' | 'arquivo'>> }
   | { tipo: 'fila.remover'; n: number }
-  | { tipo: 'revisao.aprovar'; n: number; legenda: string; redes: Rede[]; quando: string; tituloShorts?: string }
+  | { tipo: 'revisao.aprovar'; n: number; legenda: string; redes: Rede[]; quando: string; tituloShorts?: string; legendas?: Partial<Record<Rede, string>> }
   | { tipo: 'revisao.refazer'; n: number; nota: string }
   | { tipo: 'revisao.rejeitar'; n: number }
   | { tipo: 'post.estado'; id: string; estado: EstadoPost; views?: number }
@@ -129,3 +153,4 @@ export type Acao =
   | { tipo: 'streamer.salvar'; streamer: Streamer }
   | { tipo: 'streamer.remover'; login: string }
   | { tipo: 'alerta.remover'; texto: string }
+  | { tipo: 'ideia.escolher'; id: string; escolhida: boolean }
