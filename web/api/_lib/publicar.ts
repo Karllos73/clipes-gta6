@@ -3,8 +3,14 @@ import { mudar } from './armazem.js'
 import { caminhoVideo, urlAssinada } from './pc.js'
 import { CONECTORES } from './redes/index.js'
 import { lerTokens, salvarTokens } from './segredos.js'
+import { s3Ler, usaS3 } from './s3.js'
 
 async function bytesDoVideo(n: number): Promise<Uint8Array> {
+  if (usaS3()) {
+    const o = await s3Ler(caminhoVideo(n))
+    if (!o) throw new Error(`O vídeo do clipe #${n} não está no site (o PC ainda não subiu).`)
+    return new Uint8Array(await o.resp.arrayBuffer())
+  }
   const { get } = await import('@vercel/blob')
   const r = await get(caminhoVideo(n), { access: 'private', useCache: false })
   if (!r) throw new Error(`O vídeo do clipe #${n} não está no site (o PC ainda não subiu).`)

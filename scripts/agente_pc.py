@@ -244,14 +244,17 @@ def subir(n, arquivo):
 
 def subir_para(alvo, arquivo, tipo="video/mp4"):
     dados = open(arquivo, "rb").read()
-    # mesmo jeito do SDK da Vercel: a loja vem dentro do token de delegação da URL
     import base64, urllib.parse
-    deleg = urllib.parse.parse_qs(urllib.parse.urlparse(alvo["url"]).query)["vercel-blob-delegation"][0].split(".")[0]
-    loja = json.loads(base64.urlsafe_b64decode(deleg + "=" * (-len(deleg) % 4)))["storeId"]
-    req = urllib.request.Request(alvo["url"], data=dados, method="PUT", headers={
-        "x-api-version": "13", "x-vercel-blob-access": "private", "x-content-type": tipo,
-        "x-vercel-blob-store-id": loja, "content-type": tipo,
-    })
+    q = urllib.parse.parse_qs(urllib.parse.urlparse(alvo["url"]).query)
+    if "vercel-blob-delegation" in q:
+        # Vercel Blob (antigo): a loja vem dentro do token de delegação da URL
+        deleg = q["vercel-blob-delegation"][0].split(".")[0]
+        loja = json.loads(base64.urlsafe_b64decode(deleg + "=" * (-len(deleg) % 4)))["storeId"]
+        cab = {"x-api-version": "13", "x-vercel-blob-access": "private", "x-content-type": tipo,
+               "x-vercel-blob-store-id": loja, "content-type": tipo}
+    else:
+        cab = {"content-type": tipo}  # URL assinada do R2/S3: PUT simples
+    req = urllib.request.Request(alvo["url"], data=dados, method="PUT", headers=cab)
     with urllib.request.urlopen(req, timeout=600) as r:
         r.read()
     return alvo["pathname"]

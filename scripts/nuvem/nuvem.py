@@ -180,11 +180,15 @@ def subir(n, arquivo):
 
 def _subir(n, arquivo):
     alvo = api("POST", "/api/pc", {"tipo": "upload", "n": n})
-    deleg = urllib.parse.parse_qs(urllib.parse.urlparse(alvo["url"]).query)["vercel-blob-delegation"][0].split(".")[0]
-    loja = json.loads(base64.urlsafe_b64decode(deleg + "=" * (-len(deleg) % 4)))["storeId"]
-    req = urllib.request.Request(alvo["url"], data=open(arquivo, "rb").read(), method="PUT", headers={
-        "x-api-version": "13", "x-vercel-blob-access": "private", "x-content-type": "video/mp4",
-        "x-vercel-blob-store-id": loja, "content-type": "video/mp4"})
+    q = urllib.parse.parse_qs(urllib.parse.urlparse(alvo["url"]).query)
+    if "vercel-blob-delegation" in q:
+        deleg = q["vercel-blob-delegation"][0].split(".")[0]
+        loja = json.loads(base64.urlsafe_b64decode(deleg + "=" * (-len(deleg) % 4)))["storeId"]
+        cab = {"x-api-version": "13", "x-vercel-blob-access": "private", "x-content-type": "video/mp4",
+               "x-vercel-blob-store-id": loja, "content-type": "video/mp4"}
+    else:
+        cab = {"content-type": "video/mp4"}  # URL assinada do R2/S3
+    req = urllib.request.Request(alvo["url"], data=open(arquivo, "rb").read(), method="PUT", headers=cab)
     with urllib.request.urlopen(req, timeout=600) as r:
         r.read()
     return alvo["pathname"]

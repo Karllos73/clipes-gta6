@@ -1,4 +1,5 @@
 import type { Rede } from '../../shared/tipos.js'
+import { s3Apagar, s3Gravar, s3LerTexto, usaS3 } from './s3.js'
 
 // Tokens das redes sociais. Ficam num JSON privado separado do estado,
 // que nunca vai para o navegador.
@@ -14,6 +15,10 @@ export type Tokens = {
 const caminho = (r: Rede) => `segredos/${r}.json`
 
 export async function lerTokens(r: Rede): Promise<Tokens | null> {
+  if (usaS3()) {
+    const o = await s3LerTexto(caminho(r))
+    return o ? (JSON.parse(o.texto) as Tokens) : null
+  }
   if (process.env.BLOB_READ_WRITE_TOKEN) {
     const { get } = await import('@vercel/blob')
     const g = await get(caminho(r), { access: 'private', useCache: false })
@@ -28,6 +33,7 @@ export async function lerTokens(r: Rede): Promise<Tokens | null> {
 }
 
 export async function salvarTokens(r: Rede, t: Tokens) {
+  if (usaS3()) return s3Gravar(caminho(r), JSON.stringify(t), 'application/json')
   if (process.env.BLOB_READ_WRITE_TOKEN) {
     const { put } = await import('@vercel/blob')
     await put(caminho(r), JSON.stringify(t), { access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json' })
@@ -38,6 +44,7 @@ export async function salvarTokens(r: Rede, t: Tokens) {
 }
 
 export async function apagarTokens(r: Rede) {
+  if (usaS3()) return s3Apagar(caminho(r)).catch(() => {})
   if (process.env.BLOB_READ_WRITE_TOKEN) {
     const { del } = await import('@vercel/blob')
     await del(caminho(r)).catch(() => {})
