@@ -3,10 +3,12 @@ import { autorizado, json } from './_lib/auth.js'
 import { ler, mudar } from './_lib/armazem.js'
 import { aplicar, ErroAcao } from './_lib/estado.js'
 import { caminhoVideo } from './_lib/pc.js'
+import { s3Apagar, usaS3 } from './_lib/s3.js'
 import { dispararNuvem, nuvemTemTrabalho } from './_lib/nuvem.js'
 
 // apaga o vídeo do clipe no Blob (se existir)
 async function apagarVideo(n: number) {
+  if (usaS3()) return s3Apagar(caminhoVideo(n)).catch((e) => console.error('apagar vídeo', n, e))
   if (!process.env.BLOB_READ_WRITE_TOKEN) return
   const { del } = await import('@vercel/blob')
   await del(caminhoVideo(n)).catch((e) => console.error('apagar vídeo', n, e))

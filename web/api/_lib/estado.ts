@@ -5,7 +5,7 @@ export function estadoInicial(): Estado {
   const agora = new Date().toISOString()
   return {
     versao: 1,
-    numeracao: { proximoClipe: 195, proximoCompilado: 5 },
+    numeracao: { proximoClipe: 274, proximoCompilado: 5 },
     streamers: [
       { login: 'cellbit', nome: 'Cellbit', plataforma: 'twitch', prioridade: 'alta', cam: 'em cima à direita (1392,174,528,294) ou (1460,175,420,280)' },
       { login: 'alanzoka', nome: 'alanzoka', plataforma: 'twitch', prioridade: 'alta', cam: '(1502,496,384,256) ou (1500,276,384,256)' },
